@@ -1,5 +1,7 @@
 # UCR curriculum video — pilot production brief and handoff
 
+The [approved 3:18 degree-choice video](degree-choice/README.md) has its own source and GitHub Actions workflow. The notes below record the earlier curriculum-video pilots.
+
 **Status, 26 November 2026:** The video project is on hold. Start with the [video handoff](HANDOFF.md) for the viewing order, decisions, archive filenames and restart point.
 
 Kokoro **Heart** (`af_heart`, American English) is the production narrator. The latest long-form review package is the 3:32 cut with [alumni destinations](#31-alumni-destinations--25-november-2026). The [render workflow](../../.github/workflows/render-curriculum-video.yml) is retained for reproduction after the hold.

@@ -1,0 +1,53 @@
+name: Render approved degree-choice video
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'pilot/curriculum-video/degree-choice/**'
+      - '.github/workflows/render-degree-choice-video.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render degree-choice video]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      VIDEO_DIR: pilot/curriculum-video/degree-choice
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libcairo2 fonts-liberation fonts-noto-core
+          python -m pip install -r "$VIDEO_DIR/requirements.txt"
+          test "$(fc-match --format '%{family}' 'Noto Serif Display')" = 'Noto Serif Display'
+          test "$(fc-match --format '%{family}' 'Liberation Sans')" = 'Liberation Sans'
+
+      - name: Render and verify the approved cut
+        run: |
+          output="$RUNNER_TEMP/degree-choice-video"
+          mkdir -p "$output"
+          python "$VIDEO_DIR/render.py" render
+          python "$VIDEO_DIR/finish.py" "$output/UCR-degree-choice.mp4"
+          python "$VIDEO_DIR/check.py" "$output/UCR-degree-choice.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
+          cp "$VIDEO_DIR/captions.srt" "$output/UCR-degree-choice.en.srt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UCR-degree-choice-video
+          path: ${{ runner.temp }}/degree-choice-video/
+          if-no-files-found: error
+          retention-days: 14
