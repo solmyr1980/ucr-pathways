@@ -4,17 +4,7 @@ This is the approved 3:18 degree-choice video, dated 29 November 2026. It introd
 
 ## Production credits
 
-### The human
-
-The human set the educational direction, decided what the examples should demonstrate, reviewed successive cuts, and approved the academic claims and final video.
-
-### AI
-
-ChatGPT helped draft and revise the script, develop illustrative curricula from UCR’s course and comparison records, and write the animation and editing code. Kokoro Heart generated the narration.
-
-### Rendering
-
-GitHub Actions ran the Python and FFmpeg scripts to render and verify the approved cut.
+The human directed the video, reviewed successive cuts, and approved the final version. ChatGPT helped develop the script, curriculum examples, and production code. Kokoro synthesized the narration. GitHub Actions ran the scripts that assembled and verified the video.
 
 ## Rebuild with GitHub Actions
 
