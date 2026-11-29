@@ -163,6 +163,9 @@ def category(t,s):
     x=791;count_label(x,254,n,454,colour,caption)
     cue=s['cues'][1][0];p=E(t,cue-.5,cue+.35)
     if k=='field':
+        # Erasmus Economics and Business Economics, also linked in the later overview.
+        ctx.new_path()
+        link_example(10,t,word_start('field','economics'),s['end']-s['start']+2,(x-12,354),colour)
         for i,subject in enumerate(['Economics','Psychology','Law','History','Biology']):
             y=361+i*56
             label(x,y,subject,25,colour if i==0 else muted,b=i==0,a=E(t,.3+i*.13,1+i*.13))
@@ -185,6 +188,9 @@ def category(t,s):
         link_example(374,t,cue,s['end']-s['start']+2,(x-12,354),colour)
 network = json.loads((d/'network.json').read_text())
 all_words = json.loads((d/'words.json').read_text())
+def word_start(scene, word):
+    return next(start for token,start,_ in all_words[scene] if token==word)
+
 # Status zero marks an ordinary comparison based on a verified external pathway.
 compared = {i for i,z in dots.items() if i != 373 and z['status'] == 0}
 # The four-option overview fades the earlier map backdrop under its three links.
@@ -493,13 +499,18 @@ def node(x,y,s,co=wh,r=7,alpha=1):
 def standard(t,s):
  paint(dark);label(62,77,'One way to structure a degree',42,wh,1,maxw=1170)
  a=E(t,1.3,2.4);b=E(t,2.8,3.9);e=E(t,4.1,5.2)
+ preparation=word_start('pyramid','earlier')
+ standing=word_start('pyramid','stand')
+ independent=E(t,standing,standing+.55)
  # A shared branch represents examples of specialisation, without implying prerequisites for individual titles.
  cx=640;bt=570;mi=409;top=241
  for x in (439,841):
   line(cx,bt,cx+(x-cx)*b,bt+(mi-bt)*b,'#B7A4B1',2,b)
  for a1 in (439,841):line(a1,mi,a1,mi-(mi-321)*e,'#B7A4B1',1.7,e)
  line(232,321,1048,321,'#B7A4B1',1.7,e)
- for x in [232,505,777,1048]:line(x,321,x,321+(top-321)*e,'#B7A4B1',1.7,e)
+ for x in [232,505,777,1048]:
+  opacity=e*(1-independent) if x==1048 else e
+  line(x,321,x,321+(top-321)*e,'#B7A4B1',1.7,opacity)
  label(640,203,'Specialised subjects',25,wh,align='center',a=e)
  for x,st in [(232,''),(505,''),(777,''),(1048,'')]:
   circle(x,top,8,'#F2C8A5',e);label(x,top-28,st,20,'#F5DDC8',align='center',a=e,maxw=240)
@@ -507,6 +518,20 @@ def standard(t,s):
   circle(x,mi,8,'#E7BCCB',b)
  node(cx,bt,'Introductory study',wh,8,a)
  label(64,683,'Illustrative progression',17,'#D0BFC9')
+ if t>=preparation:
+  path=[(232,top),(232,321),(439,321),(439,mi),(cx,bt)]
+  length=sum(math.dist(start,end) for start,end in zip(path,path[1:]))
+  traced=length*E(t,preparation,preparation+.9)
+  opacity=1-.72*E(t,standing,standing+.45)
+  ctx.save()
+  ctx.set_dash([traced,length+1]);ctx.set_line_width(3.2);source('#F2C8A5',opacity)
+  ctx.move_to(*path[0])
+  for point in path[1:]:ctx.line_to(*point)
+  ctx.stroke();ctx.restore()
+  circle(232,top,13,'#F2C8A5',opacity,True,1.5)
+ if independent>0:
+  circle(1048,top,13+3*independent,'#ABD9C9',independent,True,1.8)
+  circle(1048,top,8,'#ABD9C9',independent)
 def hourglass(t,s):
  paint(dark);label(61,78,'How UCR organises its curriculum',44,wh,1)
  u=E(t,.1,3.3);mid=E(t,2.7,4.8);spin=E(t,s['cues'][1][0]-.1,s['cues'][1][0]+2.4)
@@ -592,9 +617,16 @@ def endcard(t,s):
     paint(paper);p=E(t,0,.55)
     image_obj(logo,1021,36,196,alpha=p)
     label(64,99,'What would you study?',55,plum,1,a=p)
-    for i,(img,name,url) in enumerate([(qr,'Try the Program Builder','program.ucr.nl'),(qr2,'Tell us about your interests','ucr.nl/tell-us-about-your-interests/')]):
+    interest_start=word_start('builder','tell')
+    links_start=word_start('builder','links')
+    for i,(img,name,url,start,stop) in enumerate([
+        (qr,'Try the Program Builder','program.ucr.nl',word_start('builder','try'),interest_start),
+        (qr2,'Tell us about your interests','ucr.nl/tell-us-about-your-interests/',interest_start,links_start),
+    ]):
         x=338+600*i;w=313
-        label(x,212,name,30,ink,1,align='center',a=p,maxw=560)
+        highlight=E(t,start,start+.38)*(1-E(t,stop-.3,stop))
+        label(x,212,name,30,mix(ink,green,highlight),1,align='center',a=p,maxw=560)
+        line(x-42*highlight,228,x+42*highlight,228,green,2.5,highlight)
         image_obj(img,x-w/2,248,w,w,alpha=p,nearest=True)
         label(x,617,url,23,green,b=True,align='center',a=p,maxw=536)
     line(640,189,640,644,linec,1,p)
@@ -616,6 +648,7 @@ def render(s):
  # Reuse the raster during reading holds. The encoder still receives every 24 fps frame.
  stops={'question':3.45,'landscape':s['cues'][-1][0]+2,'field':3.1,'prescribed':3,'las':s.get('second_sentence',0)+1,'reveal':8,'coverage':s['cues'][-1][0]+1,'history':4.4,'biology':s.get('second_sentence',0)+1,'ppe':5.8,'how':.7,'pyramid':8.4,'turn':s['cues'][-1][0]+2.6,'butterfly':s['sentences'][-1]+1,'gate':s['cues'][-1][0]+1.5,'builder':1}
  if key=='question':stops[key]=s['cues'][1][0]+1.25
+ if key in ('pyramid','builder'):stops[key]=s['cues'][-1][1]+.25
  if key in ('field','prescribed','las','pathways','coverage','examples','butterfly'):stops[key]=s['end']-s['start']
  for i in range(n):
   t=i/FPS
