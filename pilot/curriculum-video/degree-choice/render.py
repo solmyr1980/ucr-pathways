@@ -154,6 +154,8 @@ network = json.loads((d/'network.json').read_text())
 all_words = json.loads((d/'words.json').read_text())
 # Status zero marks an ordinary comparison based on a verified external pathway.
 compared = {i for i,z in dots.items() if i != 373 and z['status'] == 0}
+# The four-option overview fades the earlier map backdrop under its three links.
+overview_backdrop = {i for i,z in dots.items() if i != 373 and z['status'] < 2}
 bundle_members = {key:sorted(i for i in compared if dots[i]['k']==key) for key in inst}
 map_anchor = (842,307)
 
@@ -171,10 +173,10 @@ def map_labels():
         x,y=net_position(cx,cy)
         label(x,y+r*.855+17,ab,14,muted,b=True,align='center')
 
-def map_dots(time,fade=1):
+def map_dots(time,fade=1,selected=compared):
     for i,z in dots.items():
         pos=net_position(z['x'],z['y'])
-        on=E(time,.15+(i%19)*.058,1.2+(i%19)*.058)*fade if i in compared else 0.
+        on=E(time,.15+(i%19)*.058,1.2+(i%19)*.058)*fade if i in selected else 0.
         circle(*pos,2.65+.48*on,mix('#CEC8C0',green,on))
 
 def ucr_disc(x,y,r,alpha=1):
@@ -244,7 +246,7 @@ bridge_examples=[(10,'Economics','One main field','focus',blue),
                  (374,'Philosophy, economics and environmental science','Your own combination · University College Utrecht example','choose',green)]
 def examples(t,s):
     paint(paper);head('Four ways to shape a degree at UCR','Three examples from the Dutch bachelor landscape')
-    map_background();map_dots(5,1-.79*E(t,0,.8));map_labels()
+    map_background();map_dots(5,1-.79*E(t,0,.8),overview_backdrop);map_labels()
     for j,(i,title,caption,word,col) in enumerate(bridge_examples):
         start=next(a for w,a,_ in all_words['examples'] if w==word)-.45
         y=255+j*119
