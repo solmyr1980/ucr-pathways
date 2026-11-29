@@ -109,6 +109,27 @@ def scene_pixels(scene,t):
     return np.asarray(im.resize((640,360),Image.Resampling.LANCZOS)).astype(float)
 byscene={k['key']:k for k in timing}
 net=byscene['coverage']; butterfly=byscene['butterfly']
+map_scenes=('landscape','field','prescribed','las','reveal','coverage','examples')
+assert set(renderer.institution_labels)==set(renderer.inst)
+assert len(set(renderer.institution_labels.values()))==18
+for key in map_scenes:
+    scene=byscene[key]
+    t=min(8,scene['end']-scene['start']-.3)
+    institutions=[]
+    draw_label=renderer.institution_label
+    def record_institution(key,*args):
+        institutions.append(key)
+        draw_label(key,*args)
+    renderer.institution_label=record_institution
+    try:
+        frame=scene_pixels(scene,t)
+    finally:
+        renderer.institution_label=draw_label
+    assert Counter(institutions)==Counter(renderer.inst.keys()),key
+    map_region=np.s_[140:344,:350]
+    assert np.abs(frame[map_region]-encoded_pixels(scene,t)[map_region]).mean()<4,key
+print('Verified all 18 descriptive institution labels across the seven map scenes.')
+
 for scene,times in [(s,[2,6.9,11.2,ppe-.6,phil+2,env+4,s['end']-s['start']-.3]),
                     (net,[3,6.5,9.6]),(byscene['examples'],[3.8,8.6]),
                     (butterfly,[2,7,11.8])]:

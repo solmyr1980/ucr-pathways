@@ -8,6 +8,26 @@ d=Path(__file__).resolve().parent
 data=json.loads((d/'data.json').read_text()); timing=json.loads((d/'timing.json').read_text())
 dots={int(k):v for k,v in data['dots'].items()}
 inst={r[0]:r[1:] for r in data['inst']}; courses=data['coursemap']; names=data['names']
+institution_labels = {
+    'uva': ('University of', 'Amsterdam'),
+    'rug': ('Groningen',),
+    'leiden': ('Leiden',),
+    'radboud': ('Nijmegen',),
+    'uu': ('Utrecht University',),
+    'vu': ('Vrije Universiteit', 'Amsterdam'),
+    'um': ('Maastricht',),
+    'tilburg': ('Tilburg',),
+    'eur': ('Rotterdam',),
+    'wur': ('Wageningen',),
+    'tud': ('Delft',),
+    'tue': ('Eindhoven',),
+    'ou': ('Open', 'University'),
+    'ut': ('Twente',),
+    'pthu': ('Protestant', 'Theology'),
+    'uvh': ('Humanistic', 'Studies'),
+    'tua': ('Apeldoorn', 'Theology'),
+    'tuu': ('Utrecht', 'Theology'),
+}
 W,H=1920,1080;SX=W/1280; FPS=24
 paper='#FAF8F1';ink='#28232D';plum='#491E34';muted='#625C64';linec='#D6CEC9';wh='#FFFCF5';dust='#F1E7DE';pale='#DDCFD5';dark='#351B2F'
 blue='#345D7C';copper='#A4542D';green='#147363';lilac='#866B8D';cols=[blue,copper,green,lilac]
@@ -58,16 +78,25 @@ def ease_at(t,x):return E(t,x,x+.65)
 def count_label(x,y,count,total,col,caption):
  large(x,y,str(count),79,col);label(x+(164 if count>=100 else 103),y-5,'/ '+str(total),30,muted);label(x,y+36,caption,22,ink)
 def sideleft():line(757,150,757,651,linec)
+def institution_label(key, x, y, radius, size, gap, alpha=1):
+    baseline = y + radius + gap
+    # Alternate the smallest circles' labels between two levels.
+    if key in ('ut', 'uvh', 'tuu'):
+        baseline += 31
+        line(x, y+radius+4, x, baseline-size-3, muted, .75, .6*alpha)
+    lines(x, baseline, institution_labels[key], size, size+2,
+          col=muted, b=True, align='center', a=alpha)
+
 def mapview(key,t,cues,duration):
  active={'field':0,'prescribed':1,'las':2}.get(key,-1)
- for j,(k,(ab,cx,cy,r)) in enumerate(inst.items()):
+ for j,(k,(_,cx,cy,r)) in enumerate(inst.items()):
   p=E(t,.06*j,.06*j+1.0) if key=='landscape' else 1
   if p==0:continue
   rr=r*p; circle(cx,cy,rr,'#F1EDE6',.95);circle(cx,cy,rr,'#C8C1BB',.95,True,1)
-  label(cx,cy+r+20,ab,15,muted,b=True,align='center',a=p)
+  institution_label(k,cx,cy,r,15,20,p)
  cutoff=cues[1][0] if len(cues)>1 else 2
  for i,q in dots.items():
-  k=q['k'];ab,cx,cy,r=inst[k];cat=q['category']
+  k=q['k'];_,cx,cy,r=inst[k];cat=q['category']
   p=E(t,cutoff-.4+(i%11)*.065,cutoff+.8+(i%11)*.065) if key=='landscape' else 1
   if p==0:continue
   x=cx+(q['x']-cx)*p;y=cy+(q['y']-cy)*p
@@ -139,7 +168,11 @@ def category(t,s):
             label(x,y,subject,25,colour if i==0 else muted,b=i==0,a=E(t,.3+i*.13,1+i*.13))
             rule(x,1212,y+16)
     elif k=='prescribed':
-        for i,(name,instname) in enumerate([('Philosophy, Politics and Economics','VU Amsterdam'),('Psychology & Technology','TU Eindhoven'),('Computational Social Science','University of Amsterdam')]):
+        for i,(name,instname) in enumerate([
+            ('Philosophy, Politics and Economics', 'Vrije Universiteit Amsterdam'),
+            ('Psychology & Technology', 'Eindhoven University of Technology'),
+            ('Computational Social Science', 'University of Amsterdam'),
+        ]):
             y=362+i*86;q=E(t,.3+i*.2,1.1+i*.2)
             label(x,y,name,22,ink,b=True,a=q,maxw=419)
             label(x,y+28,instname,18,colour,a=q);rule(x,1212,y+41,q)
@@ -163,15 +196,15 @@ def net_position(x,y):
     return 20+x*.855, 18+y*.89
 
 def map_background():
-    for ab,cx,cy,r in inst.values():
+    for _,cx,cy,r in inst.values():
         x,y=net_position(cx,cy)
         circle(x,y,r*.855,'#F1EDE6')
         circle(x,y,r*.855,'#D2C9C0',1,True,.9)
 
 def map_labels():
-    for ab,cx,cy,r in inst.values():
+    for key,(_,cx,cy,r) in inst.items():
         x,y=net_position(cx,cy)
-        label(x,y+r*.855+17,ab,14,muted,b=True,align='center')
+        institution_label(key,x,y,r*.855,14,17)
 
 def map_dots(time,fade=1,selected=compared):
     for i,z in dots.items():
