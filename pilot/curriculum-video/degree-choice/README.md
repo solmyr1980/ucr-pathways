@@ -2,6 +2,20 @@
 
 This is the approved 3:18 degree-choice video, dated 29 November 2026. It introduces the Dutch bachelor landscape, shows four ways to shape a degree at University College Roosevelt, and ends with the curriculum butterfly, the Program Builder and the interests form.
 
+## Production credits
+
+### The human
+
+The human set the educational direction, decided what the examples should demonstrate, reviewed successive cuts, and approved the academic claims and final video.
+
+### AI
+
+ChatGPT helped draft and revise the script, develop illustrative curricula from UCR’s course and comparison records, and write the animation and editing code. Kokoro Heart generated the narration.
+
+### Rendering
+
+GitHub Actions ran the Python and FFmpeg scripts to render and verify the approved cut.
+
 ## Rebuild with GitHub Actions
 
 Open [Render approved degree-choice video](https://github.com/solmyr1980/ucr-pathways/actions/workflows/render-degree-choice-video.yml), select **Run workflow** on `main`, then open the completed run. Download **UCR-degree-choice-video** from its artifacts. It includes `UCR-degree-choice.mp4` and the English SRT file. The MP4 also includes selectable English captions. Artifacts are retained for 14 days.
