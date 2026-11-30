@@ -357,10 +357,10 @@ zeeland_start = next(t for t in pathways_timing['sentences'] if bridge_start < t
 flood_cue = pathways_timing['cues'][-1][0]
 flood_words={word:start for word,start,_ in words if start>=flood_cue}
 flood_reveals={
-    'ENSENVI211':flood_words['geospatial'],
-    'ENSSUST111':flood_words['flood'],
+    'ENSENVI211':flood_words['geographic'],
+    'ENSSUST111':flood_words['climate'],
     'GOSGATE102':flood_words['law'],
-    'GOSPOLI312':flood_words['public'],
+    'GOSPOLI312':flood_words['political'],
     'GOSSOCI215':flood_words['sociology'],
     'MCCCOMM212':flood_words['communication'],
 }
@@ -630,7 +630,13 @@ def endcard(t,s):
         image_obj(img,x-w/2,248,w,w,alpha=p,nearest=True)
         label(x,617,url,23,green,b=True,align='center',a=p,maxw=536)
     line(640,189,640,644,linec,1,p)
-scenes={'question':question,'landscape':land,'field':category,'prescribed':category,'las':category,'reveal':roosevelt,'coverage':coverage,'examples':examples,'pathways':pathways,'how':how,'pyramid':standard,'turn':hourglass,'butterfly':outlined_butterfly,'builder':endcard}
+from student_stories import draw_story
+def student_story(t,s):
+    draw_story(sys.modules[__name__],t,s)
+
+scenes={'question':question,'landscape':land,'field':category,'prescribed':category,'las':category,'reveal':roosevelt,'coverage':coverage,'examples':examples,'pathways':pathways,'how':how,'pyramid':standard,'turn':hourglass,'butterfly':outlined_butterfly,'builder':endcard,
+        'start_options':student_story,'graduation':student_story,'keep_interests':student_story,
+        'investigate':student_story,'find_focus':student_story,'change_direction':student_story}
 def setup():
  global ctx,surf
  surf=C.ImageSurface(C.FORMAT_RGB24,W,H);ctx=C.Context(surf);ctx.scale(SX,SX);ctx.set_line_cap(C.LINE_CAP_ROUND)
@@ -649,10 +655,12 @@ def render(s):
  stops={'question':3.45,'landscape':s['cues'][-1][0]+2,'field':3.1,'prescribed':3,'las':s.get('second_sentence',0)+1,'reveal':8,'coverage':s['cues'][-1][0]+1,'history':4.4,'biology':s.get('second_sentence',0)+1,'ppe':5.8,'how':.7,'pyramid':8.4,'turn':s['cues'][-1][0]+2.6,'butterfly':s['sentences'][-1]+1,'gate':s['cues'][-1][0]+1.5,'builder':1}
  if key=='question':stops[key]=s['cues'][1][0]+1.25
  if key in ('pyramid','builder'):stops[key]=s['cues'][-1][1]+.25
+ if key=='graduation':stops[key]=word_start('graduation','graduation')+1
+ if key=='start_options':stops[key]=0
  if key in ('field','prescribed','las','pathways','coverage','examples','butterfly'):stops[key]=s['end']-s['start']
  for i in range(n):
   t=i/FPS
-  if i==0 or t<=stops[key]+1/FPS:draw(t,s)
+  if i==0 or t<=stops.get(key,s['end']-s['start'])+1/FPS:draw(t,s)
   proc.stdin.write(surf.get_data())
  proc.stdin.close();assert proc.wait()==0;print(key,n,flush=True)
 if __name__=='__main__':

@@ -1,6 +1,6 @@
 # UCR curriculum video handoff
 
-The [approved 3:18 degree-choice video](degree-choice/README.md) has its own source and GitHub Actions workflow. The notes below record the earlier curriculum-video pilots.
+The [approved 4:43 degree-choice video and animated PowerPoint](degree-choice/README.md) share a GitHub Actions workflow. The notes below record the earlier curriculum-video pilots.
 
 **On hold since 26 November 2026.** Resume production and publication only once the project owner lifts the hold. The last production candidate is the **3:32 Kokoro Heart cut with alumni destinations**. The latest experiment is the **48.5-second silent, question-led cut**. The short cuts are review material. The project had not completed the final human publication review at the time of this handoff.
 

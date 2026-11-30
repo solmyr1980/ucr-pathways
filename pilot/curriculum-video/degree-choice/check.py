@@ -68,8 +68,8 @@ for t,gaps in [(2,blank_for(fields[:1])),(s['cues'][1][0]-.3,blank_for(fields[:1
 def new_courses(t):
     return {i for i,(pix,_) in enumerate(colors_at(t)) if pix[0]<92 and pix[1]-pix[0]>44}
 # Sample the encoded cards on both sides of each spoken cue.
-expected_words=[('geospatial','ENSENVI211'),('flood','ENSSUST111'),('law','GOSGATE102'),
-                ('public','GOSPOLI312'),('sociology','GOSSOCI215'),('communication','MCCCOMM212')]
+expected_words=[('geographic','ENSENVI211'),('climate','ENSSUST111'),('law','GOSGATE102'),
+                ('political','GOSPOLI312'),('sociology','GOSSOCI215'),('communication','MCCCOMM212')]
 visible=set()
 for word,code in expected_words:
     begin=next(a for token,a,b in renderer.words if token==word and a>=add)
@@ -186,10 +186,10 @@ assert 1.8<ppe-(s['cues'][2][1]+.62)<2.25
 assert 1.5<env-s['cues'][4][1]<2.25
 assert .6<bridge-s['cues'][5][1]<.7
 
-assert 'use geospatial data to map flood risk' in script
-assert 'geospatial data' in ' '.join(captions.split())
+assert 'geographic information science maps flood risk' in script
+assert 'geographic information science maps flood risk' in ' '.join(captions.split())
 words=json.loads((root/'words.json').read_text())['pathways']
-assert next(a for w,a,_ in words if w=='geospatial')==renderer.flood_reveals['ENSENVI211']
+assert next(a for w,a,_ in words if w=='geographic')==renderer.flood_reveals['ENSENVI211']
 # Measure the two label rows at fade-in and at full visibility for every cue.
 pairs = [('Left wing', 'Open courses'), ('Spine', 'Gateways'),
          ('Right wing', 'Gateway-dependent courses')]

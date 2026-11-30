@@ -1,6 +1,6 @@
 # UCR curriculum video — pilot production brief and handoff
 
-The [approved 3:18 degree-choice video](degree-choice/README.md) has its own source and GitHub Actions workflow. The notes below record the earlier curriculum-video pilots.
+The [approved 4:43 degree-choice video and animated PowerPoint](degree-choice/README.md) share a GitHub Actions workflow. The notes below record the earlier curriculum-video pilots.
 
 **Status, 26 November 2026:** The video project is on hold. Start with the [video handoff](HANDOFF.md) for the viewing order, decisions, archive filenames and restart point.
 

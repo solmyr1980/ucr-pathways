@@ -1,21 +1,33 @@
-name: Render approved degree-choice video
+name: Build the degree-choice video and PowerPoint
 
 on:
   workflow_dispatch:
+    inputs:
+      narration:
+        description: Use the approved Heart take or synthesize a fresh review take
+        type: choice
+        options: [approved, regenerate]
+        default: approved
   push:
     branches: [main]
     paths:
       - 'pilot/curriculum-video/degree-choice/**'
+      - 'pilot/curriculum-video/narrate.py'
+      - 'pilot/curriculum-video/subtitles.py'
       - '.github/workflows/render-degree-choice-video.yml'
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
-  render:
+  build:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render degree-choice video]')
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       VIDEO_DIR: pilot/curriculum-video/degree-choice
       OPENBLAS_NUM_THREADS: '1'
@@ -23,12 +35,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Install rendering dependencies
+      - name: Install build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg libcairo2 fonts-liberation fonts-noto-core
@@ -36,7 +47,26 @@ jobs:
           test "$(fc-match --format '%{family}' 'Noto Serif Display')" = 'Noto Serif Display'
           test "$(fc-match --format '%{family}' 'Liberation Sans')" = 'Liberation Sans'
 
-      - name: Render and verify the approved cut
+      - name: Synthesize a fresh narration take for review
+        if: inputs.narration == 'regenerate'
+        env:
+          KOKORO_RELEASE: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+        run: |
+          python -m pip install kokoro-onnx==0.4.9 onnxruntime==1.32.0 pocketsphinx==5.0.4
+          model="$RUNNER_TEMP/kokoro"
+          mkdir -p "$model"
+          curl --fail --silent --show-error --location --retry 3 "$KOKORO_RELEASE/kokoro-v1.0.onnx" -o "$model/kokoro-v1.0.onnx"
+          curl --fail --silent --show-error --location --retry 3 "$KOKORO_RELEASE/voices-v1.0.bin" -o "$model/voices-v1.0.bin"
+          (
+            cd "$model"
+            sha256sum -c <<'CHECKSUMS'
+          7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  kokoro-v1.0.onnx
+          bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin
+          CHECKSUMS
+          )
+          python "$VIDEO_DIR/synthesize.py" "$model"
+
+      - name: Render and verify the MP4 and PowerPoint
         run: |
           output="$RUNNER_TEMP/degree-choice-video"
           mkdir -p "$output"
@@ -44,10 +74,12 @@ jobs:
           python "$VIDEO_DIR/finish.py" "$output/UCR-degree-choice.mp4"
           python "$VIDEO_DIR/check.py" "$output/UCR-degree-choice.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
           cp "$VIDEO_DIR/captions.srt" "$output/UCR-degree-choice.en.srt"
+          python "$VIDEO_DIR/presentation/build.py" "$output/UCR-Choosing-a-Bachelors-Degree.pptx"
+          python "$VIDEO_DIR/presentation/verify.py" "$output/UCR-Choosing-a-Bachelors-Degree.pptx" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: UCR-degree-choice-video
+          name: ${{ inputs.narration == 'regenerate' && 'UCR-degree-choice-review' || 'UCR-degree-choice-video' }}
           path: ${{ runner.temp }}/degree-choice-video/
           if-no-files-found: error
           retention-days: 14
