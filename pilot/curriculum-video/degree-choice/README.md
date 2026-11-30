@@ -4,7 +4,7 @@ The approved 4:43 cut dated 30 November 2026 introduces the Dutch bachelor lands
 
 ## PowerPoint for live presentation
 
-[Download the animated PowerPoint](UCR-Choosing-a-Bachelors-Degree.pptx). Open it in Slide Show mode and advance the builds on the `[Click]` cues in the speaker notes. The 24 slides include an open-slots view between Focus and Change Focus. Combine opens with both computing and media highlighted in semester one. On Investigate, each click highlights the courses that answer the next part of the approved narration. The two-row legend groups disciplines that contribute together.
+[Download the animated PowerPoint](UCR-Choosing-a-Bachelors-Degree.pptx). Open it in Slide Show mode and advance the builds on the `[Click]` cues in the speaker notes. The 24 slides include an open-slots view between Focus and Change Focus. Combine opens with both computing and media highlighted in semester one. Investigate highlights Environmental Science and Sustainability in one click, followed by Economics, Mathematics and Statistics, and Philosophy. Law and Political Science share a click but have distinct colors and legend entries. Sociology and Communication appear in the same way.
 
 ## Build with GitHub Actions
 

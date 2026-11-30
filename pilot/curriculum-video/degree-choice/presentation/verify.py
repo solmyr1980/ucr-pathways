@@ -47,23 +47,24 @@ def main(path):
                 assert bars == ["969098", "94557A", "345D7C", "345D7C"]  # PPD, media, computing, computing
             if title == "Investigate the Zeeland question":
                 original = dict(storyboard)["investigate"]
-                assert note_lines == [original[0], *("[Click] " + line for line in original[1:])]
+                assert note_lines == [original[0], "[Click] " + " ".join(original[1:4]),
+                                      *("[Click] " + line for line in original[4:])]
                 assert "psychology" not in " ".join(texts).casefold()
-                groups = investigate_groups()
                 frames = slide.findall("p:cSld/p:spTree/p:grpSp", ns)
-                names = [frame.find("p:nvGrpSpPr/p:cNvPr", ns).get("name") for frame in frames]
-                assert names == [label for _, label, _, _ in groups] + ["All contributions"]
+                assert len(frames) == 7
                 positions = [set(), set()]
-                for i, (row, label, color, codes) in enumerate(groups):
-                    subjects = normalized(label.replace("&", "and"))
-                    assert normalized(original[i+1])[:len(subjects)] == subjects
-                    frame = frames[i]
+                expected_bars = [[] for _ in frames]
+                for row, reveal, label, color, codes in investigate_groups():
+                    frame = frames[reveal-1]
                     label_shape = frame.xpath("p:sp[p:txBody/a:p/a:r/a:t=$label]", namespaces=ns, label=label)
                     assert len(label_shape) == 1
                     positions[row].add(label_shape[0].find("p:spPr/a:xfrm/a:off", ns).get("y"))
+                    expected_bars[reveal-1].extend([color[1:].upper()] * len(codes))
+                for frame, expected in zip(frames, expected_bars, strict=True):
                     bars = frame.xpath("p:sp[p:spPr/a:xfrm/a:ext[@cx='66675' and @cy='571500']]"
                                        "/p:spPr/a:solidFill/a:srgbClr/@val", namespaces=ns)
-                    assert bars == [color[1:].upper()] * len(codes)
+                    assert sorted(bars) == sorted(expected)
+                assert all(len(set(expected_bars[index])) == 2 for index in (4, 5))
                 assert len(positions[0]) == len(positions[1]) == 1 and positions[0] != positions[1]
             if title == "Room to change focus":
                 vacancies = sum(len(set(map(course_code, old)) - set(map(course_code, new)))

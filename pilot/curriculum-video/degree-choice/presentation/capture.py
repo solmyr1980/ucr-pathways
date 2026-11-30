@@ -272,10 +272,15 @@ slide('keep_interests','Combine computing and media',
       [(0,'First semester in both fields'),(1,'Build the combination')],
       [text[0],'[Click] '+text[1]], draw=stories.combine)
 text=script['investigate']
-groups=[label for _,label,_,_ in stories.investigate_groups()]
+investigate_stages = {}
+for _, reveal, label, _, _ in stories.investigate_groups():
+    investigate_stages.setdefault(reveal, []).append(label)
 slide('investigate','Investigate the Zeeland question',
-      list(enumerate(['The Zeeland question', *groups, 'All contributions'])),
-      [text[0], *('[Click] '+line for line in text[1:])], draw=stories.investigate, replace=True)
+      list(enumerate(['The Zeeland question',
+                      *(' and '.join(labels) for labels in investigate_stages.values()),
+                      'All contributions'])),
+      [text[0], '[Click] ' + ' '.join(text[1:4]), *('[Click] '+line for line in text[4:])],
+      draw=stories.investigate, replace=True)
 text=script['find_focus']
 slide('find_focus','Explore and find a focus',
       list(enumerate(['Try three subjects','Discover a focus in psychology','Build around psychology'])),

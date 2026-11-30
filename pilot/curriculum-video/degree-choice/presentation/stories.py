@@ -6,25 +6,31 @@ from student_stories import (
 )
 
 
-# One group per sentence in the approved narration, in reading order.
+# The legend follows the narration. The last two clicks each reveal two disciplines.
 INVESTIGATE_ROWS = (
-    (("sustainability", "environmental", "climate"), ("geographic",), ("ecological", "water")),
-    (("economics",), ("mathematics", "applied"), ("philosophy",),
-     ("law", "political"), ("sociology", "communication")),
+    (
+        (1, "Environmental Science and Sustainability",
+         ("sustainability", "environmental", "climate", "geographic", "ecological", "water")),
+        (2, "Economics", ("economics",)),
+        (3, "Mathematics and Statistics", ("mathematics", "applied")),
+        (4, "Philosophy", ("philosophy",)),
+    ),
+    (
+        (5, "Law", ("law",)),
+        (5, "Political Science", ("political",)),
+        (6, "Sociology", ("sociology",)),
+        (6, "Communication", ("communication",)),
+    ),
 )
 
 
 def investigate_groups():
-    blocks = {key: (label, color, codes) for key, label, color, codes in INVESTIGATE_BLOCKS}
-    groups = []
+    blocks = {key: (color, codes) for key, _, color, codes in INVESTIGATE_BLOCKS}
     for row, entries in enumerate(INVESTIGATE_ROWS):
-        for keys in entries:
-            first, color, _ = blocks[keys[0]]
-            names = [first, *(blocks[key][0].lower() for key in keys[1:])]
-            label = ", ".join(names[:-1]) + " & " + names[-1] if len(names) > 1 else first
-            codes = tuple(code for key in keys for code in blocks[key][2])
-            groups.append((row, label, color, codes))
-    return groups
+        for reveal, label, keys in entries:
+            color = blocks[keys[0]][0]
+            codes = tuple(code for key in keys for code in blocks[key][1])
+            yield row, reveal, label, color, codes
 
 
 def combine(R, stage):
@@ -88,10 +94,10 @@ def investigate(R, stage):
     plan = R.pathway_plans[3]
     case_heading(R, "Investigate", plan["label"])
     grid(R)
-    groups = investigate_groups()
+    groups = list(investigate_groups())
     styles = {
         code: (color, stage == reveal)
-        for reveal, (_, _, color, codes) in enumerate(groups, 1) if stage >= reveal
+        for _, reveal, _, color, codes in groups if stage >= reveal
         for code in codes
     }
     courses = flatten([semester["courses"] for semester in plan["schedule"]["semesters"]])
@@ -100,15 +106,15 @@ def investigate(R, stage):
         card(R, i, course, accent, emphasis=emphasis)
 
     left = [52, 52]
-    for reveal, (row, label, color, _) in enumerate(groups, 1):
+    for row, reveal, label, color, _ in groups:
         baseline = (620, 652)[row]
         x = left[row]
-        R.font(17, 0, False)
+        R.font(20, 0, True)
         width = R.ctx.text_extents(label)[4]
         if stage >= reveal:
             if stage == reveal:
                 R.rect(x-5, baseline-18, width+28, 25, R.mix(R.paper, color, .22))
             R.rect(x, baseline-13, 13, 13, color)
-            R.label(x+19, baseline, label, 17, R.ink)
+            R.label(x+19, baseline, label, 20, R.ink, b=True)
         assert x + 19 + width <= 1228, label
         left[row] += width + 39
