@@ -137,8 +137,6 @@ motion_cues = [
     ('field','economics',1.15,np.s_[167:214,330:395]),
     ('pyramid','earlier',1.05,np.s_[116:286,115:324]),
     ('pyramid','stand',.7,np.s_[111:160,509:541]),
-    ('builder','try',.6,np.s_[91:119,99:239]),
-    ('builder','tell',.6,np.s_[91:119,399:539]),
 ]
 for key,word,delay,region in motion_cues:
     scene=byscene[key]
@@ -147,6 +145,19 @@ for key,word,delay,region in motion_cues:
     after=scene_pixels(scene,start+delay)[region]
     assert (np.abs(after-before).max(axis=2)>25).sum()>20,(key,word)
     assert np.abs(after-encoded_pixels(scene,start+delay)[region]).mean()<4,(key,word)
+
+# The closing links are highlighted by green underlines. Check those directly
+# in the exported frames so differences in scaling the text do not affect the cue check.
+def green_pixels(time, center):
+    pixels = encoded_pixels(byscene['builder'], time)[112:117,center-17:center+17]
+    return np.count_nonzero(pixels[:,:,1] - pixels[:,:,0] > 20)
+
+
+for word, center in [('try',169), ('tell',469)]:
+    start = renderer.word_start('builder', word)
+    before = green_pixels(start-.42, center)
+    after = green_pixels(start+.6, center)
+    assert before < 6 and after > 12, (word, before, after)
 print('Verified the timed economics link, prerequisite and independent-study cues, and both closing highlights.')
 
 for scene,times in [(s,[2,6.9,11.2,ppe-.6,phil+2,env+4,s['end']-s['start']-.3]),
