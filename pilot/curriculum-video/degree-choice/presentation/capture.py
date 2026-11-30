@@ -269,18 +269,13 @@ slide('change_direction','Change focus',[('revised','Build the new plan')],
       ['And build '+revised], draw=stories.focus)
 text=script['keep_interests']
 slide('keep_interests','Combine computing and media',
-      [(1.,'Start combining subjects'),(finish('keep_interests'),'Build the combination')],
-      [text[0],'[Click] '+text[1]])
+      [(0,'First semester in both fields'),(1,'Build the combination')],
+      [text[0],'[Click] '+text[1]], draw=stories.combine)
+text=script['investigate']
+groups=[label for _,label,_,_ in stories.investigate_groups()]
 slide('investigate','Investigate the Zeeland question',
-      list(enumerate(['The Zeeland question','Environmental Studies, Sustainability and Delta Challenges',
-                      'Economics, Mathematics and Psychology','Philosophy, Law and Political Science',
-                      'Sociology and Communication'])),
-      [script['investigate'][0],
-       '[Click] Environmental Studies, Sustainability and Delta Challenges help explain flood risk and explore ways to adapt.',
-       '[Click] Economics asks who pays. Mathematics and Psychology contribute ways to analyse evidence.',
-       '[Click] Philosophy asks what we owe future generations. Law and Political Science ask who decides.',
-       '[Click] Sociology and Communication ask which voices are heard.',
-       script['investigate'][-1]], draw=stories.investigate, replace=True)
+      list(enumerate(['The Zeeland question', *groups, 'All contributions'])),
+      [text[0], *('[Click] '+line for line in text[1:])], draw=stories.investigate, replace=True)
 text=script['find_focus']
 slide('find_focus','Explore and find a focus',
       list(enumerate(['Try three subjects','Discover a focus in psychology','Build around psychology'])),

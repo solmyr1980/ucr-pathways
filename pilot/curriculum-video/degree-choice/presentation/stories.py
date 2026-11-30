@@ -1,30 +1,41 @@
 """Stable, presenter-controlled layouts for the UCR student examples."""
 
 from student_stories import (
-    BUSINESS, COGNITION, MEDIA, NEUTRAL, align_shared_courses, card, case_heading,
+    BUSINESS, COGNITION, INVESTIGATE_BLOCKS, MEDIA, NEUTRAL, align_shared_courses, card, case_heading,
     course_code, flatten, grid, legend, plans,
 )
 
 
-# Use UCR track names, including tracks supported by the gateway courses.
-# The research-methods gateway and Personal & Professional Development stay neutral.
+# One group per sentence in the approved narration, in reading order.
 INVESTIGATE_ROWS = (
-    (
-        ("Environmental Studies", "#26776A", ("ENSENVI112", "ENSENVI211"), 1),
-        ("Sustainability", "#387F8F", ("ENSGATE101", "ENSSUST111"), 1),
-        ("Delta Challenges", "#5D7542", ("ENSDELT111", "ENSDELT211"), 1),
-        ("Economics", BUSINESS, ("BENECON111", "BENECON314", "BENECON311", "BENECON211", "BENECON312"), 2),
-        ("Mathematics", "#555E91", ("DISGATE102", "DISMATH314"), 2),
-        ("Psychology", COGNITION, ("HCBPSYC211",), 2),
-    ),
-    (
-        ("Philosophy", "#82609A", ("GOSPHIL111", "GOSPHIL212", "GOSPHIL313"), 3),
-        ("Law", "#784056", ("GOSGATE102",), 3),
-        ("Political Science", "#A64E3D", ("GOSPOLI111", "GOSPOLI312"), 3),
-        ("Sociology", "#927624", ("GOSSOCI215",), 4),
-        ("Communication", "#A14F76", ("MCCCOMM212",), 4),
-    ),
+    (("sustainability", "environmental", "climate"), ("geographic",), ("ecological", "water")),
+    (("economics",), ("mathematics", "applied"), ("philosophy",),
+     ("law", "political"), ("sociology", "communication")),
 )
+
+
+def investigate_groups():
+    blocks = {key: (label, color, codes) for key, label, color, codes in INVESTIGATE_BLOCKS}
+    groups = []
+    for row, entries in enumerate(INVESTIGATE_ROWS):
+        for keys in entries:
+            first, color, _ = blocks[keys[0]]
+            names = [first, *(blocks[key][0].lower() for key in keys[1:])]
+            label = ", ".join(names[:-1]) + " & " + names[-1] if len(names) > 1 else first
+            codes = tuple(code for key in keys for code in blocks[key][2])
+            groups.append((row, label, color, codes))
+    return groups
+
+
+def combine(R, stage):
+    R.paint(R.paper)
+    case_heading(R, "Combine", "Computing and media")
+    grid(R)
+    terms = plans()["keep"]
+    for i, course in enumerate(flatten(terms[:1] if stage == 0 else terms)):
+        accent = {"DIS": R.blue, "MCC": MEDIA}.get(course_code(course)[:3], NEUTRAL)
+        card(R, i, course, accent)
+    legend(R, [("Computing", R.blue, 1), ("Media", MEDIA, 1)])
 
 
 def focus(R, stage):
@@ -77,10 +88,10 @@ def investigate(R, stage):
     plan = R.pathway_plans[3]
     case_heading(R, "Investigate", plan["label"])
     grid(R)
+    groups = investigate_groups()
     styles = {
         code: (color, stage == reveal)
-        for row in INVESTIGATE_ROWS
-        for _, color, codes, reveal in row if stage >= reveal
+        for reveal, (_, _, color, codes) in enumerate(groups, 1) if stage >= reveal
         for code in codes
     }
     courses = flatten([semester["courses"] for semester in plan["schedule"]["semesters"]])
@@ -88,15 +99,16 @@ def investigate(R, stage):
         accent, emphasis = styles.get(course_code(course), (NEUTRAL, 0))
         card(R, i, course, accent, emphasis=emphasis)
 
-    for baseline, row in zip((620, 652), INVESTIGATE_ROWS, strict=True):
-        x = 152
-        for label, color, _, reveal in row:
-            R.font(18, 0, True)
-            width = R.ctx.text_extents(label)[4]
-            if stage >= reveal:
-                if stage == reveal:
-                    R.rect(x-5, baseline-18, width+28, 25, R.mix(R.paper, color, .22))
-                R.rect(x, baseline-13, 13, 13, color)
-                R.label(x+19, baseline, label, 18, R.ink, b=True)
-            x += width + 35
-        assert x - 16 <= 1228, (baseline, x)
+    left = [52, 52]
+    for reveal, (row, label, color, _) in enumerate(groups, 1):
+        baseline = (620, 652)[row]
+        x = left[row]
+        R.font(17, 0, False)
+        width = R.ctx.text_extents(label)[4]
+        if stage >= reveal:
+            if stage == reveal:
+                R.rect(x-5, baseline-18, width+28, 25, R.mix(R.paper, color, .22))
+            R.rect(x, baseline-13, 13, 13, color)
+            R.label(x+19, baseline, label, 17, R.ink)
+        assert x + 19 + width <= 1228, label
+        left[row] += width + 39

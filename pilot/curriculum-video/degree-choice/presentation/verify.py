@@ -11,7 +11,7 @@ from animate import ns
 
 DIRECTORY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(DIRECTORY))
-from stories import INVESTIGATE_ROWS, course_code, plans
+from stories import course_code, investigate_groups, plans
 
 parse = E.fromstring
 
@@ -37,23 +37,34 @@ def main(path):
             notes = parse(deck.read(f"ppt/notesSlides/notesSlide{index}.xml"))
             note_lines = notes.xpath("//a:t/text()", namespaces=ns)
             texts = slide.xpath("//a:t/text()", namespaces=ns)
+            all_notes.extend(line for line in note_lines if not re.fullmatch(r"\[.*\]", line)
+                             and not line.startswith("[Source for "))
+            if title == "Combine computing and media":
+                opening = slide.find("p:cSld/p:spTree", ns)
+                assert {"Computing", "Media"} <= set(opening.xpath("p:sp//a:t/text()", namespaces=ns))
+                bars = opening.xpath("p:sp[p:spPr/a:xfrm/a:ext[@cx='38100' and @cy='571500']]"
+                                     "/p:spPr/a:solidFill/a:srgbClr/@val", namespaces=ns)
+                assert bars == ["969098", "94557A", "345D7C", "345D7C"]  # PPD, media, computing, computing
             if title == "Investigate the Zeeland question":
                 original = dict(storyboard)["investigate"]
-                assert note_lines[0] == original[0] and note_lines[-1] == original[-1]
-                label_rows = []
-                for row in INVESTIGATE_ROWS:
-                    row_positions = set()
-                    for label, *_ in row:
-                        assert label in texts and label in " ".join(note_lines)
-                        shapes = slide.xpath("//p:sp[p:txBody/a:p/a:r/a:t=$label]", namespaces=ns, label=label)
-                        row_positions.update(shape.find("p:spPr/a:xfrm/a:off", ns).get("y")
-                                             for shape in shapes)
-                    assert len(row_positions) == 1
-                    label_rows.extend(row_positions)
-                assert len(set(label_rows)) == 2
-            else:
-                all_notes.extend(line for line in note_lines if not re.fullmatch(r"\[.*\]", line)
-                                 and not line.startswith("[Source for "))
+                assert note_lines == [original[0], *("[Click] " + line for line in original[1:])]
+                assert "psychology" not in " ".join(texts).casefold()
+                groups = investigate_groups()
+                frames = slide.findall("p:cSld/p:spTree/p:grpSp", ns)
+                names = [frame.find("p:nvGrpSpPr/p:cNvPr", ns).get("name") for frame in frames]
+                assert names == [label for _, label, _, _ in groups] + ["All contributions"]
+                positions = [set(), set()]
+                for i, (row, label, color, codes) in enumerate(groups):
+                    subjects = normalized(label.replace("&", "and"))
+                    assert normalized(original[i+1])[:len(subjects)] == subjects
+                    frame = frames[i]
+                    label_shape = frame.xpath("p:sp[p:txBody/a:p/a:r/a:t=$label]", namespaces=ns, label=label)
+                    assert len(label_shape) == 1
+                    positions[row].add(label_shape[0].find("p:spPr/a:xfrm/a:off", ns).get("y"))
+                    bars = frame.xpath("p:sp[p:spPr/a:xfrm/a:ext[@cx='66675' and @cy='571500']]"
+                                       "/p:spPr/a:solidFill/a:srgbClr/@val", namespaces=ns)
+                    assert bars == [color[1:].upper()] * len(codes)
+                assert len(positions[0]) == len(positions[1]) == 1 and positions[0] != positions[1]
             if title == "Room to change focus":
                 vacancies = sum(len(set(map(course_code, old)) - set(map(course_code, new)))
                                 for old, new in zip(plans()["before"], plans()["after"], strict=True))
@@ -80,7 +91,7 @@ def main(path):
         empty = titles.index("Room to change focus")
         assert titles[empty-1:empty+2] == ["Focus","Room to change focus","Change focus"]
         spoken = " ".join(re.sub(r"^\[Click[^\]]*\]\s*", "", line) for line in all_notes)
-        expected = " ".join(line for key, scene in storyboard if key != "investigate" for line in scene)
+        expected = " ".join(line for _, scene in storyboard for line in scene)
         a, b = normalized(spoken), normalized(expected)
         if a != b:
             from difflib import SequenceMatcher
