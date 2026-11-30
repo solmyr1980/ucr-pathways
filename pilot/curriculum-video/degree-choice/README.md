@@ -4,7 +4,7 @@ The approved 4:43 cut dated 30 November 2026 introduces the Dutch bachelor lands
 
 ## PowerPoint for live presentation
 
-[Download the animated PowerPoint](UCR-Choosing-a-Bachelors-Degree.pptx). Open it in Slide Show mode and advance the builds on the `[Click]` cues in the speaker notes. The 23 slides follow the approved narration.
+[Download the animated PowerPoint](UCR-Choosing-a-Bachelors-Degree.pptx). Open it in Slide Show mode and advance the builds on the `[Click]` cues in the speaker notes. The 24 slides include an open-slots view between Focus and Change Focus. Investigate uses UCR’s track names in the legend and speaker notes.
 
 ## Build with GitHub Actions
 

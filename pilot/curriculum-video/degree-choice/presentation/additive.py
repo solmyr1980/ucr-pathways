@@ -66,7 +66,7 @@ def bigger_code(x,y,t,sz=20,*args,**kwargs):
     original_label(x,y,t,8.5 if t in course_codes else sz,*args,**kwargs)
 r.label=bigger_code
 try:
-    butterfly=source.snapshot('butterfly',11.35)
+    butterfly=source.snapshot('butterfly',source.finish('butterfly'))
 finally:
     r.label=original_label
 tile_steps={}

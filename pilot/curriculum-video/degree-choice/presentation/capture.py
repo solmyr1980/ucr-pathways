@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import render as video
 from cairocffi import Context, ImageSurface, FORMAT_RGB24
+import stories
 
 context = Context(ImageSurface(FORMAT_RGB24, 1280, 720))
 ctx = video.ctx = context
@@ -106,7 +107,7 @@ def freeze(o):
         return tuple(freeze(v) for v in o)
     return o
 
-def snapshot(key,t):
+def snapshot(key,t,draw=None):
     ops.clear()
     if key=='coverage':
         original_dots,original_examples=video.map_dots,video.example_patterns
@@ -119,7 +120,13 @@ def snapshot(key,t):
         video.map_dots=dots
         video.example_patterns=lambda t: original_examples(t) if t>8 else None
     try:
-        ctx.save(); video.scenes[key](t,scenes[key]); ctx.restore(); ctx.new_path()
+        ctx.save()
+        if draw is None:
+            video.scenes[key](t,scenes[key])
+        else:
+            draw(video,t)
+        ctx.restore()
+        ctx.new_path()
     finally:
         if key=='coverage':
             video.map_dots,video.example_patterns=original_dots,original_examples
@@ -159,12 +166,22 @@ def merge(states):
     return slots
 
 slides=[]
-def slide(key,title,stages,narration):
-    frames=[snapshot(key,t) for t,_ in stages]
+def slide(key,title,stages,narration,*,draw=None,replace=False):
+    frames=[snapshot(key,t,draw) for t,_ in stages]
     notes='\n\n'.join(narration)
     assert sum(p.startswith('[Click') for p in narration)==len(stages)-1, title
+    if replace:
+        # Each click covers the previous drawing in one group. This avoids
+        # simultaneous exit and entrance effects on text in the same place.
+        objects = []
+        for step, frame in enumerate(frames):
+            if step:
+                frame.insert(0, ('rect',0,0,1280,720,background,1,False,0))
+            objects.extend(dict(op=op,states=list(range(step,len(frames)))) for op in frame)
+    else:
+        objects = merge(frames)
     slides.append(dict(title=title,key=key,background=background,stages=[s for _,s in stages],
-                       objects=merge(frames),notes=notes))
+                       objects=objects,notes=notes,additive=replace))
 
 slide('question','Which bachelor’s degree should you choose?',
       [(2.3,'Opening question'),(4.,'How much to decide before starting')],
@@ -219,43 +236,55 @@ slide('pyramid','One way to structure a degree',
        '[Click] More specialised subjects come later.',
        '[Click] Some of those subjects really do need earlier preparation.',
        '[Click] Others can stand on their own.'])
+def draw_turn(R, time):
+    # Use the same labels as the map once the schematic has completed its quarter turn.
+    turn = finish('turn')
+    original = R.label
+    def label(x,y,value,*args,**kwargs):
+        if time == turn and value == 'Advanced study' and y == 665:
+            value = 'Gateway-dependent courses'
+        original(x,y,value,*args,**kwargs)
+    R.label = label
+    try:
+        R.hourglass(time,scenes['turn'])
+    finally:
+        R.label = original
+
 slide('turn','How UCR organises its curriculum',
-      [(.6,'Starting arrangement'),(5.3,'Opening courses earlier'),(13.1,'Butterfly arrangement')],
+      [(.6,'Starting arrangement'),(5.3,'Opening courses earlier'),(finish('turn'),'Butterfly arrangement')],
       ['At Roosevelt, we look at what each subject actually needs.',
        '[Click] If a course can stand on its own, we open it up earlier. Sometimes the course itself can teach the background you need.',
-       '[Click] '+script['turn'][1]])
+       '[Click] '+script['turn'][1]], draw=draw_turn, replace=True)
 slide('butterfly','The UCR curriculum',
       [(.7,'Six clusters'),(5.55,'Left wing and open courses'),(8.2,'Spine and gateways'),(11.35,'Right wing and dependent courses')],
       ['[Click] '+script['butterfly'][0],'[Click] '+script['butterfly'][1],'[Click] '+script['butterfly'][2]])
-slide('start_options','Ways to start at UCR',[(0.,'The UCR curriculum')],script['start_options'])
 text=script['change_direction']
-slide('change_direction','Focus and change focus',
-      [(c('change_direction',1)-.15,'Focus on sustainable business'),
-       (at('change_direction','course'),'A sustainability course'),
-       (finish('change_direction'),'Change focus to clean energy and resources')],
-      [text[0],'[Click] '+text[1],'[Click] '+text[2]])
+slide('start_options','Focus',
+      [('initial','Focus on sustainable business'),('discovery','A sustainability course')],
+      [*script['start_options'],text[0],'[Click] '+text[1]], draw=stories.focus, replace=True)
+retained, revised = text[2].split(' and build ',1)
+slide('change_direction','Room to change focus',[('vacancies','Open slots')],
+      [retained+'.'], draw=stories.focus)
+slide('change_direction','Change focus',[('revised','Build the new plan')],
+      ['And build '+revised], draw=stories.focus)
 text=script['keep_interests']
 slide('keep_interests','Combine computing and media',
       [(1.,'Start combining subjects'),(finish('keep_interests'),'Build the combination')],
       [text[0],'[Click] '+text[1]])
-key='investigate'
-text=script[key]
-titles=['The Zeeland question','Sustainability science, environmental studies and climate science',
-        'Geographic information science','Ecological engineering and water management',
-        'Economics','Mathematics and applied statistics','Philosophy','Law and political science',
-        'Sociology and communication','The full curriculum']
-markers=['seas','climate','geographic','water','economics','applied','philosophy',
-         'political','communication']
-slide(key,'Investigate the Zeeland question',
-      [(at(key,word,.58),title) for word,title in zip(markers,titles[:-1],strict=True)]
-      + [(finish(key),titles[-1])],
-      [text[0], *('[Click] '+line for line in text[1:])])
+slide('investigate','Investigate the Zeeland question',
+      list(enumerate(['The Zeeland question','Environmental Studies, Sustainability and Delta Challenges',
+                      'Economics, Mathematics and Psychology','Philosophy, Law and Political Science',
+                      'Sociology and Communication'])),
+      [script['investigate'][0],
+       '[Click] Environmental Studies, Sustainability and Delta Challenges help explain flood risk and explore ways to adapt.',
+       '[Click] Economics asks who pays. Mathematics and Psychology contribute ways to analyse evidence.',
+       '[Click] Philosophy asks what we owe future generations. Law and Political Science ask who decides.',
+       '[Click] Sociology and Communication ask which voices are heard.',
+       script['investigate'][-1]], draw=stories.investigate, replace=True)
 text=script['find_focus']
 slide('find_focus','Explore and find a focus',
-      [(at('find_focus','psychology',.65),'Try three subjects'),
-       (at('find_focus','build',-.25),'Discover a focus'),
-       (finish('find_focus'),'Build around psychology')],
-      [text[0], *('[Click] '+line for line in text[1:])])
+      list(enumerate(['Try three subjects','Discover a focus in psychology','Build around psychology'])),
+      [text[0], *('[Click] '+line for line in text[1:])], draw=stories.explore, replace=True)
 text=script['graduation']
 slide('graduation','Students who graduate within three years',
       [(at('graduation','build',.7),'Build on what you discover'),
