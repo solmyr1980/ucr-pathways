@@ -14,7 +14,10 @@ assert Counter(x['category'] for x in entries.values())=={0:272,1:166,2:12,3:4}
 external=[v for k,v in entries.items() if k!='373']
 assert Counter(x['status'] for x in external)=={0:315,1:43,2:63,3:15,4:17}
 script=(root/'script.json').read_text().lower()
-captions=(root/'captions.srt').read_text().lower()
+captions=' '.join(
+    line for line in (root/'captions.srt').read_text().lower().splitlines()
+    if '-->' not in line and not line.strip().isdigit()
+)
 for unwanted in ['tilburg','semesters','econometrics','739','geography','seven hundred','five of']:
     assert unwanted not in script and unwanted not in captions
 streams=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',mp4]))['streams']
