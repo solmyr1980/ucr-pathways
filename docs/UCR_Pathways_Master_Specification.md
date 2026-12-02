@@ -110,7 +110,7 @@ The answer may contain disciplines, topics, questions, problems, practical inter
 
 Production must preserve the student's original wording, interpret it academically, avoid assuming that the first-mentioned interest is more important, and avoid manufacturing weak curricular matches. For a student who supplies one interest, broaden through meaningful subfields, questions and neighbouring perspectives rather than inventing a second interest.
 
-Use only interests supported by documented UCR course content to construct and differentiate programmes. Preserve unsupported interests only in the original student statement. Where a student supplies several interests, programmes may legitimately vary their relative emphasis or organise them differently. Where the input supports only one defensible programme, do not invent additional programmes. Select the external Dutch bachelor later as a useful comparison point; do not use it to generate or name the student's UCR programmes.
+**Academic scope is a hard requirement.** Use only academic interests expressed in the submission and supported by documented UCR course content to interpret it, construct programmes and choose a comparator. Preserve non-academic material and unsupported interests only in the verbatim statement. If no supported academic interest remains, stop student record production. Where a student supplies several supported academic interests, programmes may legitimately vary their relative emphasis or organise them differently. Where the input supports only one defensible programme, do not invent additional programmes. Select the external Dutch bachelor later as a useful comparison point; do not use it to generate or name the student's UCR programmes.
 
 ## 3.2 Student app journey
 
@@ -133,7 +133,7 @@ The welcome screen should provide access to two views of the same approved perso
 
 The interface must not promise a fixed number of UCR programmes. Its singular/plural wording must adapt to the record without adding a heading that states how many programmes were prepared.
 
-In the programme view, every UCR programme displays its canonical programme concept immediately below its title and before its six-semester schedule. The concept serves as a concise description of the programme's organising academic combination or emphasis and its response to the student's interests; it is not a separate renderer-specific description field.
+In the programme view, every UCR programme displays its canonical programme concept immediately below its title and before its six-semester schedule. The canonical concept is the sole source of this concise description of what students study and the programme's academic emphasis.
 
 On narrow screens, each programme schedule must provide a direct route back to the programme selector when the record contains more than one UCR programme. The comparison view must show one complete programme column at a time, with touch-swipe navigation and visible previous/next and position controls. Wider screens retain the full side-by-side comparison.
 

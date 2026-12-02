@@ -193,15 +193,11 @@ Receive the actual `interest_statement`, a stable internal delivery identifier w
 
 Preserve the student's original statement exactly and store the academic interpretation separately. Do not collect unnecessary personal information in the academic record.
 
-Interpret the student's statement to identify the academic fields, substantive interests and potential connections that could meaningfully inform the construction of their UCR programmes.
+**Academic scope is a hard requirement.** Before interpreting the submission, identify the academic topics, questions or skills the student wants to study. Verify that documented UCR course content supports each one. A question in everyday language can express an academic interest. Exclude hobbies, personal circumstances, career plans, requests about admissions or student life, and unrelated remarks from the academic workflow. Treat an explicitly stated academic question or subject separately from any personal context around it. Do not turn that context into a study interest or manufacture a curricular connection for unsupported material.
 
-Exercise academic judgment rather than mechanically translating individual words into disciplinary labels. Distinguish explicit interests from plausible inferences, and use personal activities and experiences as contextual evidence where relevant.
+Keep excluded material only in the verbatim submission. It cannot influence the academic interpretation, programme design, titles, descriptions, comparator selection or other generated student-facing text. When the submission is mixed, proceed with the supported academic interests alone. If none remain, stop and tell the operator that the submission provides no supported academic basis for a personalized curriculum.
 
-Choose a level of abstraction that makes the student's interests academically meaningful without losing important distinctions. Group related interests when doing so clarifies their academic significance, but do not force unrelated interests into a common theme.
-
-Do not invent interests, motivations, career aspirations or intellectual questions that the statement does not support. Do not privilege interests merely because they appear first.
-
-Write a concise, natural interpretation that adds insight rather than paraphrasing or cataloguing the original statement. Use only interests supported by documented UCR course content in the academic interpretation and programme design. Preserve unsupported interests only in the verbatim submission. Where a student supplies several interests, programmes may legitimately vary their relative emphasis or organise them differently; do not manufacture additional interests to differentiate alternatives.
+Write a concise interpretation that explains what the supported interests could mean for the student's studies. Group related interests when it clarifies their academic significance and keep meaningful distinctions. Give interests weight according to what the student says and what the course evidence supports. Programmes may vary the emphasis or organisation of supported interests without inventing additional ones.
 
 ## 3.2 Student programme and comparison sequence
 
@@ -211,7 +207,7 @@ Student academic production is autonomous. Proceed from the submitted interest s
 
 Then work in this order:
 
-1. preserve and interpret the student input;
+1. preserve the student input verbatim, apply the academic scope requirement in Section 3.1 and interpret only the supported academic interests;
 2. construct and validate Alternative 1 directly from the interpreted interests under Sections 2.2–2.3;
 3. consider Alternative 2 under the same gates, including the pairwise 30-EC distinctness floor, and stop if it cannot be justified;
 4. if Alternative 2 is included, consider Alternative 3 and require it to pass the same 30-EC floor against **each** already included UCR alternative;
@@ -229,11 +225,11 @@ The student interface must preserve the distinction between:
 - **You told us that…** — original wording;
 - **For us, this means that…** — academic interpretation.
 
-Do not promise a fixed number of programmes. Present the included UCR programmes in natural singular or plural language. Give every programme a case-specific title describing the programme itself and how it responds to the student's interests; do not use comparator-relative closest-match labels or generic progressively broader labels.
+Do not promise a fixed number of programmes. Present the included UCR programmes in natural singular or plural language. Give every programme a case-specific title that describes its academic focus; do not use comparator-relative closest-match labels or generic progressively broader labels.
 
 For every included UCR programme, store one student-facing description in `academicRationale.alternatives` as the `concept` linked by `programmeId`. This is the description displayed before the semester schedule.
 
-Write the description once the schedule is final. In one or two concise sentences, explain the programme's academic focus and how it responds to the student's interests. Use disciplines, substantial themes and broad methods. Reserve course names, named tools, specific case studies, assignments and other individual-course details for course descriptions or internal evidence notes. Give each option a distinct academic emphasis where several options are included. Let the title identify the programme and use the description to explain what students study. Describe each programme on its own terms, independent of the external comparator and internal alternative types.
+Write the description once the schedule is final. In one or two concise sentences, explain what students would study and what gives the programme its academic focus. Use disciplines, substantial themes and broad methods. Reserve course names, named tools, specific case studies, assignments and other individual-course details for course descriptions or internal evidence notes. Give each option a distinct academic emphasis where several options are included. Let the title identify the programme and use the description to explain what students study. Describe each programme on its own terms, independent of the external comparator and internal alternative types.
 
 Use the approved student disclaimer recorded in Section 3.4 of the Master Specification.
 
@@ -634,7 +630,7 @@ If the same debatable judgment recurs across otherwise valid records, improve th
 
 ## 9.3 Student completion
 
-Evaluate the academic interpretation independently: does it identify academically meaningful possibilities grounded in the student's interests, without simply repeating those interests, arbitrarily narrowing them or inventing connections? Revise the interpretation if it fails this test.
+Before delivery, verify that each theme in the academic interpretation comes from an academic interest expressed in the submission and supported by documented UCR course content. Check that non-academic and unsupported material appears only in the verbatim submission and played no role in selecting, naming or describing programmes or choosing the comparator. Correct any affected content and decisions before release.
 
 Confirm the student input is preserved verbatim, interpretation stored separately, the UCR programmes were generated and named directly from that interpreted input before comparator selection, the number of alternatives follows the sequential evidence/coherence/distinctness/feasibility rule, every pair of included UCR alternatives passes the **30 EC / 4-course distinctness floor**, every included UCR schedule satisfies the mechanical constraints and has considered advisory progression where feasible, every non-PPD course has a concrete substantive relationship to the evidenced programme concept, every comparison column accounts for the complete 180 EC without duplication or omission, comparison alignment is fair, and privacy/publication boundaries are respected.
 
