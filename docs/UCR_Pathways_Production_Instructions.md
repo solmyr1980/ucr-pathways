@@ -215,7 +215,7 @@ Then work in this order:
 2. construct and validate Alternative 1 directly from the interpreted interests under Sections 2.2–2.3;
 3. consider Alternative 2 under the same gates, including the pairwise 30-EC distinctness floor, and stop if it cannot be justified;
 4. if Alternative 2 is included, consider Alternative 3 and require it to pass the same 30-EC floor against **each** already included UCR alternative;
-5. finalize case-specific, curriculum-accurate labels for every included UCR programme;
+5. finalize case-specific titles and programme-level descriptions against the selected course evidence under Section 3.3;
 6. select and reconstruct the external comparator under Section 2.1 without changing the frozen UCR programmes;
 7. construct the comparison under Section 5 using only the included programmes;
 8. create the canonical student record under Section 7;
@@ -231,7 +231,9 @@ The student interface must preserve the distinction between:
 
 Do not promise a fixed number of programmes. Present the included UCR programmes in natural singular or plural language. Give every programme a case-specific title describing the programme itself and how it responds to the student's interests; do not use comparator-relative closest-match labels or generic progressively broader labels.
 
-For every included UCR programme, preserve one display-ready `concept` in `academicRationale.alternatives`, linked by `programmeId`. The concept is normally one or two concise sentences explaining the programme's organising academic combination or emphasis and how it responds to the student's interests. Where several programmes are included, their concepts should make the substantive differences clear. Do not refer to a student programme as the closest match to the comparator, expose internal alternative types or production logic, repeat the title mechanically, or make claims that the completed curriculum does not support. This canonical concept supplies the description shown before the semester schedule; do not create a parallel student-app description field.
+For every included UCR programme, store one student-facing description in `academicRationale.alternatives` as the `concept` linked by `programmeId`. This is the description displayed before the semester schedule.
+
+Write the description once the schedule is final. In one or two concise sentences, explain the programme's academic focus and how it responds to the student's interests. Use disciplines, substantial themes and broad methods. Reserve course names, named tools, specific case studies, assignments and other individual-course details for course descriptions or internal evidence notes. Give each option a distinct academic emphasis where several options are included. Let the title identify the programme and use the description to explain what students study. Describe each programme on its own terms, independent of the external comparator and internal alternative types.
 
 Use the approved student disclaimer recorded in Section 3.4 of the Master Specification.
 
@@ -638,7 +640,11 @@ Confirm the student input is preserved verbatim, interpretation stored separatel
 
 Before release, inspect all student-visible free text. It may contain only the student's submitted interests, their concise academic interpretation, the programme concepts, and any explanatory note justified under Section 6. It must not contain production reasoning, validation commentary, assumptions about unspecified information, statements about what was not inferred, or internal workflow terminology. Remove such material rather than explaining the production decision to the student.
 
-**Programme title and description check.** Once each UCR schedule is final, write or revise its student-facing description using the selected courses. Check every substantive claim in the title and description against the relevant course outlines or official course descriptions. For each claim, record the supporting course codes and the relevant content or activity in the working notes. Give greatest emphasis to what students study in depth. Omit interests unsupported by documented content or activities in the scheduled courses, along with any hypothetical projects, applications or independent-study topics suggested to connect them to the programme. Narrow or remove unsupported claims before release.
+**Programme title and description check.** Complete this check for every included UCR programme before delivering the first version of the student record.
+
+- Check every substantive claim in the title and description against the selected courses' outlines or official descriptions. Record the supporting course codes and relevant evidence in the working notes.
+- Give greatest emphasis to what the schedule covers in depth or across several courses. Check what the wording implies about disciplinary depth, breadth, integration and practical experience. Use incidental content as background evidence and claim only the emphasis the schedule supports.
+- Read the description on its own as a prospective student. It should convey the programme's overall focus at the level set in Section 3.3. Rewrite individual-course details as broader supported themes. Narrow or remove claims that overstate the evidence, including unsupported interests or implied opportunities for projects, applications or independent study.
 
 Only then release the requested artifact or library record.
 
