@@ -214,7 +214,7 @@ Then work in this order:
 5. finalize case-specific titles and programme-level descriptions against the selected course evidence under Section 3.3;
 6. select and reconstruct the external comparator under Section 2.1 without changing the frozen UCR programmes;
 7. construct the comparison under Section 5 using only the included programmes;
-8. create the canonical student record under Section 7;
+8. create the canonical student record under Section 7 and assign its ID under Section 3.4;
 9. render the requested private student-app/PDF representations;
 10. only after explicit public approval, derive a publication-safe record when requested.
 
@@ -238,6 +238,12 @@ Canonical real-student records remain private. After academic generation and val
 Registration and pre-deployment validation use a built-in R mechanical validator, so the operator workflow requires no separate Node.js installation or validation command. The final mechanical gate rechecks the comparator-first record structure; six semesters with four courses each; 24 unique scheduled courses; at least six 300-level courses; Personal & Professional Development exactly once in Year 1; required comparator identity and official-source metadata; complete comparator components when the record supplies canonical components; complete 180-EC comparison coverage; one-to-one correspondence between scheduled UCR courses and comparison rows; the standardized UCR-only Optional independent research element exactly once per UCR alternative and excluded from programme totals and scheduled-course matching; and the pairwise 30-EC/four-course distinctness floor for multiple UCR alternatives. The unchanged retained `p-001`–`p-005` fixtures preserve their existing legacy validation treatment and are not rewritten by this gate.
 
 Formal prerequisites and planned semester availability remain mandatory production-stage academic checks under Section 2.2. The AI academic-production stage uses the shared Python course-reference check in Section 2.2 before handing over a private record. The operator’s existing R registration/deployment command remains unchanged; it does not require a separate Python command or duplicate the workbook checks in R. Course relevance, interpretation quality, alignment fairness and other substantive academic judgments likewise remain production-stage responsibilities rather than deployment rules.
+
+## 3.4 Student record numbering
+
+Read the [next student record ID](../data/reference/next-student-record-id.txt) on GitHub `main` for every new real-student record. Use that ID in the JSON `id` and name the file `<id>.json`. Revisions keep the existing ID. If the counter is missing or invalid, report the blocker.
+
+After validation and before handing over the record, claim the ID by advancing the counter on `main`. Increment the numeric suffix by one, keeping at least three digits. Commit only the updated counter with the message `Advance next student record ID`, using the branch revision from which you read the counter as the commit's parent. Verify that the commit landed before handing over the record. If `main` advances before your commit lands, read the counter again. If the ID has changed, update the JSON ID and filename and revalidate before retrying.
 
 ---
 

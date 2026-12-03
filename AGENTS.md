@@ -14,6 +14,10 @@
 - After writing, verify that remote `main` points to the new commit and report the GitHub commit link.
 - Use `scripts/github-publication.cjs` for Work commits. Read large shared files from a complete Git checkout verified against the fresh parent, transfer complete bytes programmatically, and verify Git blob SHAs. Follow the review protocol for durable repair checkpoints and Master Specification §12.1 for scheduled retries. Recoverable publication errors end the execution and keep its schedule enabled.
 
+## Student record production
+
+For requests to construct the next student record, follow the [Production Instructions](docs/UCR_Pathways_Production_Instructions.md#3-student-workflow) and use the [GitHub numbering procedure](docs/UCR_Pathways_Production_Instructions.md#34-student-record-numbering).
+
 ## Printed UCR programme lookup
 
 When Alexei shares a prospective student's interests and asks which printed programme to hand out, use [the print-handout lookup](publication/print-handouts/README.md). Run `node scripts/find-print-handout.mjs "<academic interests>"` against the checked-in index. Reply with up to three printed sheet numbers, best fit first, and briefly explain any partial match. Use the existing index for each lookup.
