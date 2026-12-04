@@ -191,13 +191,11 @@ Three is the maximum, not the target. The stopping decision must be auditable in
 
 Receive the actual `interest_statement`, a stable internal delivery identifier where needed, and relevant cohort/starting-semester context.
 
-Preserve the student's original statement exactly and store the academic interpretation separately. Do not collect unnecessary personal information in the academic record.
+Preserve the submission verbatim and store the academic interpretation separately. Avoid collecting unnecessary personal information.
 
-**Academic scope is a hard requirement.** Before interpreting the submission, identify the academic topics, questions or skills the student wants to study. Verify that documented UCR course content supports each one. A question in everyday language can express an academic interest. Exclude hobbies, personal circumstances, career plans, requests about admissions or student life, and unrelated remarks from the academic workflow. Treat an explicitly stated academic question or subject separately from any personal context around it. Do not turn that context into a study interest or manufacture a curricular connection for unsupported material.
+**Academic scope is a hard requirement.** Identify the academic topics, questions or skills the student wants to study and verify each against documented UCR course content. Everyday wording can express an academic question. Separate such questions from hobbies, personal circumstances, career plans, admissions or student-life requests, and unrelated remarks. Keep non-academic material and unsupported interests only in the verbatim submission. Omit them from the academic interpretation, programme design, comparator selection and all generated student-facing text. If no supported interest remains, stop and tell the operator that the submission provides no supported academic basis for a personalized curriculum.
 
-Keep excluded material only in the verbatim submission. It cannot influence the academic interpretation, programme design, titles, descriptions, comparator selection or other generated student-facing text. When the submission is mixed, proceed with the supported academic interests alone. If none remain, stop and tell the operator that the submission provides no supported academic basis for a personalized curriculum.
-
-Write a concise interpretation that explains what the supported interests could mean for the student's studies. Group related interests when it clarifies their academic significance and keep meaningful distinctions. Give interests weight according to what the student says and what the course evidence supports. Programmes may vary the emphasis or organisation of supported interests without inventing additional ones.
+Write a concise interpretation of the supported interests. Group related interests where useful, preserve meaningful distinctions, and weight them according to the submission and course evidence. Programmes may vary the emphasis or organisation of those interests.
 
 ## 3.2 Student programme and comparison sequence
 
@@ -229,7 +227,7 @@ Do not promise a fixed number of programmes. Present the included UCR programmes
 
 For every included UCR programme, store one student-facing description in `academicRationale.alternatives` as the `concept` linked by `programmeId`. This is the description displayed before the semester schedule.
 
-Write the description once the schedule is final. In one or two concise sentences, explain what students would study and what gives the programme its academic focus. Use disciplines, substantial themes and broad methods. Reserve course names, named tools, specific case studies, assignments and other individual-course details for course descriptions or internal evidence notes. Give each option a distinct academic emphasis where several options are included. Let the title identify the programme and use the description to explain what students study. Describe each programme on its own terms, independent of the external comparator and internal alternative types.
+Once the schedule is final, describe only what the scheduled courses teach. Use one or two concise sentences about the programme's focus, using supported disciplines, substantial themes and broad methods. Keep course names, named tools, case studies, assignments and other course-level details in course descriptions or working notes. Never invent a potential application, example, assignment or speciality to fit an interest. Give each included option a distinct academic emphasis and describe it independently of the comparator and internal alternative types.
 
 Use the approved student disclaimer recorded in Section 3.4 of the Master Specification.
 
@@ -636,19 +634,11 @@ If the same debatable judgment recurs across otherwise valid records, improve th
 
 ## 9.3 Student completion
 
-Before delivery, verify that each theme in the academic interpretation comes from an academic interest expressed in the submission and supported by documented UCR course content. Check that non-academic and unsupported material appears only in the verbatim submission and played no role in selecting, naming or describing programmes or choosing the comparator. Correct any affected content and decisions before release.
-
 Confirm the student input is preserved verbatim, interpretation stored separately, the UCR programmes were generated and named directly from that interpreted input before comparator selection, the number of alternatives follows the sequential evidence/coherence/distinctness/feasibility rule, every pair of included UCR alternatives passes the **30 EC / 4-course distinctness floor**, every included UCR schedule satisfies the mechanical constraints and has considered advisory progression where feasible, every non-PPD course has a concrete substantive relationship to the evidenced programme concept, every comparison column accounts for the complete 180 EC without duplication or omission, comparison alignment is fair, and privacy/publication boundaries are respected.
 
-Before release, inspect all student-visible free text. It may contain only the student's submitted interests, their concise academic interpretation, the programme concepts, and any explanatory note justified under Section 6. It must not contain production reasoning, validation commentary, assumptions about unspecified information, statements about what was not inferred, or internal workflow terminology. Remove such material rather than explaining the production decision to the student.
+**Review the final text students will see.** Read all student-visible free text. Keep it to the verbatim submission, academic interpretation, UCR programme titles and descriptions, and explanatory notes justified under Section 6. Verify the interpretation against the submission and Section 3.1. Check every substantive claim in each programme title and description against the scheduled courses' outlines or official descriptions, including what the wording implies about depth, breadth, integration or practical experience. Use the level of detail in Section 3.3 and record supporting course codes and evidence in the working notes.
 
-**Programme title and description check.** Complete this check for every included UCR programme before delivering the first version of the student record.
-
-- Check every substantive claim in the title and description against the selected courses' outlines or official descriptions. Record the supporting course codes and relevant evidence in the working notes.
-- Give greatest emphasis to what the schedule covers in depth or across several courses. Check what the wording implies about disciplinary depth, breadth, integration and practical experience. Use incidental content as background evidence and claim only the emphasis the schedule supports.
-- Read the description on its own as a prospective student. It should convey the programme's overall focus at the level set in Section 3.3. Rewrite individual-course details as broader supported themes. Narrow or remove claims that overstate the evidence, including unsupported interests or implied opportunities for projects, applications or independent study.
-
-Only then release the requested artifact or library record.
+Before handoff, remove unsupported wording and internal production commentary, and correct any decisions affected by excluded interests. Establish wording accuracy from course evidence regardless of mechanical validation results. Only then release the requested artifact or library record.
 
 ## 9.4 Authorised comprehensive counselor re-audits
 

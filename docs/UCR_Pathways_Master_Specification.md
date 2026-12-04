@@ -108,9 +108,9 @@ The standard question remains:
 
 The answer may contain disciplines, topics, questions, problems, practical interests, skills or phenomena in any combination.
 
-Production must preserve the student's original wording, interpret it academically, avoid assuming that the first-mentioned interest is more important, and avoid manufacturing weak curricular matches. For a student who supplies one interest, broaden through meaningful subfields, questions and neighbouring perspectives rather than inventing a second interest.
+**Academic scope is a hard requirement.** Preserve the original submission verbatim and store the academic interpretation separately. Use only stated academic interests supported by documented UCR course content in the interpretation, programme design, comparator selection and generated student-facing text. Keep other material only in the verbatim submission. Stop if no supported academic interest remains.
 
-**Academic scope is a hard requirement.** Use only academic interests expressed in the submission and supported by documented UCR course content to interpret it, construct programmes and choose a comparator. Preserve non-academic material and unsupported interests only in the verbatim statement. If no supported academic interest remains, stop student record production. Where a student supplies several supported academic interests, programmes may legitimately vary their relative emphasis or organise them differently. Where the input supports only one defensible programme, do not invent additional programmes. Select the external Dutch bachelor later as a useful comparison point; do not use it to generate or name the student's UCR programmes.
+Weight supported interests according to the submission and course evidence. For a single interest, explore supported subfields, questions and neighbouring perspectives. For several, programmes may vary their emphasis or organisation. Include only defensible programmes and select the Dutch comparator after establishing the UCR programmes, as set out in Section 2.
 
 ## 3.2 Student app journey
 
@@ -133,7 +133,7 @@ The welcome screen should provide access to two views of the same approved perso
 
 The interface must not promise a fixed number of UCR programmes. Its singular/plural wording must adapt to the record without adding a heading that states how many programmes were prepared.
 
-In the programme view, every UCR programme displays its canonical programme concept immediately below its title and before its six-semester schedule. The canonical concept is the sole source of this concise description of what students study and the programme's academic emphasis.
+In the programme view, every UCR programme displays its canonical programme concept immediately below its title and before its six-semester schedule. This concept is the sole source of the displayed description. It describes only what the scheduled courses teach, in general programme-level language.
 
 On narrow screens, each programme schedule must provide a direct route back to the programme selector when the record contains more than one UCR programme. The comparison view must show one complete programme column at a time, with touch-swipe navigation and visible previous/next and position controls. Wider screens retain the full side-by-side comparison.
 
