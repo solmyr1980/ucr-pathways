@@ -315,10 +315,12 @@ audience_content <- function(record) {
 
 audience_text <- function(record, field) safe_text(audience_content(record)[[field]])
 
+EXTERNAL_TITLES <- read_json_file(file.path(COUNSELOR_DATA_DIR, "external-course-titles.json"))
+
 curriculum_view <- function(record) {
   c <- audience_content(record)$curriculum
   all <- comparator_meta(record)$components %||% list()
-  empty <- list(status = "unreviewed", components = list(), year = "", route = "",
+  empty <- list(status = "unreviewed", components = list(), translatedCount = 0L, year = "", route = "",
                 limitation = "Curriculum details are awaiting review. Consult the official programme source for current requirements.")
   if (!is.list(c) || !safe_text(c$status) %in% c("complete", "partial", "unresolved")) return(empty)
   ids <- unlist(c$componentIds, use.names = FALSE)
@@ -329,7 +331,9 @@ curriculum_view <- function(record) {
        length(ids) != length(known) || abs(sum(vapply(all, function(x) as.numeric(x$credits), numeric(1))) - 180) > .001)) return(empty)
   if (identical(c$status, "partial") && (!length(ids) || !nzchar(safe_text(c$limitation)))) return(empty)
   if (identical(c$status, "unresolved") && (length(ids) || !nzchar(safe_text(c$limitation)))) return(empty)
-  list(status = c$status, components = Filter(function(x) safe_text(x$id) %in% ids, all),
+  components <- Filter(function(x) safe_text(x$id) %in% ids, all)
+  titles <- vapply(components, function(x) safe_text(x$name), character(1))
+  list(status = c$status, components = components, translatedCount = sum(titles %in% names(EXTERNAL_TITLES)),
        year = if (grepl("^20[0-9]{2}[–-]20[0-9]{2}$", safe_text(c$yearLabel))) safe_text(c$yearLabel) else "",
        route = if (nchar(safe_text(c$routeLabel)) <= 180) safe_text(c$routeLabel) else "",
        limitation = safe_text(c$limitation))
@@ -388,13 +392,12 @@ counselor_label <- function(record, programme) {
   setting$optionTitles[[programme$id]] %||% visible_label(record, programme)
 }
 
-# English labels are for discovery. The original catalogue title remains
-# available on touch screens, with the keyboard and when matching a study guide.
-EXTERNAL_TITLES <- read_json_file(file.path(COUNSELOR_DATA_DIR, "external-course-titles.json"))
-
-external_title <- function(name) {
+external_title <- function(name, view) {
   english <- EXTERNAL_TITLES[[name]]
   if (is.null(english)) return(name)
+  if (view$translatedCount == 1L) {
+    return(tagList(english, tags$span(class = "original-title", paste("Original title –", name))))
+  }
   tags$span(class = "translated-title", title = name,
     `data-original` = name, `data-english` = english, english)
 }
@@ -405,7 +408,6 @@ programme_heading <- function(record, view, intro = NULL) {
   languages <- teaching_language(programme)
   route <- safe_text(presentation_setting(safe_text(record$id))$route)
   source <- safe_text(meta$primarySourceUrl)
-  translated <- any(vapply(view$components, function(x) safe_text(x$name) %in% names(EXTERNAL_TITLES), logical(1)))
   div(class = "comparison-head comparison-head--compact",
     id = if (!is.null(intro)) "comparison-overview",
     tags$h1(tabindex = "-1", programme_name(meta$name)),
@@ -415,7 +417,7 @@ programme_heading <- function(record, view, intro = NULL) {
       if (nzchar(view$year)) tags$span(paste("Academic year", sub("-", "–", view$year))),
       if (nzchar(route) && view$status %in% c("complete", "partial")) tags$span(paste("Route shown –", route)),
       if (nzchar(source)) tags$a(href = source, target = "_blank", rel = "noopener", "Official programme source ↗"),
-      if (translated) tags$button(type = "button", class = "toggle-originals",
+      if (view$translatedCount > 1L) tags$button(type = "button", class = "toggle-originals",
         `aria-pressed` = "false", "Show original titles")),
     intro)
 }
@@ -520,7 +522,7 @@ display_blocks <- function(record, setting) {
   blocks
 }
 
-render_compare_table <- function(record) {
+render_compare_table <- function(record, view = curriculum_view(record)) {
   programmes <- record$programmes %||% list()
   meta <- comparator_meta(record)
 
@@ -559,7 +561,7 @@ render_compare_table <- function(record) {
           class = if (isTRUE(value$emphasis)) "comparison-cell emphasis" else "comparison-cell",
           div(class = "cell-text", if (nzchar(code)) {
             tags$button(type = "button", class = "course-link", `data-code` = code, `data-name` = name, name)
-          } else if (is_comparator_programme(programme)) external_title(name) else name),
+          } else if (is_comparator_programme(programme)) external_title(name, view) else name),
           if (nzchar(ec)) div(class = "ec-badge", ec)
         )
       })
@@ -656,7 +658,7 @@ render_exception <- function(record, presentation_only = FALSE) {
           tags$thead(tags$tr(tags$th(scope = "col", "Course or requirement"), tags$th(scope = "col", "Credits"))),
           tags$tbody(lapply(view$components, function(component) {
             tags$tr(
-              tags$td(class = "cell-text", external_title(safe_text(component$name))),
+              tags$td(class = "cell-text", external_title(safe_text(component$name), view)),
               tags$td(credit_text(component$credits))
             )
           }))))))
@@ -679,7 +681,7 @@ render_comparison <- function(record) {
     ),
     programme_heading(record, view, comparison_introduction(setting, qualified, view, scope,
       length(Filter(is_ucr_programme, record$programmes)))),
-    render_compare_table(record),
+    render_compare_table(record, view),
     if (qualified) render_assessed_scope(setting$scope %||% scope),
     div(class = "cta-row", tags$a(class = "primary-cta", href = PROGRAM_BUILDER_URL, target = "_blank", rel = "noopener", "Explore the UCR Program Builder ↗"))
   )
@@ -734,6 +736,7 @@ ui <- fluidPage(
       .comparison-intro a,.programme-metadata a{text-decoration:underline}
       .teaching-language,.outside-cell{color:var(--grey);font-size:13px}.outside-cell{font-style:italic}
       .toggle-originals{color:var(--plum);font:inherit;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
+      .original-title{display:block;margin-top:3px;color:var(--grey);font-size:14px;line-height:1.4}
       #scope-boundary h3{margin:12px 0 4px;font-size:16px}
       .compare-scroll{overflow-x:auto;border:1px solid rgba(73,30,52,.14);border-radius:14px;background:#fff}.compare-table{border-collapse:separate;border-spacing:0;min-width:min(1120px,100%);width:100%;table-layout:fixed}.compare-table th,.compare-table td{border-right:1px solid rgba(73,30,52,.1);border-bottom:1px solid rgba(73,30,52,.1);padding:13px 15px;vertical-align:top}.compare-table thead th{background:var(--plum);color:#fff;border-right-color:rgba(255,255,255,.18)}.programme-title{font-size:16px;font-weight:700}.programme-title a,.programme-source{color:inherit}.programme-source{display:inline-block;margin-top:5px;color:#fff;opacity:.82;font-size:12px}.block-row th{background:var(--blue);color:var(--plum);font-size:14px;font-weight:700}.comparison-cell{background:#fff;line-height:1.35}.comparison-cell.emphasis{background:rgba(255,225,164,.36)}.empty-cell{background:rgba(92,96,107,.035)}.ec-badge{display:inline-block;margin-top:6px;padding:2px 6px;border-radius:999px;background:rgba(73,30,52,.08);color:var(--grey);font-size:11px}.transparency-note{margin-top:18px;background:#fff;border-left:5px solid var(--plum);padding:14px 17px;color:var(--grey);line-height:1.5}.transparency-note p{margin:5px 0 0}.cta-row{display:flex;justify-content:flex-end;margin-top:20px}.primary-cta{display:inline-block;background:var(--plum);color:#fff!important;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none!important}
       .cell-text,.programme-title{overflow-wrap:anywhere}.course-link{max-width:100%;overflow-wrap:anywhere;padding:0;border:0;background:none;color:var(--plum);font:inherit;text-align:left;text-decoration:underline;cursor:pointer}.course-link:hover,.course-link:focus-visible{color:var(--black)}.modal-content{border-radius:14px}.modal-title{color:var(--plum);font-family:IvyMode,Georgia,serif}.course-description{font-size:15px;line-height:1.6}

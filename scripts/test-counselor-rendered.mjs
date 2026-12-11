@@ -19,6 +19,9 @@ const cases = {
 cases.actual.push(['cp-000300','Italian Language'],['cp-000312','Ancient Near Eastern'],
  ['cp-000314','Political Science'],['cp-000364','Politics, Culture'],['cp-000146','Sustainable Bioscience'],
  ['cp-000052','Computing Science'],['cp-000295','Medicine'],['cp-000282','Biomedical Sciences']);
+// Single translated titles in comparisons and external-only tables, alongside Medicine above.
+cases.actual.push(['cp-000155','Law'],['cp-000228','Law'],['cp-000233','Communication and Information Sciences'],
+ ['cp-000379','Archaeology'],['cp-000421','Ancient Studies']);
 // Stage 1 representatives use actual canonical data, including still-unresolved controls.
 for (const [id,query] of [['cp-000250','Clinical Technology'],['cp-000060','Dutch Language'],['cp-000033','Business Administration'],['cp-000396','Tax Law'],['cp-000440','Business and Consumer'],['cp-000317','Law'],['cp-000099','Health and Life'],['cp-000072','Spanish Language'],['cp-000266','Industrial Design']]) {
  const r=JSON.parse(fs.readFileSync(`data/counselor/comparisons/${id}.json`));
@@ -67,10 +70,22 @@ try {
      assert.equal(await page.locator('.comparison-head h1').innerText(), displayName);
      assert.equal(await page.locator('.programme-metadata span').first().innerText(), language);
      assert.ok(await page.locator('.programme-metadata a').isVisible());
+     const current=JSON.parse(fs.readFileSync(`data/counselor/comparisons/${id}.json`));
+     const selected = current.comparator.components.filter(c => current.audience.curriculum.componentIds.includes(c.id));
+     const translated = selected.filter(c => titles[c.name]);
+     const externalTitle = name => translated.length === 1 && titles[name]
+       ? `${titles[name]}\nOriginal title – ${name}` : titles[name] ?? name;
      if (variant === 'actual') {
       assert.match(await page.locator('.programme-metadata').innerText(), /Academic year 20\d\d–20\d\d/);
       const toggle = page.locator('.toggle-originals');
-      if (await toggle.count()) {
+      assert.equal(await toggle.count(), translated.length > 1 ? 1 : 0, id);
+      const originalLabel = page.locator('.cell-text .original-title');
+      assert.equal(await originalLabel.count(), translated.length === 1 ? 1 : 0, id);
+      if (translated.length === 1) {
+       assert.ok(await originalLabel.isVisible(), id);
+       assert.equal(await originalLabel.locator('..').innerText(), externalTitle(translated[0].name), id);
+      }
+      if (translated.length > 1) {
        const title = page.locator('.translated-title').first();
        const original = await title.getAttribute('data-original');
        assert.equal(await title.innerText(), titles[original]);
@@ -88,7 +103,7 @@ try {
       const unexpected = page.locator('.comparison-cell > :not(.cell-text):not(.ec-badge), .cell-note');
       assert.equal(await unexpected.count(), 0, `${id}: unexpected course commentary`);
       if (variant === 'actual') {
-       const record = JSON.parse(fs.readFileSync(`data/counselor/comparisons/${id}.json`));
+       const record = current;
        const qualified = record.acceptance?.basis === 'qualified-comparison';
        assert.equal(await page.locator('.comparison-intro').count(),1);
        assert.equal(await page.locator('.comparison-intro a[href="#scope-boundary"]').count(),qualified ? 1 : 0);
@@ -108,18 +123,18 @@ try {
         const isUcr = isUcrProgramme(programme);
         const ec = cell.credits ?? (isUcr ? UCR_DEFAULT_COURSE_EC : null);
         const credit = cell.comparisonElementId === 'optional-independent-research' ? `${ec} EC outside the scheduled 180 EC` : ec == null ? '' : `${ec} EC`;
-        return [isUcr ? cell.text : titles[cell.text] ?? cell.text, credit, isUcr ? cell.courseCode || '' : ''];
+        return [isUcr ? cell.text : externalTitle(cell.text), credit, isUcr ? cell.courseCode || '' : ''];
        })));
        if (outside.length) {
         const excludedNames = record.blocks.flatMap(b => b.rows)
           .filter(row => outside.includes(row.cells.comparator?.componentId))
-          .map(row => titles[row.cells.comparator.text] ?? row.cells.comparator.text).sort();
-        const displayedNames = await page.locator('tr:has(.outside-cell) .cell-text').allTextContents();
+          .map(row => externalTitle(row.cells.comparator.text)).sort();
+        const displayedNames = await page.locator('tr:has(.outside-cell) .cell-text').allInnerTexts();
         assert.deepEqual(displayedNames.map(name => name.trim()).sort(), excludedNames);
        }
        const displayed = await page.locator('.compare-view tbody tr:not(.block-row)').evaluateAll(rows =>
         rows.map(row => Array.from(row.cells, cell => cell.classList.contains('empty-cell') ? null : [
-         cell.querySelector('.cell-text').textContent.trim(),
+         cell.querySelector('.cell-text').innerText.trim(),
          cell.querySelector('.ec-badge')?.textContent || '',
          cell.querySelector('.course-link')?.dataset.code || ''
         ])));
@@ -173,7 +188,7 @@ try {
       assert.equal(texts.length, 0);
      }
      assert.equal(await page.locator('.comparison-shell a[href^="https://"]').count()>0,true);
-     const source=JSON.parse(fs.readFileSync(`data/counselor/comparisons/${id}.json`,'utf8')).comparator.primarySourceUrl;
+     const source=current.comparator.primarySourceUrl;
      assert.ok(await page.locator('.comparison-shell a').evaluateAll((xs,url)=>xs.some(x=>x.href===url),source),`${id}: official link missing`);
      const geometry=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,tableWidth:document.querySelector('.compare-table')?.getBoundingClientRect().width,tableHeight:document.querySelector('.compare-table')?.getBoundingClientRect().height}));
      assert.ok(geometry.document<=viewport.width+1,`${id}: page overflow`);
@@ -231,7 +246,6 @@ try {
       assert.ok((await page.locator('.modal.in').innerText()).includes('A course description is not currently available.'));
       await page.locator('.modal.in button',{hasText:'Close'}).click();await page.locator('.modal').waitFor({state:'hidden'});await page.locator('.modal-backdrop').waitFor({state:'hidden'});
      }
-     const current=JSON.parse(fs.readFileSync(`data/counselor/comparisons/${id}.json`));
      const externalOnly = (variant === 'fixtures' && id === 'cp-000002') || (variant === 'actual' && settings[id]?.mode === 'external-only' && current.recordStatus !== 'exception');
      if(variant==='actual' && current.acceptance?.basis==='qualified-comparison' && !externalOnly) {
       assert.equal(await page.locator('.compare-view').count(),1);
@@ -295,7 +309,6 @@ try {
        assert.equal(opening.length, current.acceptance?.basis === 'robust-no-match' ? 2 : 1);
        assert.equal(opening[0].trim().replace(/\s+/g,' '), externalOnly ? reviewed.programmeDescription :
         reviewed.programmeDescription + ' ' + reviewed.comparisonExplanation);
-       const selected = current.comparator.components.filter(component => reviewed.curriculum.componentIds.includes(component.id));
        const table = page.locator('.external-table');
        assert.equal(await table.count(), selected.length ? 1 : 0);
        if (selected.length) {
@@ -303,8 +316,8 @@ try {
         assert.equal(await page.locator('.external-curriculum h2').innerText(),
           reviewed.curriculum.status === 'complete' ? 'Complete external curriculum' : 'Verified partial curriculum');
         const rows = await table.locator('tbody tr').evaluateAll(rows =>
-          rows.map(row => Array.from(row.cells, cell => cell.textContent.trim())));
-        assert.deepEqual(rows, selected.map(component => [titles[component.name] ?? component.name, `${component.credits} EC`]));
+          rows.map(row => Array.from(row.cells, cell => cell.innerText.trim())));
+        assert.deepEqual(rows, selected.map(component => [externalTitle(component.name), `${component.credits} EC`]));
         assert.ok(await table.evaluate(node => node.scrollWidth <= node.parentElement.clientWidth + 1));
        }
        if (reviewed.curriculum.limitation) assert.ok(!body.includes(reviewed.curriculum.limitation));

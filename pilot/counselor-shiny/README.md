@@ -29,7 +29,7 @@ The opening paragraph follows Master Specification §4.4. It describes the close
 
 Caution and qualified comparisons require reviewed introductions. Qualified copy includes `{credits}` once and distinguishes the documented EC from the assessed study. The linked disclosure uses `scope.assessed` and `scope.excluded` when supplied, with the approved audience fields as fallback. The canonical acceptance checks still govern eligibility. The `outside` list names external components that belong in a separate final section. These rows have “Not assessed” in the UCR columns. The app preserves academic pairings, UCR course links and the optional 15 EC research element.
 
-Table headers and mobile navigation share the same UCR option titles. English translations of external course titles are keyed by exact source text. The “Show original titles” control switches the whole table back to the university’s wording. UCR titles remain unchanged.
+Table headers and mobile navigation share the same UCR option titles. English translations of external course titles are keyed by exact source text. When the table contains one translated title, the original appears directly below it. When it contains two or more, “Show original titles” switches all translated titles to the university’s wording. UCR titles remain unchanged.
 
 On 11 December 2026 the app restored the qualified comparisons for CP300, CP311, CP312, CP314 and CP364. The resulting 438 entries comprise 316 full and 43 qualified comparisons, 63 no-match decisions, 15 cases with incomplete curriculum information and one discontinued English-language track. An exception page explains the programme and its status in one paragraph, with a separate caveat where the no-match decision rests on a verified core.
 
