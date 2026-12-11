@@ -11,10 +11,14 @@ const out = path.resolve(process.env.UCR_RENDERED_EVIDENCE_DIR || '/tmp/ucr-coun
 fs.mkdirSync(out, {recursive:true});
 const results=[];
 const settings = JSON.parse(fs.readFileSync('data/counselor/presentation-overrides.json')).cases;
+const titles = JSON.parse(fs.readFileSync('data/counselor/external-course-titles.json'));
 const cases = {
   actual: [['cp-000030','American Studies'],['cp-000388','Cultural Anthropology'],['cp-000441','Biology'],['cp-000150','Business Administration'],['cp-000373','UCR Liberal Arts'],['cp-000410','Artificial Intelligence'],['cp-000377','Actuarial Science'],['cp-000003','Pedagogical'],['cp-000001','Public Administration'],['cp-000002','International Social Challenges'],['cp-000043','English Language and Culture'],['cp-000097','Medicine'],['cp-000269','Psychology & Technology'],['cp-000019','Arts and Culture'],['cp-000035','Biology'],['cp-000330','Mechanical Engineering'],['cp-000119','Theology'],['cp-000428','Religious Studies'],['cp-000277','African Studies'],['cp-000311','Notarial Law'],['cp-000013','Philosophy of a Specific Discipline'],['cp-000227','Public Governance']],
   fixtures: [['cp-000004','Psychology'],['cp-000002','Management of International'],['cp-000005','Psychology'],['cp-000119','Theology'],['cp-000428','Religious Studies'],['cp-000277','African Studies'],['cp-000019','Arts and Culture'],['cp-000003','Pedagogical']]
 };
+cases.actual.push(['cp-000300','Italian Language'],['cp-000312','Ancient Near Eastern'],
+ ['cp-000314','Political Science'],['cp-000364','Politics, Culture'],['cp-000146','Sustainable Bioscience'],
+ ['cp-000052','Computing Science'],['cp-000295','Medicine'],['cp-000282','Biomedical Sciences']);
 // Stage 1 representatives use actual canonical data, including still-unresolved controls.
 for (const [id,query] of [['cp-000250','Clinical Technology'],['cp-000060','Dutch Language'],['cp-000033','Business Administration'],['cp-000396','Tax Law'],['cp-000440','Business and Consumer'],['cp-000317','Law'],['cp-000099','Health and Life'],['cp-000072','Spanish Language'],['cp-000266','Industrial Design']]) {
  const r=JSON.parse(fs.readFileSync(`data/counselor/comparisons/${id}.json`));
@@ -57,8 +61,25 @@ try {
      await page.locator('#search_text').fill(query);
      const open=page.locator(`.open-comparison[data-id="${id}"]`);await open.waitFor({timeout:20000});
      const displayName = await open.locator('..').locator('h3').innerText();
+     const language = await open.locator('..').locator('.teaching-language').innerText();
      await open.click();
      await page.locator('.comparison-shell').waitFor();
+     assert.equal(await page.locator('.comparison-head h1').innerText(), displayName);
+     assert.equal(await page.locator('.programme-metadata span').first().innerText(), language);
+     assert.ok(await page.locator('.programme-metadata a').isVisible());
+     if (variant === 'actual') {
+      assert.match(await page.locator('.programme-metadata').innerText(), /Academic year 20\d\d–20\d\d/);
+      const toggle = page.locator('.toggle-originals');
+      if (await toggle.count()) {
+       const title = page.locator('.translated-title').first();
+       const original = await title.getAttribute('data-original');
+       assert.equal(await title.innerText(), titles[original]);
+       await toggle.click();
+       assert.equal(await title.innerText(), original);
+       await toggle.click();
+       assert.equal(await title.innerText(), titles[original]);
+      }
+     }
      const body=await page.locator('.comparison-shell').innerText();
      assert.ok(!body.includes('INTERNAL-SENTINEL'),`${variant}/${id}: research leakage`);
      assert.ok(!body.includes('First-listed Culture and Economics'),`${id}: cell bookkeeping exposed`);
@@ -77,15 +98,25 @@ try {
        const total = record.comparator.components.reduce((sum,c) => sum+c.credits, 0);
        const introText = await page.locator('.comparison-intro').innerText();
        if (paragraph) assert.ok(introText.includes(paragraph.replace('{credits}', `${total} of 180 EC`)));
-       else assert.match(introText, /first UCR column shows the closest feasible option/);
+       else assert.ok(introText.startsWith(record.programmes.length === 2 ? 'The closest UCR option' : 'The first UCR option is the closest match.'));
+       const outside = settings[id]?.outside ?? [];
+       assert.equal(await page.locator('.outside-cell').count(), outside.length * (record.programmes.length - 1));
+       if (outside.length) assert.equal(await page.locator('.block-title').last().innerText(), 'Outside the comparison');
        const expected = record.blocks.flatMap(block => block.rows.map(row => record.programmes.map(programme => {
         const cell = normalizeCell(row.cells[programme.id]);
         if (!cell) return null;
         const isUcr = isUcrProgramme(programme);
         const ec = cell.credits ?? (isUcr ? UCR_DEFAULT_COURSE_EC : null);
         const credit = cell.comparisonElementId === 'optional-independent-research' ? `${ec} EC outside the scheduled 180 EC` : ec == null ? '' : `${ec} EC`;
-        return [cell.text, credit, isUcr ? cell.courseCode || '' : ''];
+        return [isUcr ? cell.text : titles[cell.text] ?? cell.text, credit, isUcr ? cell.courseCode || '' : ''];
        })));
+       if (outside.length) {
+        const excludedNames = record.blocks.flatMap(b => b.rows)
+          .filter(row => outside.includes(row.cells.comparator?.componentId))
+          .map(row => titles[row.cells.comparator.text] ?? row.cells.comparator.text).sort();
+        const displayedNames = await page.locator('tr:has(.outside-cell) .cell-text').allTextContents();
+        assert.deepEqual(displayedNames.map(name => name.trim()).sort(), excludedNames);
+       }
        const displayed = await page.locator('.compare-view tbody tr:not(.block-row)').evaluateAll(rows =>
         rows.map(row => Array.from(row.cells, cell => cell.classList.contains('empty-cell') ? null : [
          cell.querySelector('.cell-text').textContent.trim(),
@@ -135,7 +166,7 @@ try {
      assert.ok(!detailsText.includes('INTERNAL-SENTINEL'), `${variant}/${id}: research leakage in details`);
      if (texts.length) {
       assert.equal(texts.length, 1);
-      assert.match(detailsText, /Outside the assessed scope/);
+      assert.match(detailsText, /What the comparison excludes/);
      }
      if (id==='cp-000377') {
       assert.match(await page.locator('.comparison-intro').innerText(), /insurance and pensions sequence/);
@@ -172,7 +203,7 @@ try {
      }
      const modals=[];
      if(variant==='fixtures' && id==='cp-000019') {
-      assert.ok(body.includes('full external pathway remains unverified') && body.includes('of 180 EC') && detailsText.includes('Outside the assessed scope'));
+      assert.ok(body.includes('full external pathway remains unverified') && body.includes('of 180 EC') && detailsText.includes('What the comparison excludes'));
       assert.equal(await page.locator('.compare-view').count(),1);
      }
      if(id==='cp-000019') {
@@ -201,10 +232,10 @@ try {
       await page.locator('.modal.in button',{hasText:'Close'}).click();await page.locator('.modal').waitFor({state:'hidden'});await page.locator('.modal-backdrop').waitFor({state:'hidden'});
      }
      const current=JSON.parse(fs.readFileSync(`data/counselor/comparisons/${id}.json`));
-     const externalOnly = (variant === 'fixtures' && id === 'cp-000002') || id === 'cp-000311';
+     const externalOnly = (variant === 'fixtures' && id === 'cp-000002') || (variant === 'actual' && settings[id]?.mode === 'external-only' && current.recordStatus !== 'exception');
      if(variant==='actual' && current.acceptance?.basis==='qualified-comparison' && !externalOnly) {
       assert.equal(await page.locator('.compare-view').count(),1);
-      const scope = current.audience.comparisonScope;
+      const scope = settings[id]?.scope ?? current.audience.comparisonScope;
       const total = current.comparator.components.reduce((sum,c) => sum+c.credits, 0);
       const banner = page.locator('.qualified-scope');
       assert.ok((await banner.innerText()).includes(`${total} of 180 EC`));
@@ -241,20 +272,22 @@ try {
      if (current.recordStatus === 'exception' || externalOnly) {
       const noMatch = current.exception?.type === 'no-defensible-ucr-match' &&
         !(variant === 'fixtures' && id === 'cp-000277');
-      const status = noMatch ? 'No sufficiently close UCR comparison' :
-        externalOnly ? 'Only the external programme is shown' :
-        current.exception?.type === 'registry-exception' ? 'Programme details need verification' :
-        'Insufficient verified evidence for a reliable comparison';
+      const status = noMatch ? 'No close UCR match' :
+        externalOnly ? 'UCR comparison unavailable' :
+        current.exception?.type === 'registry-exception' ? 'English-language track discontinued' :
+        'Incomplete curriculum information';
       assert.equal(await page.locator('.comparison-status').innerText(), status);
       assert.equal(await page.locator('.comparison-head h1').innerText(), displayName);
       assert.equal(await page.locator('.comparison-institution').innerText(), current.comparator.institution);
       assert.ok(await page.getByRole('link', {name: /Official programme source/}).isVisible());
       assert.equal(await page.locator('.comparison-shell details,.compare-view,.qualified-scope,.column-select,.course-link').count(), 0);
-      assert.doesNotMatch(body, /Assessed scope|Outside the assessed scope|External programme components/);
+      assert.doesNotMatch(body, /Assessed scope|What the comparison excludes|External programme components/);
 
       if (variant === 'actual') {
-       const reviewed = current.audience;
-       assert.ok(body.includes(`Academic year ${reviewed.curriculum.yearLabel}`));
+       const reviewed = {...current.audience,
+        programmeDescription: settings[id]?.description ?? current.audience.programmeDescription,
+        comparisonExplanation: settings[id]?.explanation ?? current.audience.comparisonExplanation};
+       assert.ok(body.includes(`Academic year ${reviewed.curriculum.yearLabel.replace('-', '–')}`));
        assert.equal(await page.locator('.exception-description').innerText(), reviewed.programmeDescription);
        if (externalOnly) assert.ok(!body.includes(reviewed.comparisonExplanation), `${id}: comparison prose surfaced`);
        else assert.equal(await page.locator('.exception-explanation').innerText(), reviewed.comparisonExplanation);
@@ -270,8 +303,8 @@ try {
         assert.equal(await page.locator('.external-curriculum h2').innerText(),
           reviewed.curriculum.status === 'complete' ? 'Complete external curriculum' : 'Verified partial curriculum');
         const rows = await table.locator('tbody tr').evaluateAll(rows =>
-          rows.map(row => Array.from(row.cells, cell => cell.textContent)));
-        assert.deepEqual(rows, selected.map(component => [component.name, `${component.credits} EC`]));
+          rows.map(row => Array.from(row.cells, cell => cell.textContent.trim())));
+        assert.deepEqual(rows, selected.map(component => [titles[component.name] ?? component.name, `${component.credits} EC`]));
         assert.ok(await table.evaluate(node => node.scrollWidth <= node.parentElement.clientWidth + 1));
        }
        if (reviewed.curriculum.limitation) assert.ok(!body.includes(reviewed.curriculum.limitation));

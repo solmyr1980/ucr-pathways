@@ -60,7 +60,15 @@ def canonical_review_blob_matches(root, path, expected):
             return False
         settings = json.loads(settings_path.read_bytes())
         if settings['cases'].get(record.get('id'), {}).get('mode') != 'external-only':
-            return False
+            # A change in visibility must preserve the evidence for an earlier
+            # external-only edit. Pin the exact displayed-era file and still
+            # reconstruct and verify the original academic snapshot below.
+            evidence = root / 'docs/qc/evidence/counselor-restored-comparisons-2026-12-11.json'
+            if not evidence.is_file():
+                return False
+            former = json.loads(evidence.read_bytes())['externalOnlyBlobs']
+            if former.get(record.get('id')) != blob_hash(current):
+                return False
     original = json.loads(decision_path.read_bytes()).get('audience', {})
     audience = record.get('audience', {})
     for field in fields:

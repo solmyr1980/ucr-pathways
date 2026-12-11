@@ -32,6 +32,7 @@ required_files <- c(
   "pilot/counselor-shiny/app.R",
   "pilot/shared.R",
   "data/counselor/presentation-overrides.json",
+  "data/counselor/external-course-titles.json",
   "assets/css/brand.css",
   "assets/css/shiny.css",
   "assets/brand/ucr-primary-plum.png",

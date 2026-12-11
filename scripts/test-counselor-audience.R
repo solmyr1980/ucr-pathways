@@ -40,6 +40,17 @@ stopifnot(identical(ids(exact), c("title", "interest")),
           identical(ids(search('"political economy')), ids(search("political economy"))),
           length(search("political economy")) == 4L)
 
+card <- e$prepare_search_data(list(list(displayName = "Bachelor of History",
+  programmeProviderId = "card", language = "NLD / ENG")), lapply(
+    c("Art history", "Art History", "Art and culture", "Art and design"),
+    function(text) list(programmeProviderId = "card", interest = text)))
+result <- e$search_programmes(card, "art")
+stopifnot(length(result[[1]]$matches) == 3L,
+          identical(e$programme_name(result[[1]]$programme$displayName), "History"),
+          identical(e$programme_name("International Bachelor Arts"), "International Bachelor Arts"),
+          identical(e$teaching_language(result[[1]]$programme), "Dutch / English"),
+          grepl("Art and design", as.character(e$render_result_cards(result)), fixed = TRUE))
+
 r <- load_record("cp-000019")
 before <- serialize(r, NULL)
 r$audience <- NULL # Explicit unreviewed legacy fixture.
@@ -59,7 +70,7 @@ x$acceptance <- NULL
 x$exception$type <- "external-programme-unresolved"
 x$exception$reason <- x$exception$curriculumContext <- x$comparator$academicYear <- x$comparator$sourceNotes <- "INTERNAL-SENTINEL"
 html <- as.character(e$render_comparison(x))
-stopifnot(!grepl("INTERNAL-SENTINEL", html), !grepl("external-table", html), grepl("Insufficient verified evidence for a reliable comparison", html))
+stopifnot(!grepl("INTERNAL-SENTINEL", html), !grepl("external-table", html), grepl("Incomplete curriculum information", html))
 x$audience <- list(schemaVersion = "1.0", curriculum = list(status = "partial", componentIds = list(x$comparator$components[[1]]$id), limitation = "A required 5 EC remains unidentified."))
 html <- as.character(e$render_comparison(x))
 stopifnot(grepl("Verified partial curriculum", html), !grepl("required 5 EC remains unidentified", html),
@@ -102,13 +113,26 @@ for (path in list.files("data/counselor/comparisons", pattern = "^cp-.*\\.json$"
   paragraph <- e$safe_text(setting$introduction)
   if (identical(setting$mode, "caution") || qualified) stopifnot(nzchar(paragraph))
   stopifnot(identical(grepl("{credits}", paragraph, fixed = TRUE), qualified))
-  intro <- as.character(e$comparison_introduction(setting, qualified, view, record$audience$comparisonScope))
+  count <- length(Filter(e$is_ucr_programme, record$programmes))
+  intro <- as.character(e$comparison_introduction(setting, qualified, view, record$audience$comparisonScope, count))
+  if (record$id != "cp-000373") stopifnot(grepl(if (count == 1) "The closest UCR option " else
+    "The first UCR option is the closest match.", intro, fixed = TRUE))
   row_sentence <- "Courses in the same row cover related material without necessarily being equivalent."
   stopifnot(!grepl("{credits}", intro, fixed = TRUE),
             grepl("blank cell", intro, ignore.case = TRUE),
             lengths(regmatches(intro, gregexpr(row_sentence, intro, fixed = TRUE))) == 1L,
             grepl("closest", intro) || record$id == "cp-000373")
   blocks <- e$counselor_blocks(record, setting)
+  rendered <- e$display_blocks(record, setting)
+  all_rows <- function(items) unlist(lapply(items, function(b) b$rows), recursive = FALSE)
+  stopifnot(identical(sort(vapply(all_rows(rendered), function(r) jsonlite::toJSON(r), character(1))),
+                      sort(vapply(all_rows(record$blocks), function(r) jsonlite::toJSON(r), character(1)))))
+  if (length(setting$outside)) {
+    stopifnot(qualified, identical(tail(rendered, 1)[[1]]$title, "Outside the comparison"))
+    separate <- tail(rendered, 1)[[1]]$rows
+    stopifnot(setequal(unlist(setting$outside), vapply(separate, function(r) r$cells$comparator$componentId, character(1))))
+    for (row in separate) stopifnot(all(names(row$cells) == "comparator"))
+  }
   final_rows <- blocks[[length(blocks)]]$rows
   final_ids <- vapply(final_rows, function(r) e$safe_text(r$cells$comparator$componentId), character(1))
   stopifnot(all(unlist(setting$closingChoices) %in% final_ids),

@@ -51,4 +51,26 @@ class Stage2(unittest.TestCase):
   original['comparator']['components']=[{'id':'unauthorized'}]
   write(record_path,original)
   self.assertFalse(m.canonical_review_blob_matches(self.root,record_path,expected))
+ def test_restored_comparison_only_accepts_exact_prior_description(self):
+  i=self.fixture();base=self.root/'data/counselor'
+  record=base/f'comparisons/{i}.json'
+  write=lambda path,data:path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+  original={'id':i,'audience':{'programmeDescription':'Original'},'comparator':{'components':[]}}
+  write(record,original)
+  write(base/f'decisions/{i}.json',original)
+  write(base/'presentation-overrides.json',{'cases':{i:{'mode':'normal'}}})
+  expected=m.git_blob(record)
+  original['audience']['programmeDescription']='Earlier external-only description'
+  write(record,original)
+  evidence=self.root/'docs/qc/evidence/counselor-restored-comparisons-2026-12-11.json'
+  self.assertFalse(m.canonical_review_blob_matches(self.root,record,expected))
+  write(evidence,{'externalOnlyBlobs':{i:m.git_blob(record)}})
+  self.assertTrue(m.canonical_review_blob_matches(self.root,record,expected))
+  original['audience']['programmeDescription']='Unreviewed change'
+  write(record,original)
+  self.assertFalse(m.canonical_review_blob_matches(self.root,record,expected))
+  original['comparator']['components']=[{'id':'changed'}]
+  write(record,original)
+  write(evidence,{'externalOnlyBlobs':{i:m.git_blob(record)}})
+  self.assertFalse(m.canonical_review_blob_matches(self.root,record,expected))
 if __name__=='__main__':unittest.main()

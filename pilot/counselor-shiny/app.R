@@ -115,8 +115,6 @@ relationship_weight <- function(x) {
 
 prepare_search_data <- function(programmes, interests) {
   prepared_programmes <- lapply(programmes, function(programme) {
-    programme$languageCodes <- trimws(strsplit(safe_text(programme$language), "[/,]")[[1]])
-    programme$languageCodes <- unique(programme$languageCodes[nzchar(programme$languageCodes)])
     codes <- trimws(strsplit(safe_text(programme$language), "[/,]")[[1]])
     programme$languageCodes <- unique(codes[nzchar(codes)])
     programme$searchNorm <- norm(paste(
@@ -256,7 +254,10 @@ search_programmes <- function(search_data, query = "", institution = "All", lang
     }
 
     if (score > 0) {
-      if (length(matches)) matches <- matches[order(vapply(matches, function(x) -x$score, numeric(1)))]
+      if (length(matches)) {
+        matches <- matches[order(vapply(matches, function(x) -x$score, numeric(1)))]
+        matches <- matches[!duplicated(vapply(matches, function(x) tolower(x$interest), character(1)))]
+      }
       result[[length(result) + 1]] <- list(programme = programme, score = score, matches = head(matches, 3))
     }
   }
@@ -368,35 +369,83 @@ qualified_comparison <- function(record) {
   }, logical(1)))
 }
 
+language_name <- function(x) switch(x, ARA = "Arabic", DAN = "Danish",
+  NLD = "Dutch", ENG = "English", FRA = "French", DEU = "German", ELL = "Greek",
+  HEB = "Hebrew", ITA = "Italian", POR = "Portuguese", RUS = "Russian", SPA = "Spanish", x)
+
+teaching_language <- function(programme) {
+  paste(vapply(programme$languageCodes, language_name, character(1)), collapse = " / ")
+}
+
+programme_name <- function(name) sub("^(B |Bachelor (of |in )?)", "", safe_text(name))
+
+counselor_label <- function(record, programme) {
+  if (is_comparator_programme(programme)) {
+    meta <- comparator_meta(record)
+    return(paste(programme_name(meta$name), "at", meta$institution))
+  }
+  setting <- presentation_setting(safe_text(record$id))
+  setting$optionTitles[[programme$id]] %||% visible_label(record, programme)
+}
+
+# English labels are for discovery. The original catalogue title remains
+# available on touch screens, with the keyboard and when matching a study guide.
+EXTERNAL_TITLES <- read_json_file(file.path(COUNSELOR_DATA_DIR, "external-course-titles.json"))
+
+external_title <- function(name) {
+  english <- EXTERNAL_TITLES[[name]]
+  if (is.null(english)) return(name)
+  tags$span(class = "translated-title", title = name,
+    `data-original` = name, `data-english` = english, english)
+}
+
+programme_heading <- function(record, view, intro = NULL) {
+  meta <- comparator_meta(record)
+  programme <- programme_for_comparison(safe_text(record$id))
+  languages <- teaching_language(programme)
+  route <- safe_text(presentation_setting(safe_text(record$id))$route)
+  source <- safe_text(meta$primarySourceUrl)
+  translated <- any(vapply(view$components, function(x) safe_text(x$name) %in% names(EXTERNAL_TITLES), logical(1)))
+  div(class = "comparison-head comparison-head--compact",
+    id = if (!is.null(intro)) "comparison-overview",
+    tags$h1(tabindex = "-1", programme_name(meta$name)),
+    tags$p(class = "comparison-institution", safe_text(meta$institution)),
+    div(class = "programme-metadata",
+      if (nzchar(languages)) tags$span(languages),
+      if (nzchar(view$year)) tags$span(paste("Academic year", sub("-", "–", view$year))),
+      if (nzchar(route) && view$status %in% c("complete", "partial")) tags$span(paste("Route shown –", route)),
+      if (nzchar(source)) tags$a(href = source, target = "_blank", rel = "noopener", "Official programme source ↗"),
+      if (translated) tags$button(type = "button", class = "toggle-originals",
+        `aria-pressed` = "false", "Show original titles")),
+    intro)
+}
+
 ROW_GUIDANCE <- paste(
   "Courses in the same row cover related material without necessarily being equivalent.",
   "A blank cell means there is no close counterpart."
 )
 
-comparison_introduction <- function(setting, qualified, view, scope) {
+comparison_introduction <- function(setting, qualified, view, scope, count = 2L) {
+  lead <- if (count == 1L) "The closest UCR option is shown alongside the external programme." else
+    "The first UCR option is the closest match."
   intro <- safe_text(setting$introduction)
   bounded_copy <- grepl("{credits}", intro, fixed = TRUE)
   if (qualified) {
     if (!bounded_copy) {
       intro <- paste(
-        "The table shows {credits} from the external degree. Only the assessed scope can be compared",
-        "with the UCR course combinations, starting with the closest feasible option.",
+        lead, "The table shows {credits}. The comparison covers only the verified requirements.",
         "The full external pathway remains unverified."
       )
     }
     credits <- sum(vapply(view$components, function(x) as.numeric(x$credits), numeric(1)))
     intro <- sub("{credits}", paste(format(credits, trim = TRUE), "of", scope$nominalCredits, "EC"), intro, fixed = TRUE)
     return(tags$p(class = "comparison-intro qualified-scope", paste(intro, ROW_GUIDANCE),
-      tags$a(href = "#scope-boundary", "Assessed scope and exclusions")))
+      tags$a(href = "#scope-boundary", "Comparison details")))
   }
   if (!nzchar(intro) || bounded_copy) {
     intro <- if (identical(setting$mode, "caution")) paste(
-      "The first UCR column shows the closest feasible course combination for related study.",
-      "The external degree offers specialist subjects or training beyond these UCR courses."
-    ) else paste(
-      "This table compares the bachelor’s curriculum with possible UCR course combinations.",
-      "The first UCR column shows the closest feasible option."
-    )
+      lead, "The external degree offers specialist subjects or training beyond these UCR courses."
+    ) else lead
   }
   tags$p(class = "comparison-intro", paste(intro, ROW_GUIDANCE))
 }
@@ -405,8 +454,8 @@ render_assessed_scope <- function(scope) {
   div(class = "comparison-details",
     tags$details(tags$summary("Scope of this comparison"),
       div(id = "scope-boundary",
-        tags$p(tags$strong("Assessed scope: "), safe_text(scope$assessed)),
-        tags$p(tags$strong("Outside the assessed scope: "), safe_text(scope$excluded)))))
+        tags$h3("What the comparison covers"), tags$p(safe_text(scope$assessed)),
+        tags$h3("What the comparison excludes"), tags$p(safe_text(scope$excluded)))))
 }
 
 # Reorder intact rows in the counselor view. The approved cells determine which
@@ -452,12 +501,31 @@ counselor_blocks <- function(record, setting) {
   remaining
 }
 
+# Only explicitly reviewed component IDs can move. A blank cell alone says
+# nothing about whether a requirement was assessed.
+display_blocks <- function(record, setting) {
+  blocks <- counselor_blocks(record, setting)
+  outside <- unlist(setting$outside, use.names = FALSE)
+  if (!length(outside) || !qualified_comparison(record)) return(blocks)
+  separate <- list()
+  for (i in seq_along(blocks)) {
+    rows <- blocks[[i]]$rows
+    move <- vapply(rows, function(row) safe_text(row$cells$comparator$componentId) %in% outside, logical(1))
+    separate <- c(separate, rows[move])
+    blocks[[i]]$rows <- rows[!move]
+  }
+  blocks <- Filter(function(block) length(block$rows) > 0L, blocks)
+  if (length(separate)) blocks[[length(blocks) + 1L]] <- list(
+    title = "Outside the comparison", rows = separate, outside = TRUE)
+  blocks
+}
+
 render_compare_table <- function(record) {
   programmes <- record$programmes %||% list()
   meta <- comparator_meta(record)
 
   headers <- lapply(programmes, function(programme) {
-    label <- visible_label(record, programme)
+    label <- counselor_label(record, programme)
     if (is_comparator_programme(programme) && nzchar(safe_text(meta$primarySourceUrl))) {
       title <- tags$a(href = meta$primarySourceUrl, target = "_blank", rel = "noopener", paste0(label, " ↗"))
     } else {
@@ -472,11 +540,14 @@ render_compare_table <- function(record) {
   })
 
   rows <- list()
-  for (block in counselor_blocks(record, presentation_setting(safe_text(record$id)))) {
+  for (block in display_blocks(record, presentation_setting(safe_text(record$id)))) {
     rows[[length(rows) + 1]] <- tags$tr(class = "block-row", tags$th(colspan = length(programmes), tags$span(class = "block-title", safe_text(block$title))))
     for (row in block$rows %||% list()) {
       cells <- lapply(programmes, function(programme) {
         value <- cell_value(row$cells[[programme$id]])
+        if (is.null(value) && isTRUE(block$outside)) {
+          return(tags$td(class = "empty-cell outside-cell", "Not assessed"))
+        }
         if (is.null(value)) return(tags$td(class = "empty-cell", "\u00A0"))
         ec <- credit_text(value$credits, if (is_ucr_programme(programme)) UCR_COURSE_EC else NULL)
         if (identical(value$comparisonElementId, "optional-independent-research")) {
@@ -488,7 +559,7 @@ render_compare_table <- function(record) {
           class = if (isTRUE(value$emphasis)) "comparison-cell emphasis" else "comparison-cell",
           div(class = "cell-text", if (nzchar(code)) {
             tags$button(type = "button", class = "course-link", `data-code` = code, `data-name` = name, name)
-          } else name),
+          } else if (is_comparator_programme(programme)) external_title(name) else name),
           if (nzchar(ec)) div(class = "ec-badge", ec)
         )
       })
@@ -496,7 +567,7 @@ render_compare_table <- function(record) {
     }
   }
 
-  labels <- vapply(programmes, function(p) visible_label(record, p), character(1))
+  labels <- vapply(programmes, function(p) counselor_label(record, p), character(1))
   div(class = "compare-view", `data-count` = length(programmes),
     div(class = "comparison-navigation", role = "navigation", `aria-label` = "Comparison columns",
       div(class = "column-picker",
@@ -526,13 +597,14 @@ render_result_cards <- function(results) {
       class = "result-card",
       div(
         class = "result-main",
-        tags$h3(safe_text(programme$displayName)),
+        tags$h3(programme_name(programme$displayName)),
         tags$p(class = "institution", safe_text(programme$institution)),
+        if (length(programme$languageCodes)) div(class = "teaching-language", teaching_language(programme)),
         if (length(matches)) {
           div(
             class = "match-line",
             tags$strong("Matching interests: "),
-            paste(unique(vapply(matches, function(x) safe_text(x$interest), character(1))), collapse = " · ")
+            paste(vapply(matches, function(x) safe_text(x$interest), character(1)), collapse = " · ")
           )
         }
       ),
@@ -545,19 +617,20 @@ render_result_cards <- function(results) {
 }
 
 render_exception <- function(record, presentation_only = FALSE) {
-  meta <- comparator_meta(record)
   view <- curriculum_view(record)
   type <- safe_text(record$exception$type)
   no_match <- identical(type, "no-defensible-ucr-match")
-  status <- if (presentation_only) "Only the external programme is shown"
-    else if (no_match) "No sufficiently close UCR comparison"
+  setting <- presentation_setting(safe_text(record$id))
+  status <- if (presentation_only) "UCR comparison unavailable"
+    else if (no_match) "No close UCR match"
     else if (identical(type, "ucr-assessment-pending")) "UCR assessment pending"
-    else if (identical(type, "registry-exception")) "Programme details need verification"
-    else "Insufficient verified evidence for a reliable comparison"
+    else if (identical(type, "registry-exception")) setting$status %||% "Programme details need verification"
+    else "Incomplete curriculum information"
   description <- audience_text(record, "programmeDescription")
   explanation <- if (identical(record$recordStatus, "exception"))
     audience_text(record, "comparisonExplanation") else ""
-  source <- safe_text(meta$primarySourceUrl)
+  if (nzchar(description)) description <- setting$description %||% description
+  if (no_match && nzchar(explanation)) explanation <- setting$explanation %||% explanation
   qualification <- if (no_match && identical(view$status, "partial") &&
       identical(record$acceptance$basis, "robust-no-match")) {
     "Some external requirements remain unverified. The conclusion rests on the established academic core."
@@ -567,9 +640,7 @@ render_exception <- function(record, presentation_only = FALSE) {
     div(class = "comparison-toolbar",
       brand_header(),
       actionButton("back_to_search", "← Back to search", class = "secondary-button")),
-    div(class = "comparison-head comparison-head--compact",
-      tags$h1(tabindex = "-1", safe_text(meta$name)),
-      tags$p(class = "comparison-institution", safe_text(meta$institution))),
+    programme_heading(record, view),
     div(class = "comparison-summary comparison-summary--compact exception-summary", id = "comparison-overview",
       tags$h2(class = "comparison-status", status),
       if (nzchar(description) || nzchar(explanation)) tags$p(
@@ -577,10 +648,7 @@ render_exception <- function(record, presentation_only = FALSE) {
         if (nzchar(explanation) && !identical(explanation, description))
           tags$span(class = "exception-explanation", explanation)
       ),
-      if (!is.null(qualification)) tags$p(class = "comparison-metadata", qualification),
-      div(class = "exception-metadata",
-        if (nzchar(view$year)) tags$span(paste("Academic year", view$year)),
-        if (nzchar(source)) tags$a(href = source, target = "_blank", rel = "noopener", "Official programme source ↗"))),
+      if (!is.null(qualification)) tags$p(class = "comparison-metadata", qualification)),
     if (length(view$components)) div(class = "external-curriculum",
       tags$h2(if (identical(view$status, "complete")) "Complete external curriculum" else "Verified partial curriculum"),
       div(class = "compare-scroll",
@@ -588,7 +656,7 @@ render_exception <- function(record, presentation_only = FALSE) {
           tags$thead(tags$tr(tags$th(scope = "col", "Course or requirement"), tags$th(scope = "col", "Credits"))),
           tags$tbody(lapply(view$components, function(component) {
             tags$tr(
-              tags$td(class = "cell-text", safe_text(component$name)),
+              tags$td(class = "cell-text", external_title(safe_text(component$name))),
               tags$td(credit_text(component$credits))
             )
           }))))))
@@ -603,21 +671,16 @@ render_comparison <- function(record) {
     return(render_exception(record))
   if (identical(setting$mode, "external-only")) return(render_exception(record, presentation_only = TRUE))
   scope <- audience_content(record)$comparisonScope
-  meta <- comparator_meta(record)
   div(
     class = "comparison-shell",
     div(class = "comparison-toolbar",
       brand_header(),
       actionButton("back_to_search", "← Back to search", class = "secondary-button")
     ),
-    div(
-      class = "comparison-head comparison-head--compact", id = "comparison-overview",
-      tags$h1(tabindex = "-1", safe_text(meta$name)),
-      tags$p(class = "comparison-institution", safe_text(meta$institution)),
-      comparison_introduction(setting, qualified, view, scope)
-    ),
+    programme_heading(record, view, comparison_introduction(setting, qualified, view, scope,
+      length(Filter(is_ucr_programme, record$programmes)))),
     render_compare_table(record),
-    if (qualified) render_assessed_scope(scope),
+    if (qualified) render_assessed_scope(setting$scope %||% scope),
     div(class = "cta-row", tags$a(class = "primary-cta", href = PROGRAM_BUILDER_URL, target = "_blank", rel = "noopener", "Explore the UCR Program Builder ↗"))
   )
 }
@@ -628,7 +691,7 @@ render_search_shell <- function(search_text = "") {
     div(
       class = "hero",
       tags$h1("Explore bachelor’s programmes and study options at UCR"),
-      tags$p("Search in English by bachelor’s programme or by what your student is interested in. Select a programme to see the available UCR comparison or a clear explanation when a meaningful comparison is not possible.")
+      tags$p("Search in English by programme or student interest. Select a programme to see how it compares with UCR or why a comparison is unavailable. The UCR examples are possible course combinations. They stay the same for each programme, whatever you search for.")
     ),
     div(
       class = "search-box",
@@ -666,9 +729,12 @@ ui <- fluidPage(
       .comparison-head .comparison-intro{margin:8px 0 0;max-width:85ch;line-height:1.45}
       .comparison-metadata{margin:3px 0;color:var(--grey);font-size:13px}
       .comparison-details{max-width:85ch;margin-top:20px}.comparison-details details{border-bottom:1px solid rgba(73,30,52,.2);padding:0 0 0 2px}.comparison-details summary{display:list-item;color:var(--plum);font-weight:700;cursor:pointer;padding:12px 0}.comparison-details p{margin:0 0 12px;line-height:1.5}
-      .exception-summary{max-width:880px}.exception-summary .comparison-status{font-size:clamp(21px,2.5vw,28px);margin:0 0 9px}.exception-summary p{line-height:1.55}.exception-metadata{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:13px;color:var(--grey)}
+      .exception-summary{max-width:880px}.exception-summary .comparison-status{font-size:clamp(21px,2.5vw,28px);margin:0 0 9px}.exception-summary p{line-height:1.55}.programme-metadata{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:13px;color:var(--grey)}
       .external-curriculum{max-width:880px}.external-curriculum h2{font-size:clamp(21px,2.5vw,28px);margin:0 0 9px}.external-table th,.external-table td{padding:8px 12px}.external-table th:last-child,.external-table td:last-child{width:88px;text-align:right;white-space:nowrap}
-      .comparison-intro a{text-decoration:underline}
+      .comparison-intro a,.programme-metadata a{text-decoration:underline}
+      .teaching-language,.outside-cell{color:var(--grey);font-size:13px}.outside-cell{font-style:italic}
+      .toggle-originals{color:var(--plum);font:inherit;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
+      #scope-boundary h3{margin:12px 0 4px;font-size:16px}
       .compare-scroll{overflow-x:auto;border:1px solid rgba(73,30,52,.14);border-radius:14px;background:#fff}.compare-table{border-collapse:separate;border-spacing:0;min-width:min(1120px,100%);width:100%;table-layout:fixed}.compare-table th,.compare-table td{border-right:1px solid rgba(73,30,52,.1);border-bottom:1px solid rgba(73,30,52,.1);padding:13px 15px;vertical-align:top}.compare-table thead th{background:var(--plum);color:#fff;border-right-color:rgba(255,255,255,.18)}.programme-title{font-size:16px;font-weight:700}.programme-title a,.programme-source{color:inherit}.programme-source{display:inline-block;margin-top:5px;color:#fff;opacity:.82;font-size:12px}.block-row th{background:var(--blue);color:var(--plum);font-size:14px;font-weight:700}.comparison-cell{background:#fff;line-height:1.35}.comparison-cell.emphasis{background:rgba(255,225,164,.36)}.empty-cell{background:rgba(92,96,107,.035)}.ec-badge{display:inline-block;margin-top:6px;padding:2px 6px;border-radius:999px;background:rgba(73,30,52,.08);color:var(--grey);font-size:11px}.transparency-note{margin-top:18px;background:#fff;border-left:5px solid var(--plum);padding:14px 17px;color:var(--grey);line-height:1.5}.transparency-note p{margin:5px 0 0}.cta-row{display:flex;justify-content:flex-end;margin-top:20px}.primary-cta{display:inline-block;background:var(--plum);color:#fff!important;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none!important}
       .cell-text,.programme-title{overflow-wrap:anywhere}.course-link{max-width:100%;overflow-wrap:anywhere;padding:0;border:0;background:none;color:var(--plum);font:inherit;text-align:left;text-decoration:underline;cursor:pointer}.course-link:hover,.course-link:focus-visible{color:var(--black)}.modal-content{border-radius:14px}.modal-title{color:var(--plum);font-family:IvyMode,Georgia,serif}.course-description{font-size:15px;line-height:1.6}
       .comparison-navigation{display:none}
@@ -691,6 +757,15 @@ ui <- fluidPage(
         const heading = this.closest('.comparison-shell').querySelector('h1');
         heading.focus({preventScroll:true});
         window.scrollTo(0, 0);
+      });
+      $(document).on('click', '.toggle-originals', function(){
+        const originals = this.getAttribute('aria-pressed') !== 'true';
+        this.setAttribute('aria-pressed', String(originals));
+        this.textContent = originals ? 'Show English titles' : 'Show original titles';
+        this.closest('.comparison-shell').querySelectorAll('.translated-title').forEach(function(title){
+          title.textContent = originals ? title.dataset.original : title.dataset.english;
+          title.title = originals ? title.dataset.english : title.dataset.original;
+        });
       });
       $(document).on('click', '.qualified-scope a', function(){
         document.getElementById('scope-boundary').closest('details').open = true;
@@ -772,9 +847,7 @@ server <- function(input, output, session) {
 
   output$language_filter <- renderUI({
     languages <- unique(unlist(lapply(COUNSELOR_DATA$programmes, "[[", "languageCodes")))
-    labels <- vapply(languages, function(x) switch(x, ARA = "Arabic", DAN = "Danish",
-      NLD = "Dutch", ENG = "English", FRA = "French", DEU = "German", ELL = "Greek",
-      HEB = "Hebrew", ITA = "Italian", POR = "Portuguese", RUS = "Russian", SPA = "Spanish", x), character(1))
+    labels <- vapply(languages, language_name, character(1))
     selectInput("language", "Teaching language", choices = c("All" = "All", setNames(languages, labels)[order(labels)]), selected = isolate(saved_search$language))
   })
 

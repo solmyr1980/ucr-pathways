@@ -58,7 +58,7 @@ if (counselor$IS_REVIEW_DATA) {
   german <- jsonlite::fromJSON("data/test-fixtures/counselor-exception-no-match.json", simplifyVector = FALSE)
   german$audience <- list(schemaVersion = "1.0", curriculum = list(status = "complete", componentIds = lapply(german$comparator$components, function(x) x$id)))
   exception_html <- as.character(counselor$render_comparison(german))
-  stopifnot(grepl("No sufficiently close UCR comparison", exception_html, fixed = TRUE))
+  stopifnot(grepl("No close UCR match", exception_html, fixed = TRUE))
   stopifnot(grepl("Linguistik im Fokus", exception_html, fixed = TRUE))
   stopifnot(grepl("Official programme source", exception_html, fixed = TRUE))
   stopifnot(!grepl("UCR courses", exception_html, fixed = TRUE))
@@ -66,16 +66,16 @@ if (counselor$IS_REVIEW_DATA) {
   unresolved$exception$type <- "external-programme-unresolved"
   unresolved$audience$curriculum <- list(status = "unresolved", componentIds = list(), limitation = "The external requirements remain unresolved.")
   unresolved_html <- as.character(counselor$render_comparison(unresolved))
-  stopifnot(grepl("Insufficient verified evidence for a reliable comparison", unresolved_html, fixed = TRUE))
-  stopifnot(!grepl("No sufficiently close UCR comparison", unresolved_html, fixed = TRUE))
+  stopifnot(grepl("Incomplete curriculum information", unresolved_html, fixed = TRUE))
+  stopifnot(!grepl("No close UCR match", unresolved_html, fixed = TRUE))
   stopifnot(!grepl("Linguistik im Fokus", unresolved_html, fixed = TRUE))
   stopifnot(!grepl("UCR courses", unresolved_html, fixed = TRUE))
   pending <- german
   pending$exception$type <- "ucr-assessment-pending"
   pending_html <- as.character(counselor$render_comparison(pending))
   stopifnot(grepl("UCR assessment pending", pending_html, fixed = TRUE))
-  stopifnot(!grepl("No sufficiently close UCR comparison", pending_html, fixed = TRUE))
-  stopifnot(!grepl("Insufficient verified evidence for a reliable comparison", pending_html, fixed = TRUE))
+  stopifnot(!grepl("No close UCR match", pending_html, fixed = TRUE))
+  stopifnot(!grepl("Incomplete curriculum information", pending_html, fixed = TRUE))
   stopifnot(!grepl("UCR courses", pending_html, fixed = TRUE))
   # Academic status and independently configured presentation visibility both control the card.
   german_result <- german_results[which(vapply(german_results, function(x) identical(x$programme$programmeProviderId, "cp-000040"), logical(1)))]
@@ -108,7 +108,7 @@ for (index in seq_along(acceptance_records)) {
   if (identical(record$recordStatus, "exception")) {
     stopifnot(identical(record$exception$type, "no-defensible-ucr-match"))
     exception_html <- as.character(counselor$render_comparison(record))
-    stopifnot(grepl("No sufficiently close UCR comparison", exception_html, fixed = TRUE))
+    stopifnot(grepl("No close UCR match", exception_html, fixed = TRUE))
     stopifnot(grepl("Complete external curriculum", exception_html, fixed = TRUE))
     stopifnot(!grepl('class="compare-view"', exception_html, fixed = TRUE))
     next
@@ -119,7 +119,7 @@ for (index in seq_along(acceptance_records)) {
   details_html <- substring(page_html, table_end)
   stopifnot(!grepl("<details", details_html, fixed = TRUE))
   for (programme in ucr_programmes) {
-    stopifnot(grepl(htmltools::htmlEscape(counselor$visible_label(record, programme)), page_html, fixed = TRUE))
+    stopifnot(grepl(htmltools::htmlEscape(counselor$counselor_label(record, programme)), page_html, fixed = TRUE))
   }
   stopifnot(regexpr('class="comparison-intro"', page_html, fixed = TRUE)[[1]] <
             regexpr('class="compare-view"', page_html, fixed = TRUE)[[1]])
@@ -144,7 +144,7 @@ stopifnot(grepl('class="compare-view"', caution_record_html, fixed = TRUE))
 retained_exception <- jsonlite::fromJSON("data/counselor/comparisons/cp-000301.json", simplifyVector = FALSE)
 stopifnot(identical(retained_exception$recordStatus, "exception"))
 retained_exception_html <- as.character(counselor$render_comparison(retained_exception))
-stopifnot(grepl("No sufficiently close UCR comparison", retained_exception_html, fixed = TRUE))
+stopifnot(grepl("No close UCR match", retained_exception_html, fixed = TRUE))
 stopifnot(!grepl('class="compare-view"', retained_exception_html, fixed = TRUE))
 academic_before <- serialize(acceptance_records[[1]], NULL)
 original_setting <- counselor$COUNSELOR_PRESENTATION[["cp-000001"]]
@@ -163,7 +163,7 @@ stopifnot(regexpr("comparison-intro", caution_html, fixed = TRUE)[[1]] <
 
 counselor$COUNSELOR_PRESENTATION[["cp-000001"]] <- list(mode = "external-only")
 hidden_html <- as.character(counselor$render_comparison(acceptance_records[[1]]))
-stopifnot(grepl("Only the external programme is shown", hidden_html, fixed = TRUE))
+stopifnot(grepl("UCR comparison unavailable", hidden_html, fixed = TRUE))
 stopifnot(grepl("Complete external curriculum", hidden_html, fixed = TRUE))
 stopifnot(!grepl("UCR courses", hidden_html, fixed = TRUE))
 stopifnot(!grepl('class="compare-view"', hidden_html, fixed = TRUE))

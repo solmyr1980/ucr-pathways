@@ -23,13 +23,15 @@ This pilot tests the deterministic counselor-app architecture and uses the same 
 
 ## Comparison presentation
 
-The shared renderer follows Master Specification §4.4. It opens at the external programme title after a selection from search. On ordinary pages the next elements are the common introduction, mobile column controls where applicable, and the table. The external title and institution come from the programme index and comparator metadata. Column headings use the existing case-specific labels.
+Search cards and detail pages use the same programme name, institution and teaching languages. The heading adds the academic year, the illustrated route where relevant and an official source link. Search retains the original index names and ranking. The app removes duplicate interest phrases before showing the top three.
 
-The opening paragraph identifies the closest feasible option and ends with the shared sentences about course content and blank cells. When the approved record warrants a qualification, case-specific sentences replace the default opening. The optional `introduction` in `data/counselor/presentation-overrides.json` is the only per-case text used for this purpose. The historical `message` stays internal. Caution and qualified comparisons require individually reviewed copy. Qualified paragraphs include `{credits}` once. The renderer inserts the documented and nominal totals and links to the single collapsed disclosure of `audience.comparisonScope.assessed` and `.excluded`. The text identifies which part was actually assessed, even when all 180 EC are listed.
+The opening paragraph follows Master Specification §4.4. It describes the closest option in the singular when there is one. For multiple options it identifies the first as the closest match. UCR’s own degree illustrates how students can meet its requirements. The renderer appends the common reading guidance. The historical `message` stays internal.
 
-Ordinary and caution pages end with the table and Program Builder link. Academic narratives remain in the canonical records. Table cells show course or component names and credits, and the UCR course buttons open their descriptions. The closing section groups research with open choices where the academic pairings allow it. Exception and external-only pages introduce the external degree before giving any applicable reason for the missing comparison.
+Caution and qualified comparisons require reviewed introductions. Qualified copy includes `{credits}` once and distinguishes the documented EC from the assessed study. The linked disclosure uses `scope.assessed` and `scope.excluded` when supplied, with the approved audience fields as fallback. The canonical acceptance checks still govern eligibility. The `outside` list names external components that belong in a separate final section. These rows have “Not assessed” in the UCR columns. The app preserves academic pairings, UCR course links and the optional 15 EC research element.
 
-Search remains discovery rather than personalization. Relationship classifications such as `Direct programme interest`, `Stable study direction` and `Curricular topic` continue to affect search ranking internally, but counselor-facing result cards display only the matching interest phrases.
+Table headers and mobile navigation share the same UCR option titles. English translations of external course titles are keyed by exact source text. The “Show original titles” control switches the whole table back to the university’s wording. UCR titles remain unchanged.
+
+On 11 December 2026 the app restored the qualified comparisons for CP300, CP311, CP312, CP314 and CP364. The resulting 438 entries comprise 316 full and 43 qualified comparisons, 63 no-match decisions, 15 cases with incomplete curriculum information and one discontinued English-language track. An exception page explains the programme and its status in one paragraph, with a separate caveat where the no-match decision rests on a verified core.
 
 ## Reversible counselor presentation controls
 
@@ -46,7 +48,7 @@ Edit the entry for the permanent counselor ID to change how an existing comparis
     "cp-000043": {
       "mode": "caution",
       "message": "UCR offers related literature and cultural study, but not the English-language training or specialist linguistics sequence of this degree.",
-      "introduction": "The closest feasible UCR combination approaches English through literature, stylistics and cultural history. Radboud gives more sustained attention to English proficiency, structural and historical linguistics, and British literary history."
+      "introduction": "The closest UCR option approaches English through literature, stylistics and cultural history. Radboud gives more sustained attention to English proficiency, structural and historical linguistics, and British literary history."
     },
     "cp-000046": {
       "mode": "external-only",
@@ -56,13 +58,13 @@ Edit the entry for the permanent counselor ID to change how an existing comparis
 }
 ```
 
-The modes shown here illustrate how the configuration works. Valid modes are:
+The external-only example is hypothetical. Valid modes are:
 
 - `normal`: display the full comparison (also the default if no entry exists);
 - `caution`: display one qualification above the table, combined with the scope statement for a qualified comparison. The settings file retains `message` for provenance and uses the reviewed `introduction` for display;
 - `external-only`: show the external programme and its verified curriculum under the external-only status.
 
-Search and discovery remain unchanged. An external-only result displays a "View programme" button. All original
+An external-only result displays a "View programme" button. All original
 decision/canonical records, academic rationale, schedules, comparisons and QC reports remain untouched.
 Switching an entry to `normal` restores an academically valid comparison on the next deployment. Retain its reviewed introduction where the qualification still applies.
 The app validates the settings on startup and the deployment bundle includes the file.
@@ -94,7 +96,8 @@ The app reads version-matched JSON files from its own local repository/deploymen
 
 - programme metadata/index;
 - programme-interest discovery index;
-- deterministic comparison records.
+- deterministic comparison records
+- presentation settings and external course translations.
 
 The programme and interest indexes are read and prepared **once when the R process starts**, then shared by all counselor sessions handled by that process. Search uses this in-memory prepared structure. Search text is normalized once at startup, interests are grouped by programme-provider ID, and user typing is debounced by 250 ms.
 
@@ -174,7 +177,7 @@ The default shinyapps.io application name is `ucr-counselor`. If the configured 
 Rscript scripts/deploy-counselor-shiny.R --account=ACCOUNT --app-name=APP-NAME
 ```
 
-The upload contains only the counselor `app.R`, `pilot/shared.R`, the required UCR logo, fonts and CSS, the available counselor indexes, their comparison records and the pilot fallback records. It excludes the student app, counselor decision files, registry source data and unrelated website assets.
+The upload contains only the counselor `app.R`, `pilot/shared.R`, the required UCR logo, fonts and CSS, the available counselor indexes, their comparison records, presentation settings, external course translations and the pilot fallback records. It excludes the student app, counselor decision files, registry source data and unrelated website assets.
 
 The script validates every available data mode before deployment. At runtime the app still selects production, review or pilot data in the order documented above. When counselor data changes, update the repository normally, pull the current `main` checkout and run the same deployment command again. Shinyapps.io installs the detected R dependencies and replaces the existing application release.
 
