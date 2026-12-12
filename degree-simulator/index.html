@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>What if you change your mind? | University College Roosevelt</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/css/brand.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to your plan</a>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+    <symbol id="brain" viewBox="0 0 28 28"><path d="M14 6a4 4 0 0 0-8 .5q-4 2-2 7a5 5 0 0 0 2 8q5 6 8 0q3 6 8 0a5 5 0 0 0 2-8q2-5-2-7A4 4 0 0 0 14 6v16M6 6.5Q6 10 9 10m13-3.5Q22 10 19 10M4 13.5q6-2 6 3.5m14-3.5q-6-2-6 3.5M14 11q0 3-3 3m3 5q0 2 3 2"/></symbol>
+    <symbol id="society" viewBox="0 0 28 28"><circle cx="14" cy="9" r="4"/><path d="M7 24v-2a7 7 0 0 1 14 0v2ZM7 7a3 3 0 1 0 0 6m14-6a3 3 0 1 1 0 6M4 22H2v-2q0-5 5-5m14 0q5 0 5 5v2h-2"/></symbol>
+    <symbol id="market" viewBox="0 0 28 28"><path d="M4 23h21m-18-4v-3m7 3v-6m7 6v-8M3 12l7-6 5 3 8-6M17 3h6v6"/></symbol>
+    <symbol id="network" viewBox="0 0 28 28"><rect x="6" y="6" width="16" height="16" rx="3"/><path d="M10 6V2m8 4V2m-8 24v-4m8 4v-4M2 10h4m-4 8h4m16-8h4m-4 8h4"/><path d="m10 14 4-4 4 4-4 4Z"/></symbol>
+    <symbol id="leaf" viewBox="0 0 28 28"><path d="M23 3C18 6 3 4 5 17c1 6 10 8 15 2 4-5 3-13 3-16ZM3 25 18 10m-7 7v-5m3 2h4"/></symbol>
+    <symbol id="movie" viewBox="0 0 28 28"><path d="M4 11h20v11q0 2-2 2H6q-2 0-2-2ZM4 11 3 6l19-4 1 5ZM8 5l4 4m3-5 4 4M4 16h20m-15-5-3 5m10-5-3 5m10-5-3 5"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <img class="brand" src="../assets/brand/ucr-primary-plum.png" alt="University College Roosevelt">
+      <div class="intro">
+        <h1>What if you change your mind?</h1>
+        <p>You started in psychology, and now you want to see how much of a new subject fits in three years.</p>
+      </div>
+      <button id="reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Reset</button>
+    </header>
+    <noscript>Enable JavaScript to explore these course plans.</noscript>
+    <p id="loading" role="status">Loading the course plans…</p>
+    <div id="simulator" hidden>
+      <div class="controls" id="controls" tabindex="-1">
+        <div class="control">
+          <div class="first-step"><h2 id="pick"><span>1</span>Choose a new interest</h2><button class="link" id="start-econ">Try Economics</button><a id="jump" class="link" href="#results" hidden>View plan ↓</a></div>
+          <div class="subjects" role="group" aria-labelledby="pick">
+            <button data-interest="neuro" aria-pressed="false"><svg aria-hidden="true"><use href="#brain"/></svg>Neuroscience</button>
+            <button data-interest="soc" aria-pressed="false"><svg aria-hidden="true"><use href="#society"/></svg>Sociology</button>
+            <button data-interest="econ" aria-pressed="false"><svg aria-hidden="true"><use href="#market"/></svg>Economics</button>
+            <button data-interest="ai" aria-pressed="false"><svg aria-hidden="true"><use href="#network"/></svg>Artificial intelligence</button>
+            <button data-interest="env" aria-pressed="false"><svg aria-hidden="true"><use href="#leaf"/></svg>Environmental science</button>
+            <button data-interest="film" aria-pressed="false"><svg aria-hidden="true"><use href="#movie"/></svg>Film and media</button>
+          </div>
+        </div>
+        <div class="control">
+          <h2><label for="semester"><span>2</span>Completed semesters</label></h2>
+          <div class="slider">
+            <input id="semester" type="range" min="1" max="5" step="1" value="2">
+            <div class="ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+          </div>
+          <p class="locked-note"><svg aria-hidden="true"><use href="#lock"/></svg><span id="locked-note"></span></p>
+        </div>
+        <div class="control">
+          <h2 id="balance"><span>3</span>What matters most?</h2>
+          <div class="priorities" role="group" aria-labelledby="balance">
+            <button data-pref="psych" aria-pressed="false">Psychology first</button>
+            <button data-pref="equal" aria-pressed="false">Equal weight</button>
+            <button data-pref="new" aria-pressed="true">New interest first</button>
+          </div>
+          <p id="match" hidden></p>
+        </div>
+      </div>
+      <section id="results" tabindex="-1" aria-label="Your plan">
+        <div id="outcome">
+          <div class="scores">
+            <div id="score-table"></div>
+            <div class="score-foot"><span id="reading"></span><button class="link help">How we count</button></div>
+          </div>
+          <div class="story">
+            <div class="status"><span class="fit"><svg aria-hidden="true"><use href="#check"/></svg>Fits in six semesters</span><span id="goal"></span></div>
+            <h2 id="verdict"></h2>
+            <p id="explain"></p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="plan-title"><h2 id="plan-heading"></h2><span id="retention"></span></div>
+          <div class="compare-tools">
+            <button id="hold" aria-label="Hold to preview the original plan"><svg aria-hidden="true"><use href="#eye"/></svg>Hold for original</button>
+            <button id="compare" aria-pressed="false">Show original<span aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div id="overview" role="group" aria-label="Select a year for course details"></div>
+        <div id="grid" aria-labelledby="plan-heading"></div>
+        <div class="legend">
+          <div><span><svg aria-hidden="true"><use href="#lock"/></svg>Completed</span><span id="add-key"><b>+</b> Added</span><span id="move-key"><b>↔</b> Moved</span></div>
+          <span>Select any course for details</span>
+        </div>
+        <div id="same" hidden></div>
+        <a class="mobile-back" href="#controls">↑ Change your choices</a>
+      </section>
+    </div>
+    <footer><p>Illustrative UCR plan · Fall 2026 to Spring 2029 · 24 courses × 7.5 EC = 180 EC</p><p>Offerings are planned. Course places, timetables and graduation are not guaranteed.</p></footer>
+    <div class="sr" id="announcement" aria-live="polite" aria-atomic="true"></div>
+  </main>
+  <dialog id="details" aria-labelledby="detail-title">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <div id="content"></div>
+  </dialog>
+  <div id="tip" role="tooltip" hidden></div>
+</body>
+</html>
