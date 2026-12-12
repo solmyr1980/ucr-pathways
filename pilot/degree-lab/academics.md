@@ -1,6 +1,6 @@
 # What each field counts
 
-The [feasibility pilot](../../docs/Degree_Simulator_Feasibility_Assignment.md) starts with the [same fictional psychology programme](../degree-simulator/original.json) as the first simulator. Its [academic rationale](../degree-simulator/academics.md) connects mental health across the lifespan to research methods, neuroscience and the body. Seven courses study psychology directly, including four at 300 level. A further 16 courses contribute methods, applications or context. Personal & Professional Development completes the programme.
+The [feasibility pilot](../../docs/Degree_Simulator_Feasibility_Assignment.md) now offers [25 starting fields and combinations](starting-plans.md). Its optional psychology example starts with the [same fictional psychology programme](../degree-simulator/original.json) as the first simulator. Its [academic rationale](../degree-simulator/academics.md) connects mental health across the lifespan to research methods, neuroscience and the body. Seven courses study psychology directly, including four at 300 level. A further 16 courses contribute methods, applications or context. Personal & Professional Development completes the programme.
 
 ## Evidence and scope
 
@@ -60,7 +60,7 @@ Of 151 courses, 144 qualify for at least one field. Of those, 29 qualify for two
 
 **Society and culture.** GOSLAWJ111 examines both the legal protection of rights and philosophical arguments for them. MCCHEAM315 uses historical sources and archaeological evidence to investigate ancient democracy. MCCLITR311 examines literary adaptation through film form. A historical setting or the use of a video alone is insufficient to qualify a course for history or media study.
 
-## What this student can still take
+## What the original psychology student can still take
 
 The search includes the original 24 courses, courses eligible for direct study in a selected field, and their formal prerequisites recursively. A new course that contributes only preparation must unlock a course the student actually takes. This excludes unrelated electives and excludes MCCCOMM112 even with communication selected. The [preparation preferences](../../degree-lab/preparation.json) favour useful sequences among otherwise suitable plans, such as machine learning before deep learning. They neither add formal prerequisites nor open extra elective places.
 

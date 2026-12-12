@@ -4,9 +4,17 @@
 
 The pilot asks whether students can explore several new interests at once and get an academically feasible answer quickly. It calculates a fresh plan in the browser, including on a static GitHub Pages site. It collects no choices or test results. The unlinked address is public.
 
-Everyone starts with the same fictional psychology curriculum. Choose one decision point after one to five completed semesters. Add up to three of the other 24 fields and set the priority of each subject, including psychology. Every change starts from the original schedule. Successive decisions, arbitrary starting curricula and interests outside these fields remain outside this experiment.
+Students can start with one to four of the 25 subjects. Choose **Build my plan** and edit the subjects and priorities while all six semesters are open. Select **Explore a change** to keep this plan for comparison. Move the semester slider and change subjects. **Continue with this plan** advances to a later decision, while **Undo this step** returns to the preceding one.
 
-## Five-minute review
+## Test an open start
+
+Try **Economics** and **Data science** together. With both primary, the starting plan has eight economics courses and five data science courses. Select **Explore a change**, leave the first two semesters fixed and add **Psychology**. Check **Show original**. The first eight courses should be identical. Continue with the revised plan. The first twelve courses are now fixed, including any semester-three changes. Undo should bring back the previous eight-course lock.
+
+See [starting plans and validation](starting-plans.md) for all 25 example curricula, how the planner combines subjects, the limits of the evidence and the new tests.
+
+## Reproduce the psychology example
+
+Select **Reset** and **Try the psychology example**. This optional route opens the previous experiment directly.
 
 1. Select **Try Economics + AI**. Read the totals and try **Show original**. The first eight courses should stay fixed. Select a coloured course to check why it counts.
 2. Select **Go deeper**. Decide whether the extra psychology study is worth giving up two more original courses. Inspect the two leadership courses that contribute to psychology. Do their descriptions justify counting them?
@@ -31,7 +39,7 @@ The workbook defines formal prerequisites. The pilot also identifies useful earl
 
 The model rewards breadth before further depth. Primary, secondary and exploratory targets are design choices for this pilot. They carry no official academic standing. The workbook describes planned offerings for the illustrative Fall 2026 cohort. It cannot establish timetable compatibility, availability of places, graduation or admission to further study.
 
-## What was verified
+## Original psychology benchmark
 
 - The [academic review](academics.md) covers 151 course records and all 25 fields. The [model](model.md) describes the two objectives, field allocations, advisory judgements, hard checks, tie-breaks and solver build.
 - The [browser benchmark](benchmark.md) includes 360 cases with one added field, all 276 pairs and 240 cases from 24 triples. The 876 desktop calculations produced 669 distinct semester assignments. All passed the independent feasibility checks. The repository validator examined the original plus all 876 fixtures and rejected all 877 corresponding credit mutations.
@@ -42,12 +50,13 @@ The model rewards breadth before further depth. Primary, secondary and explorato
 
 ## Rebuild and run
 
-Use the repository root with Python 3.12 and the packages in the [benchmark instructions](benchmark.md#reproduce-the-checks). The catalogue compiler checks the Git blob of the source workbook and the frozen starting plan before building. The device script independently calculates the 12 expected score sets. Both outputs are deterministic.
+Use the repository root with Python 3.12 and the packages in the [benchmark instructions](benchmark.md#reproduce-the-checks). The catalogue compiler checks the Git blob of the source workbook and the frozen starting plan before building. The device script independently calculates the 12 expected score sets. The three outputs are deterministic in the tested environment.
 
 ```sh
 python pilot/degree-lab/build.py
+python pilot/degree-lab/starts.py
 python pilot/degree-lab/device.py
-git diff --exit-code -- degree-lab/catalog.json degree-lab/device.json
+git diff --exit-code -- degree-lab/catalog.json degree-lab/starts.json degree-lab/device.json
 python -m http.server 8000 --bind 127.0.0.1
 ```
 

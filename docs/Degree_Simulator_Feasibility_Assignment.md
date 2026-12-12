@@ -4,7 +4,11 @@
 
 Build a second, unlinked prototype in [degree-lab](../degree-lab/) on the existing GitHub Pages site. Preserve the [first simulator](../degree-simulator/), its academic record, the rest of the site and the Pages configuration. Follow [AGENTS.md](../AGENTS.md), the current [Master Specification](UCR_Pathways_Master_Specification.md), [Production Instructions](UCR_Pathways_Production_Instructions.md) and [Web and LinkedIn Workflow](UCR_Pathways_Web_LinkedIn_Workflow.md). This is a fictional example for direct review. Keep personal data, private files and tracking out of the prototype.
 
-## What to build
+## Approved extension · 12 December 2026
+
+The [open-start extension](../pilot/degree-lab/starting-plans.md) supersedes the fixed start and single-decision limits below. Allow any one to four fields at the start, permit changes to every subject including psychology, and support further decisions based on the last adopted plan. Retain the original psychology route for comparison and regression tests. The four-subject limit applies to active choices, independently of subjects already completed. All other validation, privacy and publication rules continue to apply.
+
+## Original experiment
 
 Start with the same [psychology plan](../pilot/degree-simulator/original.json). Offer all 24 other fields in the current workbook. Let students choose up to three additional interests at one decision point after semester 1, 2, 3, 4 or 5. Each field, including psychology, can be primary, secondary or exploratory. Permit equal priorities. Reset and every change must use the original as the starting point. Multiple successive decision points and arbitrary starting subjects remain separate questions.
 

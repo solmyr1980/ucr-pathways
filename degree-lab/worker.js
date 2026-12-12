@@ -25,6 +25,7 @@ const setup = Promise.all([
   startSolver(),
   resource('catalog.json').then(r => r.json()),
   resource('preparation.json').then(r => r.json()),
+  resource('starts.json').then(r => r.json()),
 ]);
 
 setup.then(() => self.postMessage({ready: true}), () => {
@@ -33,8 +34,8 @@ setup.then(() => self.postMessage({ready: true}), () => {
 
 self.onmessage = async ({data: {id, input}}) => {
   try {
-    const [highs, catalog, preparation] = await setup;
-    self.postMessage({id, result: planDegree(highs, catalog, preparation, input)});
+    const [highs, catalog, preparation, starts] = await setup;
+    self.postMessage({id, result: planDegree(highs, catalog, preparation, input, starts)});
   } catch (e) {
     self.postMessage({id, error: e.message || 'The planner could not verify a schedule.'});
   }

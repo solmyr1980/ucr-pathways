@@ -1,6 +1,10 @@
 # Browser performance and repeatability
 
-## 12 December 2026
+## Open starting subjects · 12 December 2026
+
+The [new starting-plan checks](starting-plans.md#verification-on-12-december-2026) cover 778 calculations. Repeating the original 876 desktop calculations produced the same digest, a median of 11.6 ms and a maximum of 104.8 ms. The optional psychology example also passed all 30 interface changes in each profile. The median and maximum times were 47.2 and 124.1 ms on desktop and 124.0 and 292.5 ms at 3.56× measured CPU slowdown. All 60 results matched the offline objectives. These comparisons exclude time spent selecting starting subjects. The two tables below preserve the original benchmark for comparison.
+
+## Original psychology experiment · 12 December 2026
 
 All 876 desktop calculations finished in under 500 ms. All 136 calculations in the throttled browser finished in under 2,000 ms. These measurements cover one Linux test machine. Performance on a physical phone remains an open question.
 

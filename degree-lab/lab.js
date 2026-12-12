@@ -1,4 +1,5 @@
 import {setupSpeedTest} from './speed.js';
+import {chooser} from './journey.js';
 
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -19,13 +20,15 @@ const mark = key => key ? `<i class="mark ${tone(key)}" aria-hidden="true"></i>`
 const title = c => esc(courses[c].name);
 const terms = plan => Object.fromEntries(plan.flatMap((row, i) => row.map(c => [c, i + 1])));
 const fieldsOf = c => courses[c].direct.filter(k => selected().includes(k));
-// The only shared course in the original is in semester one, so it always has
-// the same allocation in both views. Restore the tags of courses replaced later.
-const originalField = c => result.allocation[c] ?? fieldsOf(c)[0];
+// Compare the same subjects. Preserve the baseline credit where still applicable.
+const originalField = c => fieldsOf(c).includes(input.credit?.[c]) ? input.credit[c]
+  : result.allocation[c] ?? fieldsOf(c)[0];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let input = initial(), worker, courses, original, fields, groups, preparation, home;
 let result, current, stats, year = 2, pinned = false, holding = false;
 let serial = 0, version = 0, drawing = false;
+let showChooser, starts, demoPlan;
+const steps = [];
 const requests = new Map();
 
 async function json(path) {
@@ -36,6 +39,7 @@ async function json(path) {
 
 function fail() {
   worker?.terminate();
+  $('#welcome').hidden = true;
   $('#workspace').hidden = $('#startup').hidden = $('#reset').disabled = $('#speed').disabled = true;
   $('#failure').hidden = false;
   $('#retry').focus();
@@ -68,6 +72,17 @@ function solve(state) {
   });
 }
 
+// Adopting a plan must not silently reshuffle a tied allocation. Keep the
+// verified result until a preference changes, including while moving the slider.
+function calculate() {
+  const {priorities, adopted, mode} = input;
+  if (adopted && mode === 'keep' && selected().length === input.subjects.length &&
+      selected().every(k => priorities[k] === adopted[k])) {
+    return {plan:input.base, allocation:input.credit, score:[input.points,0,24,input.gaps,24,0]};
+  }
+  return solve(input);
+}
+
 // Keep only the most recent request while a previous solve is in flight.
 async function update() {
   pinned = holding = false;
@@ -75,6 +90,7 @@ async function update() {
   const panel = $('#results');
   panel.setAttribute('aria-busy', 'true');
   panel.inert = true;
+  $('#advance').disabled = $('#back').disabled = $('#reset').disabled = true;
   version++;
   if (drawing) return;
   drawing = true;
@@ -82,8 +98,10 @@ async function update() {
     let v;
     do {
       v = version;
-      result = await solve(input);
+      result = await calculate();
     } while (v !== version);
+    original = input.start ? result.plan : input.base || demoPlan;
+    home = terms(original);
     current = terms(result.plan);
     stats = selected().map(stat);
     summarize();
@@ -92,7 +110,9 @@ async function update() {
     $('#workspace').hidden = false;
     panel.inert = false;
     panel.setAttribute('aria-busy','false');
-    $('#announcement').textContent = `${$('#conclusion').textContent}. ${$('#insight').textContent} ${result.score[2]} original courses kept.`;
+    $('#advance').disabled = $('#back').disabled = $('#reset').disabled = false;
+    $('#announcement').textContent = `${$('#conclusion').textContent}. ${$('#insight').textContent}` +
+      (input.start ? '' : ` ${result.score[2]} original courses kept.`);
   } catch (e) {
     console.error(e);
     fail();
@@ -104,17 +124,37 @@ async function update() {
 function controls() {
   const {semester, priorities, mode} = input;
   const keys = selected();
+  const building = !!input.start;
+  const lower = input.from || 1;
+  $('#workspace').classList.toggle('building',building);
+  $('.timing').hidden = $('.strategy').hidden = building;
+  $('#stage-name').textContent = building ? 'Starting plan' : 'Change direction';
+  $('#stage-note').textContent = building
+    ? 'Adjust your subjects and priorities to shape all six semesters.'
+    : 'Starting subjects · ' + input.subjects.map(k => fields[k]).join(' + ') +
+      (lower < 5 ? '. Choose when your interests change.' : '. Five semesters are complete.');
+  $('#back').textContent = building ? 'Choose starting subjects' : steps.length ? 'Undo this step' : 'Choose another start';
+  $('#advance').hidden = !building && semester === 5;
+  $('#advance').textContent = building ? 'Explore a change →' : 'Continue with this plan →';
+  $('#advance-note').textContent = building ? 'Keep this plan for comparison and try new interests after any semester.'
+    : semester < 5 ? 'Use the current plan as your next starting point and move forward one semester.'
+    : 'This is the last opportunity to change your plan.';
+  $('#semester').min = lower;
+  $('#semester').disabled = lower === 5;
   $('#semester').value = semester;
   $('#semester').setAttribute('aria-valuetext', count(semester, 'semester') + ' completed');
-  $('.slider').style.setProperty('--progress', (semester - 1) * 25 + '%');
-  all('.ticks span').forEach((el,i) => el.classList.toggle('chosen', i + 1 === semester));
+  $('.slider').style.setProperty('--progress', (semester - lower) * 100 / Math.max(1,5-lower) + '%');
+  all('.ticks span').forEach((el,i) => {
+    el.hidden = i+1 < lower;
+    el.classList.toggle('chosen', i + 1 === semester);
+  });
   $('#fixed').textContent = `${semester * 4} courses fixed · ${24 - semester * 4} still open`;
   if ($('#choices').dataset.keys !== keys.join()) {
     $('#choices').dataset.keys = keys.join();
     $('#choices').innerHTML = keys.map(k => `
       <div class="choice">
         <div class="line"><strong>${mark(k)}${fields[k]}</strong>
-        ${k !== 'PSYC' ? `<button class="remove" data-remove="${k}" aria-label="Remove ${fields[k]}">${icon('x')}</button>` : ''}</div>
+        ${keys.length > 1 ? `<button class="remove" data-remove="${k}" aria-label="Remove ${fields[k]}">${icon('x')}</button>` : '<button id="swap" class="hint">Replace</button>'}</div>
         <div class="segmented" role="group" aria-label="${fields[k]} priority">
           ${Object.entries(goals).map(([p,g]) => `<button data-field="${k}" data-priority="${p}" title="${g.text}">${g.name}</button>`).join('')}
         </div>
@@ -123,7 +163,7 @@ function controls() {
   for (const b of all('[data-priority]')) b.setAttribute('aria-pressed', priorities[b.dataset.field] === b.dataset.priority);
   for (const b of all('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode);
   $('#add').hidden = keys.length >= 4;
-  $('#example').hidden = keys.length !== 1;
+  $('#example').hidden = building || (input.base && !input.demo) || keys.length !== 1 || keys[0] !== 'PSYC';
   $('#strategy-note').textContent = mode === 'keep'
     ? 'Keep as much of the original plan as your priorities allow.'
     : Object.values(priorities).includes('primary')
@@ -131,10 +171,12 @@ function controls() {
       : 'Choose at least one primary subject for this setting to make a difference.';
 }
 
-function pick() {
+function pick(replace=false) {
+  $('#picker').dataset.action = replace ? 'replace' : 'add';
+  $('#picker-heading').textContent = replace ? 'Replace your subject' : 'Add a subject';
   $('#subjects-list').innerHTML = Object.entries(groups).map(([name, list]) => `
     <section><h3>${esc(name)}</h3>
-      ${list.filter(k => k !== 'PSYC').map(k => `<button data-add="${k}" ${k in input.priorities ? 'disabled' : ''}>
+      ${list.map(k => `<button data-add="${k}" ${k in input.priorities ? 'disabled' : ''}>
         ${fields[k]}${icon(k in input.priorities ? 'check' : 'plus')}</button>`).join('')}
     </section>`).join('');
   $('#picker').showModal();
@@ -160,6 +202,11 @@ function earliest(c) {
 function explanation(s) {
   const {k, possible, goal, codes} = s;
   const pool = Object.values(courses).filter(course => course.direct.includes(k));
+  if (input.start && pool.length >= goal.number && codes.length < goal.number) {
+    const available = new Set(selected().flatMap(f => starts[f].plan.flat()));
+    const limited = [...available].filter(c => courses[c].direct.includes(k));
+    if (limited.length < goal.number) return `The starting examples include ${count(limited.length)} in ${fields[k]}. ${k === 'DELT' ? 'The other course is a research project offered only in semester 1.' : ''}`;
+  }
   if (!possible.length) return pool.some(course => course.terms.some(t => t > input.semester))
     ? `Every remaining ${fields[k]} course requires earlier study that no longer fits.`
     : `No further ${fields[k]} courses are planned for your remaining semesters.`;
@@ -174,7 +221,7 @@ function explanation(s) {
       return `${fields[k]} and ${fields[other.k]} share courses. At most ${unique} distinct courses can count towards their combined target of ${target}.`;
   }
   if (codes.length >= goal.number) return `${fields[k]} needs a ${goal.level}00-level${goal.level === 2 ? ' or higher' : ''} course to reach its target.`;
-  return `${fields[k]} falls ${count(goal.number - codes.length)} short in this mix. Try an earlier change or adjust the other priorities.`;
+  return `${fields[k]} falls ${count(goal.number - codes.length)} short in this mix. Try adjusting the priorities.`;
 }
 
 function timingDetails(s) {
@@ -200,8 +247,8 @@ function timingDetails(s) {
 function summarize() {
   const met = stats.filter(s => s.met).length;
   const missing = stats.find(s => !s.met);
-  const changed = result.score[2] < 24;
-  $('#conclusion').textContent = stats.length === 1 ? 'Your psychology plan' : `${met} of ${stats.length} targets met`;
+  const changed = !input.start && result.score[2] < 24;
+  $('#conclusion').textContent = stats.length === 1 ? (missing ? 'Target not met' : `Your ${fields[stats[0].k]} plan`) : `${met} of ${stats.length} targets met`;
   $('#stats').innerHTML = `<table>
     <thead><tr><th>Subject</th><th class="baseline">Original</th><th>Done</th><th>Total</th><th>300-level</th><th>Target</th></tr></thead>
     <tbody>${stats.map(({k, codes, starting, done, advanced, met, goal}) => `
@@ -214,10 +261,13 @@ function summarize() {
         </span></td></tr>`).join('')}
     </tbody></table>`;
   $('#insight').textContent = missing ? explanation(missing)
+    : input.start && result.score[3] < 0 ? `Check the suggested preparation for ${count(-result.score[3])}.`
+    : input.start ? stats.length === 1 ? starts[stats[0].k].question
+      : 'Each course counts towards one subject at most. Select a course to see what it contributes.'
     : stats.length === 1 && !changed ? 'Add a subject to see which courses would change.'
     : !changed ? 'The original courses already cover all your targets.'
     : `${count(24 - result.score[2])} replaced. ${-result.score[3] ? 'Check the suggested preparation for ' + count(-result.score[3]) + '.' : 'Every course counts towards at most one subject.'}`;
-  $('#why').textContent = stats.length === 1 && !changed ? 'How this works' : 'See trade-offs';
+  $('#why').textContent = input.start ? 'About this plan' : 'See trade-offs';
 }
 
 function details(html) {
@@ -241,7 +291,7 @@ function tradeoffs() {
     ${stats.map(s => {
       const shared = result.plan.flat().filter(c => fieldsOf(c).includes(s.k) && result.allocation[c] !== s.k);
       return `<section class="subject-explain"><h3>${mark(s.k)}${fields[s.k]} · ${count(s.codes.length)}</h3>
-        <p>${s.goal.name} target of ${s.goal.text}. Your original plan had ${count(s.starting)} in this subject.</p>
+        <p>${s.goal.name} target of ${s.goal.text}. ${input.start ? starts[s.k].question : `Your original plan had ${count(s.starting)} in this subject.`}</p>
         ${s.met ? '' : `<p><b>${explanation(s)}</b></p>`}
         ${s.met ? '' : timingDetails(s)}
         ${s.codes.length ? `<p class="fine">${courseList(s.codes)}</p>` : ''}
@@ -250,17 +300,18 @@ function tradeoffs() {
     ${suggestions.length ? `<h3>Suggested preparation</h3><p>All formal prerequisites are in place. For these courses, check whether you would benefit from earlier study.</p>
       ${suggestions.map(c => `<p><b>${title(c)}</b> could build on ${preparation[c].map(title).join(' or ')}.</p>`).join('')}` : ''}
     ${replaced.length ? `<h3>Courses you would give up</h3><p>${courseList(replaced)}</p>` : ''}
-    <h3>What stays fixed</h3><p>Each change starts from the same psychology plan. Your first ${count(4 * input.semester)} stay in place. Your degree still includes four courses every semester, Personal &amp; Professional Development in year one and at least six 300-level courses overall.</p>
+    <h3>How the plan is built</h3><p>${input.start ? 'Each subject has an example curriculum. When you select several subjects, the planner draws on their combined courses.' : `Your first ${count(4 * input.semester)} stay in place. Each experiment compares your choices with the plan you had at this step.`} Each plan includes four courses every semester, Personal &amp; Professional Development in year one and at least six 300-level courses overall.</p>
     <p>The planner balances progress across all subjects. A different set of priorities can change which targets you reach.</p>`);
 }
 function showCourse(code) {
   const viewOriginal = pinned || holding;
   const schedule = viewOriginal ? home : current;
   const course = courses[code], t = schedule[code], required = course.preq;
-  const allocation = result.allocation[code];
+  const allocation = viewOriginal ? originalField(code) : result.allocation[code];
   const support = course.support.filter(k => selected().includes(k));
   const other = fieldsOf(code).filter(k => k !== allocation);
-  const changes = t <= input.semester ? 'Completed' : !current[code] ? 'Replaced in your revision'
+  const examples = input.start ? selected().filter(k => starts[k].plan.flat().includes(code)) : [];
+  const changes = input.start ? 'Starting plan' : t <= input.semester ? 'Completed' : !current[code] ? 'Replaced in your revision'
     : !home[code] ? 'Added' : current[code] === home[code] ? 'Unchanged'
     : viewOriginal ? 'Moves to semester ' + current[code] : 'Moved from semester ' + home[code];
   details(`
@@ -268,7 +319,8 @@ function showCourse(code) {
     <h2 id="detail-title">${title(code)}</h2>
     <p class="course-term">Semester ${t} · ${periods[t-1]} · ${changes}</p>
     <p>${esc(course.why)}</p>
-    ${allocation ? `<p><b>${mark(allocation)}Counts towards ${fields[allocation]} in your plan.</b>
+    ${examples.length && !allocation && code !== 'ACCPPDE101' ? `<p>Drawn from the starting curriculum for ${examples.map(k => fields[k]).join(' and ')}.</p>` : ''}
+    ${allocation ? `<p><b>${mark(allocation)}Counts towards ${fields[allocation]} in ${viewOriginal ? 'the original' : 'your'} plan.</b>
       ${other.length ? `It also covers ${other.map(k => fields[k]).join(' and ')}, but each course counts only once.` : ''}</p>`
       : current[code] ? `<p>This course contributes to your degree${support.length ? ' and supports ' + support.map(k => fields[k]).join(' and ') : ''}. It does not count towards a subject target.</p>`
       : originalField(code) ? `<p>Counted towards ${fields[originalField(code)]} in the original plan.</p>` : ''}
@@ -296,15 +348,18 @@ function card(code, before) {
 function renderPlan() {
   const before = holding || pinned;
   const plan = before ? original : result.plan;
-  const kept = result.score[2], moves = kept - result.score[4], changed = kept !== 24 || moves;
+  const kept = result.score[2], moves = kept - result.score[4];
+  const retagged = Object.keys(home).some(c => current[c] && originalField(c) !== result.allocation[c]);
+  const changed = !input.start && (kept !== 24 || moves || retagged);
+  if (!drawing) $('#advance').disabled = before;
   $('#comparison').hidden = !changed;
   $('#compare').setAttribute('aria-pressed', pinned);
   $('#hold').disabled = pinned;
-  $('#title').textContent = before || !changed ? 'Original plan' : 'Revised plan';
+  $('#title').textContent = input.start ? 'Your six semesters' : before || !changed ? 'Original plan' : 'Revised plan';
   $('#retention').innerHTML = `<b id="kept">${kept}</b> of 24 kept${moves ? ' · ' + moves + ' moved' : ''}${before ? ' in revision' : ''}`;
-  $('#added').hidden = !changed || before;
+  $('#added').hidden = kept === 24 || !changed || before;
   $('#moved').hidden = !moves || before;
-  $('#replaced').hidden = !before;
+  $('#replaced').hidden = !before || kept === 24;
   $('#advisory').hidden = !plan.flat().some(c => gaps(c, before ? home : current));
   const years = [1,2,3];
   if (!$('#years').childElementCount) {
@@ -361,18 +416,20 @@ function animateChanges(previous) {
   }
 }
 
-$('#add').onclick = pick;
+$('#add').onclick = () => pick();
 $('#subjects-list').onclick = e => {
   const k = e.target.closest('[data-add]')?.dataset.add;
   if (!k || selected().length >= 4) return;
   $('#picker').close();
-  input.priorities[k] = 'secondary';
+  if ($('#picker').dataset.action === 'replace') input.priorities = {[k]:input.priorities[selected()[0]]};
+  else input.priorities[k] = input.start ? 'primary' : 'secondary';
   update();
-  $(`[data-field="${k}"][aria-pressed=true]`).focus({preventScroll:true});
+  $(`[data-field="${k}"][aria-pressed=true]`).focus();
 };
 $('#choices').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;
+  if (b.id === 'swap') return pick(true);
   const {remove, field, priority} = b.dataset;
   if (remove) delete input.priorities[remove];
   else input.priorities[field] = priority;
@@ -389,19 +446,48 @@ for (const b of all('[data-mode]')) b.onclick = () => {
   update();
 };
 $('#example').onclick = () => {
-  input = initial();
+  input = {...initial(),base:demoPlan,subjects:['PSYC'],demo:true};
   Object.assign(input.priorities, {ECON:'primary', ARIN:'secondary'});
   year = 2;
   update();
   $('[data-field="ECON"][aria-pressed=true]').focus({preventScroll:true});
 };
-$('#reset').onclick = () => {
-  input = initial();
-  year = 2;
-  update();
+function welcome(keys=[]) {
+  $('#workspace').hidden = true;
+  $('#startup').hidden = true;
+  $('#grid').replaceChildren();
+  $('#announcement').textContent = '';
+  steps.length = 0;
+  showChooser(keys);
+  window.scrollTo(0,0);
+}
+async function enter(state) {
+  input = state;
+  year = Math.floor(input.semester/2)+1;
+  $('#welcome').hidden = true;
+  if ($('#workspace').hidden) {
+    $('#startup').textContent = 'Building your plan…';
+    $('#startup').hidden = false;
+  }
+  await update();
+  window.scrollTo(0,0);
+  $('#controls').focus({preventScroll:true});
+}
+$('#reset').onclick = () => welcome();
+$('#back').onclick = () => {
+  if (steps.length) enter(steps.pop());
+  else welcome(selected());
+};
+$('#advance').onclick = () => {
+  if (drawing || input.semester >= 5) return;
+  steps.push(structuredClone(input));
+  const from = input.semester+1;
+  enter({base:result.plan, credit:result.allocation, subjects:selected(), adopted:{...input.priorities},
+    points:result.score[0], gaps:result.score[3],
+    priorities:{...input.priorities}, mode:'keep', from, semester:input.start ? 2 : from});
 };
 $('#guide').onclick = () => details(prioritiesText());
-$('#why').onclick = () => stats.length === 1 && result.score[2] === 24 ? details(prioritiesText()) : tradeoffs();
+$('#why').onclick = () => tradeoffs();
 $('#grid').onclick = e => {
   const code = e.target.closest('.course')?.dataset.code;
   if (code) showCourse(code);
@@ -445,12 +531,14 @@ for (const dialog of all('dialog')) dialog.addEventListener('click', e => {
 });
 $('#retry').onclick = () => location.reload();
 $('#reset').disabled = true;
-Promise.all([json('catalog.json'), json('preparation.json'), json('device.json'), start()])
-  .then(([catalog, prep, tests]) => {
-    ({courses, original, fields, groups} = catalog);
+Promise.all([json('catalog.json'), json('preparation.json'), json('device.json'), json('starts.json'), start()])
+  .then(([catalog, prep, tests, examples]) => {
+    ({courses, original:demoPlan, fields, groups} = catalog);
+    starts = examples;
     preparation = prep;
-    home = terms(original);
+    showChooser = chooser(catalog, priorities => enter({start:true, semester:0, priorities, mode:'keep'}),
+      () => enter({...initial(),base:demoPlan,subjects:['PSYC'],demo:true}));
     setupSpeedTest(solve, tests);
     $('#reset').disabled = false;
-    update();
+    welcome();
   }).catch(fail);

@@ -273,6 +273,7 @@ def controls(page, browser, out, phone):
     rows = []
     with throttle(browser) if phone else nullcontext():
         page.goto(page.url.removesuffix('bench.html'))
+        page.locator('#demo').click()
         page.wait_for_function('window.readyAt > 0')
         startup = page.evaluate('async () => {await document.fonts.ready; return window.readyAt;}')
         page.context.set_offline(True)

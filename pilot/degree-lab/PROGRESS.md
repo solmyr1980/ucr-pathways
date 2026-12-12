@@ -23,3 +23,7 @@ The homepage, first simulator and study-options pilot all loaded without a link 
 ## 12 December 2026 · Open starting subjects
 
 Verified the unchanged reference workbook and the previous release on main. Built 25 subject examples using ranked complements for each academic question, retaining the original psychology example. Two builds matched. All 25 schedules passed the shared validator. Tested a new solver locally on 375 starting sets, including all 300 pairs. All 778 schedules in the start, repeat and revision tests passed the independent workbook checks. The browser reproduced the previous 876-case outcome digest. Next publish the subject chooser and sequential revisions after interaction tests.
+
+## 12 December 2026 · Open-start interface ready
+
+[Starting curricula](https://github.com/solmyr1980/ucr-pathways/commit/3dfe675fe075f968b41d7fbd01f2073ac82442b3) and all device fixtures reproduced. All 435 joint-start solves and 315 subsequent revisions agreed with the independent model. The remaining 28 solves reproduced the individual curricula. Reviewed the one preparation warning among the 375 distinct starts. All 44 automated accessibility views passed, as did offline operation, comparison, preserving completed semesters and undo. See [the review guide](starting-plans.md). Next verify the deployed chooser, adoption of a revised plan, undo and continued isolation from existing applications.

@@ -266,7 +266,7 @@ def desktop(page, data, options):
     page.keyboard.press('Enter')
     subjects = {'ECON', 'ARIN'}
     state, result = inspect(page, data, subjects)
-    assert state == dict(semester=2, mode='keep',
+    assert {k:state[k] for k in ('semester','mode','priorities')} == dict(semester=2, mode='keep',
                          priorities={'PSYC': 'primary', 'ECON': 'primary', 'ARIN': 'secondary'})
     assert result['plan'] != data['original']
     geometry(page, 'desktop-example', options)
@@ -365,6 +365,7 @@ def desktop(page, data, options):
 
     page.emulate_media(reduced_motion='reduce')
     page.locator('#reset').click()
+    page.locator('#demo').click()
     settle(page)
     assert slider.input_value() == '2'
     assert page.locator('[data-mode=keep][aria-pressed=true]').count() == 1
@@ -447,6 +448,7 @@ def touch(page, data, options):
     geometry(page, 'phone-speed', options)
     page.locator('#test-dialog .close').tap()
     page.locator('#reset').tap()
+    page.locator('#demo').tap()
     settle(page)
     page.locator('[data-year="1"]').tap()
     show_courses(page, data, data['original'], 1)
@@ -493,6 +495,9 @@ def exercise(browser, url, data, options, mode):
         assert 'noindex' in page.locator('meta[name=robots]').get_attribute('content')
         page.wait_for_function('() => observed.received.some(r => r.ready || r.error)')
         assert page.evaluate('() => observed.received.some(r => r.ready)')
+        page.locator('#demo').wait_for()
+        geometry(page,mode+'-chooser',options)
+        page.locator('#demo').click()
         settle(page)
         fonts = page.evaluate("""async () => [...await document.fonts.ready]
             .filter(f => f.status === 'loaded').map(f => f.family)""")
@@ -534,6 +539,7 @@ def failure(browser):
         assert not page.locator('#results').is_visible()
         assert page.locator('#failure').inner_text().strip()
         page.locator('#retry').click()
+        page.locator('#demo').click()
         page.locator(READY).wait_for()
         # Send one invalid term to the real worker, then restore its normal input.
         page.evaluate("""() => {
@@ -549,6 +555,7 @@ def failure(browser):
         assert page.locator('#results').is_hidden()
         assert page.locator('#speed').is_disabled() and page.locator('#reset').is_disabled()
         page.locator('#retry').click()
+        page.locator('#demo').click()
         page.locator(READY).wait_for()
         page.locator('#example').click()
         settle(page)

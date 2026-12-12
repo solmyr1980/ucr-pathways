@@ -10,6 +10,7 @@ import hashlib
 import importlib.util
 import json
 from collections import Counter, defaultdict
+from copy import copy
 from pathlib import Path
 
 import numpy as np
@@ -67,19 +68,35 @@ class Evidence:
 
 class Scenario:
     def __init__(self, evidence, scenario):
+        self.start = scenario.get('start',False)
+        if self.start or 'base' in scenario:
+            evidence = copy(evidence)
+            evidence.original = [[] for _ in range(6)] if self.start else scenario['base']
+            evidence.base = terms(evidence.original)
+            if not self.start:
+                academic.check_schedule(evidence.original,evidence.ref)
         self.e = evidence
         self.cutoff = scenario['semester']
         self.priorities = scenario['priorities']
         self.mode = scenario['mode']
-        require(type(self.cutoff) is int and 1 <= self.cutoff <= 5 and self.mode in MODES, 'Invalid settings')
-        require('PSYC' in self.priorities and 1 <= len(self.priorities) <= 4 and
+        require(type(self.cutoff) is int and (self.cutoff == 0 if self.start else 1 <= self.cutoff <= 5)
+                and self.mode in MODES, 'Invalid settings')
+        require(1 <= len(self.priorities) <= 4 and
                 self.priorities.keys() <= set(OTHERS) | {'PSYC'} and
                 set(self.priorities.values()) <= set(LEVELS), 'Invalid fields or priorities')
         self.eligible = {}
         for c, role in evidence.mapping.items():
             possible = self.priorities.keys() & set(role['direct'])
             if possible:
-                self.eligible[c] = {'PSYC'} if c in evidence.base and 'PSYC' in possible else possible
+                self.eligible[c] = possible
+        if self.start:
+            self.preferred = defaultdict(list)
+            examples = academic.read_json(SITE / 'starts.json')
+            for f in self.priorities:
+                for c,t in terms(examples[f]['plan']).items():
+                    self.preferred[c].append(t)
+            self.pool = set(self.preferred)
+            return
         self.pool = evidence.base.keys() | self.eligible.keys()
         pending = list(self.pool)
         while pending:
@@ -99,7 +116,7 @@ class Scenario:
         now = terms(plan)
         require(now.keys() <= self.pool, 'Unrelated course')
         needs = {e.ref[c]['preq1'] for c in now}
-        require(now.keys() - self.eligible.keys() - e.base.keys() <= needs, 'Unused gateway')
+        require(self.start or now.keys() - self.eligible.keys() - e.base.keys() <= needs, 'Unused gateway')
         require(allocation.keys() == now.keys() & self.eligible.keys(), 'Missing or extra allocation')
         require(all(f in self.eligible[c] for c, f in allocation.items()), 'Invalid field allocation')
         points = extra = 0
@@ -157,7 +174,7 @@ class Scenario:
             if p != 'NONE':
                 for i in by_code[c]:
                     row([i], (j for j in by_code[p] if chosen[j][1] < chosen[i][1]))
-            if c not in self.eligible and c not in e.base:
+            if not self.start and c not in self.eligible and c not in e.base:
                 row(by_code[c], (j for j, (d, _, _) in chosen.items() if e.ref[d]['preq1'] == c))
             if c in e.prep:
                 penalty = variable(gap=1)
@@ -176,6 +193,12 @@ class Scenario:
                 threshold = '3' if p == 'primary' else '2'
                 row([bonus], [i for i in field_items[f] if chosen[i][0][-3] >= threshold])
 
+        early = []
+        if self.start:
+            for f in sorted(self.priorities):
+                flag = variable()
+                row([flag],[i for i,(c,t,_) in chosen.items() if t<=2 and f in self.eligible.get(c,set())])
+                early.append(flag)
         obj = np.array(objectives, dtype=int).T
         matrix = np.zeros((len(constraints), len(objectives)), dtype=int)
         for k, (pos, neg, _, _) in enumerate(constraints):
@@ -191,7 +214,18 @@ class Scenario:
         tie_break = np.zeros(len(objectives), dtype=int)
         for i, (c, t, _) in chosen.items():
             tie_break[i] = (t - 4) * int(c[-3])
-        for weights in (obj[0], 25 * obj[1] + obj[2], (25 * obj[3] + obj[4]) * 121 + obj[5], tie_break):
+        stages = (obj[0], 25 * obj[1] + obj[2], (25 * obj[3] + obj[4]) * 121 + obj[5], tie_break)
+        if self.start:
+            quality = 2000 * obj[3] + 2 * tie_break
+            quality[early] = 250
+            for i,(c,t,_) in chosen.items():
+                ranks = {self.priorities[f] for f in self.eligible.get(c,set())}
+                quality[i] += 4*len(self.preferred[c]) + 3*(t in self.preferred[c])
+                quality[i] += 6*('primary' in ranks) + 2*('secondary' in ranks)
+                if t<=2 and c[-3]=='3': quality[i] -= 70
+                if t==1 and c[-3]=='2': quality[i] -= 8
+            stages = (obj[0],quality)
+        for weights in stages:
             opt = milp(-weights, integrality=1, bounds=Bounds(0, 1), constraints=rules,
                        options={'mip_rel_gap': 0})
             require(opt.success and opt.mip_gap == 0, f'No certified optimum: {opt.message}')
@@ -209,12 +243,27 @@ class Scenario:
         for t, before in enumerate(e.original, 1):
             after = {c for c, u, _ in selected if t == u}
             fill = iter(sorted(after - set(before)))
-            plan.append([c if c in after else next(fill) for c in before])
+            plan.append(sorted(after) if self.start else [c if c in after else next(fill) for c in before])
         result = dict(plan=plan, allocation={c: f for c, _, f in selected if f})
         score = self.verify(result)
         require(score == (obj @ x).tolist(), 'Offline score disagrees with returned schedule')
         require(progression(plan) == tie_break @ x + 24, 'Offline progression mismatch')
         return score, result
+
+    def quality(self, result):
+        if not self.start:
+            return (*self.verify(result), progression(result['plan']))
+        points,_,_,penalty,_,_ = self.verify(result)
+        score = 2000*penalty + 2*progression(result['plan'])
+        early = set()
+        for c,t in terms(result['plan']).items():
+            fields = self.eligible.get(c,set())
+            if t<=2: early.update(fields)
+            ranks = {self.priorities[f] for f in fields}
+            score += 4*len(self.preferred[c]) + 3*(t in self.preferred[c])
+            score += 6*('primary' in ranks) + 2*('secondary' in ranks)
+            score -= 70*(t<=2 and c[-3]=='3') + 8*(t==1 and c[-3]=='2')
+        return points,score + 250*len(early)
 
 
 def key(request):
