@@ -27,3 +27,11 @@ Verified the unchanged reference workbook and the previous release on main. Buil
 ## 12 December 2026 · Open-start interface ready
 
 [Starting curricula](https://github.com/solmyr1980/ucr-pathways/commit/3dfe675fe075f968b41d7fbd01f2073ac82442b3) and all device fixtures reproduced. All 435 joint-start solves and 315 subsequent revisions agreed with the independent model. The remaining 28 solves reproduced the individual curricula. Reviewed the one preparation warning among the 375 distinct starts. All 44 automated accessibility views passed, as did offline operation, comparison, preserving completed semesters and undo. See [the review guide](starting-plans.md). Next verify the deployed chooser, adoption of a revised plan, undo and continued isolation from existing applications.
+
+## 12 December 2026 · Open-start deployment verified
+
+[Release 99653a8](https://github.com/solmyr1980/ucr-pathways/commit/99653a84677b72e2afa8e67010e1c1fecc298d0c) passed [Pages deployment](https://github.com/solmyr1980/ucr-pathways/actions/runs/49025107727). All 32 files in the release scope matched the local Git blobs. The homepage, first simulator, other applications and deployment configuration were unchanged.
+
+The live site opened with zero subjects selected. Economics and data science started with eight and five direct courses. Adding psychology after semester 2 gave six, five and three respectively, with the original eight slots intact. Comparison restored the original 24 courses. Continuing to semester 3 adopted the entire revision. Adding history preserved all twelve completed slots, with five economics, five data science, three psychology and three history courses. Undo and reset worked. A second start with history, sustainability and sociology showed six, seven and four courses and correctly flagged the five-course sociology target. Undo after adding economics restored all 24 original slots. No application errors appeared.
+
+The unlinked pilot is ready for human review. Larger combinations are sampled, and physical phone use and academic judgement on the suggested preparations remain outside automated validation.
