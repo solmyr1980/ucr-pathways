@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>What if you combine your interests? | University College Roosevelt</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/css/brand.css">
+  <link rel="stylesheet" href="lab.css">
+  <script type="module" src="lab.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to your plan</a>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="M2 12h20m-14-6-6 6 6 6m8-12 6 6-6 6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4M12 2v4m0 8 4-4M18 7l2-2"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v.5m-1 4h1v5h1"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <img src="../assets/brand/ucr-primary-plum.png" alt="University College Roosevelt">
+      <div class="intro">
+        <h1>What if you combine your interests?</h1>
+        <p>You started in psychology. Choose up to three more subjects and see how they fit into your degree.</p>
+      </div>
+      <div class="tools">
+        <button id="speed" disabled><svg aria-hidden="true"><use href="#clock"/></svg>Test speed</button>
+        <button id="reset"><svg aria-hidden="true"><use href="#undo"/></svg>Reset</button>
+      </div>
+    </header>
+    <noscript>Enable JavaScript to calculate a plan on this device.</noscript>
+    <div id="startup" role="status">Preparing the planner on your device…</div>
+    <div id="failure" hidden role="alert">
+      <p>We couldn’t verify a plan. Check your connection and try again in a current browser.</p>
+      <button id="retry">Try again</button>
+    </div>
+    <div id="workspace" hidden>
+      <aside id="controls" tabindex="-1" aria-label="Plan settings">
+        <div class="timing">
+          <h2><label for="semester">Completed semesters</label></h2>
+          <div class="slider">
+            <input id="semester" type="range" min="1" max="5" step="1" value="2">
+            <div class="ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+          </div>
+          <p class="lock-note"><svg aria-hidden="true"><use href="#lock"/></svg><span id="fixed"></span></p>
+        </div>
+        <div class="subjects">
+          <div class="line"><h2>Your subjects</h2><button class="hint" id="guide"><svg aria-hidden="true"><use href="#info"/></svg>Priorities</button></div>
+          <div id="choices"></div>
+          <button id="add" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#plus"/></svg>Add a subject</button>
+          <button id="example">Try Economics + AI<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="strategy">
+          <h2 id="strategy-heading">What matters next?</h2>
+          <div class="segmented" role="group" aria-labelledby="strategy-heading">
+            <button data-mode="keep" aria-pressed="true">Keep courses</button>
+            <button data-mode="deepen" aria-pressed="false">Go deeper</button>
+          </div>
+          <p id="strategy-note"></p>
+        </div>
+        <a class="mobile" href="#results">See your plan ↓</a>
+      </aside>
+      <section id="results" aria-label="Your results" aria-busy="true" tabindex="-1">
+        <div id="summary">
+          <div class="line top"><h2 id="conclusion"></h2><span id="fit"><svg aria-hidden="true"><use href="#check"/></svg>Fits in six semesters</span></div>
+          <div id="stats"></div>
+          <div id="note"><p id="insight"></p><button class="link" id="why">How this works</button></div>
+        </div>
+        <div class="line toolbar">
+          <div class="line"><h2 id="title">Original plan</h2><span id="retention"></span></div>
+          <div id="comparison">
+            <button id="hold" aria-label="Hold to preview the original plan"><svg aria-hidden="true"><use href="#eye"/></svg>Hold for original</button>
+            <button id="compare" aria-pressed="false">Show original<span aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div id="years" role="group" aria-label="Year to view"></div>
+        <div id="grid" aria-labelledby="title"></div>
+        <div class="line legend">
+          <div>
+            <span><svg aria-hidden="true"><use href="#lock"/></svg>Completed</span>
+            <span id="added"><svg aria-hidden="true"><use href="#plus"/></svg>Added</span>
+            <span id="moved"><svg aria-hidden="true"><use href="#move"/></svg>Moved</span>
+            <span id="replaced"><svg aria-hidden="true"><use href="#x"/></svg>Replaced</span>
+            <span id="advisory"><svg aria-hidden="true"><use href="#info"/></svg>Check preparation</span>
+          </div>
+          <span>Select a course for details</span>
+        </div>
+        <a class="mobile" href="#controls">↑ Change your choices</a>
+      </section>
+    </div>
+    <p id="announcement" class="sr" role="status" aria-live="polite" aria-atomic="true"></p>
+    <footer>
+      <div>Illustrative UCR plan · Fall 2026 to Spring 2029 · 24 courses × 7.5 EC = 180 EC</div>
+      <div>Planned offerings only. Places, timetable compatibility and graduation are not guaranteed.</div>
+    </footer>
+  </main>
+  <dialog id="picker" aria-labelledby="picker-heading">
+    <form method="dialog"><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#x"/></svg></button></form>
+    <h2 id="picker-heading">Add a subject</h2>
+    <p>Choose one field. You can change its priority in your plan.</p>
+    <div id="subjects-list"></div>
+  </dialog>
+  <dialog id="details" aria-labelledby="detail-title">
+    <form method="dialog"><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#x"/></svg></button></form>
+    <div id="content"></div>
+  </dialog>
+  <dialog id="test-dialog" aria-labelledby="test-heading">
+    <form method="dialog"><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#x"/></svg></button></form>
+    <h2 id="test-heading">Test this device</h2>
+    <p>Calculate 12 plans and compare their scores with independently solved examples. Keep this tab open. Your plan stays as it is.</p>
+    <div id="test-output" role="status" aria-live="polite"></div>
+    <button id="run-test" class="solid">Run test</button>
+    <p class="fine">This measures calculation time after loading. The targets are under 500 ms on a computer and under 2,000 ms on a phone. Results stay on this device.</p>
+  </dialog>
+</body>
+</html>
