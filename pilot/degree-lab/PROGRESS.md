@@ -11,3 +11,11 @@ Rebuilt a deterministic catalogue for 25 fields, including 30 courses eligible f
 ## 12 December 2026 · Tested interface
 
 Model checkpoint [4cebc52](https://github.com/solmyr1980/ucr-pathways/commit/4cebc52a733fca9bc30bdeb0f6a11a8c65a8adfc) verified on main. The complete interface passed keyboard, touch emulation, offline, retry, resize and accessibility checks. Reviewed phone, tablet and desktop layouts and refined the prerequisite explanations, enlarged text, field totals and controls. In the final rendering run, all 30 changes in each profile met the thresholds. The slowest responses took 126.8 ms on desktop and 494.4 ms with CPU throttling. Next verify GitHub Pages, the original pilot and site isolation.
+
+## 12 December 2026 · Live verification
+
+The [interface release](https://github.com/solmyr1980/ucr-pathways/commit/15b631fd967592941293ece6f9a6b88deba22b01) passed its [Pages build](https://github.com/solmyr1980/ucr-pathways/actions/runs/49014145903). All 26 pilot and assignment files on main matched their tested Git blobs. The live catalogue, preparation rules and device examples matched the local lengths and Adler-32 checksums after trimming trailing whitespace. The catalogue contains 25 fields and 151 courses.
+
+The [live pilot](https://solmyr1980.github.io/ucr-pathways/degree-lab/) reproduced the four rows in the [review guide](README.md#expected-results-for-the-example), including the counts of original courses retained. The timing explanation identified the missing prerequisites. Adding data science and making it and AI primary showed the nine-course limit. The comparison and reset worked. All 12 device checks matched six reference scores each in the live test browser, with a median of 19.5 ms and maximum of 63.7 ms. No application errors appeared.
+
+The homepage, first simulator and study-options pilot all loaded without a link to the new site. The first simulator still produced six economics courses after two semesters. The existing study-options search found three full matches for economics. Their Git trees and the Pages configuration remain unchanged. The technical pilot is complete. A physical phone check and academic judgement on the suggested preparation are the main remaining questions for human review.
