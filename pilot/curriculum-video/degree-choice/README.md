@@ -2,7 +2,11 @@
 
 The approved 4:43 cut dated 30 November 2026 introduces the Dutch bachelor landscape, follows four ways to start at University College Roosevelt, and closes with the three-year graduation comparison and two QR codes. This cut and its PowerPoint supersede the 29 November version.
 
-## PowerPoint for live presentation
+## Live presentation
+
+[Download the revised 22-slide PowerPoint](UCR-Choosing-a-Bachelors-Degree-Live.pptx). Open it in Slide Show mode and follow the click cues in the speaker notes. The Dutch degree examples lead into the butterfly and five ways to shape a degree. On slide 21, click once for the three-year graduation rates and again for the estimated €38,000 in net earnings from a full year of work after a master’s degree. The speaker notes include the sources and assumptions.
+
+## Original PowerPoint for the 30 November video
 
 [Download the animated PowerPoint](UCR-Choosing-a-Bachelors-Degree.pptx). Open it in Slide Show mode and advance the builds on the `[Click]` cues in the speaker notes. The 24 slides include an open-slots view between Focus and Change Focus. Combine opens with both computing and media highlighted in semester one. Investigate highlights Environmental Science and Sustainability in one click, followed by Economics, Mathematics and Statistics, and Philosophy. Law and Political Science share a click but have distinct colors and legend entries. Sociology and Communication appear in the same way.
 
