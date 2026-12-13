@@ -69,11 +69,15 @@ class Evidence:
 class Scenario:
     def __init__(self, evidence, scenario):
         self.start = scenario.get('start',False)
-        if self.start or 'base' in scenario:
+        self.switch = scenario.get('changeFocus',False)
+        self.resume = self.switch or 'prefix' in scenario
+        self.focus = self.resume and len(scenario['priorities']) == 1
+        if self.start or self.resume or 'base' in scenario:
             evidence = copy(evidence)
-            evidence.original = [[] for _ in range(6)] if self.start else scenario['base']
+            prefix = scenario.get('prefix', [])
+            evidence.original = scenario.get('base', prefix + [[] for _ in range(6-len(prefix))])
             evidence.base = terms(evidence.original)
-            if not self.start:
+            if 'base' in scenario:
                 academic.check_schedule(evidence.original,evidence.ref)
         self.e = evidence
         self.cutoff = scenario['semester']
@@ -89,15 +93,30 @@ class Scenario:
             possible = self.priorities.keys() & set(role['direct'])
             if possible:
                 self.eligible[c] = possible
-        if self.start:
+        if self.start or self.resume:
             self.preferred = defaultdict(list)
+            self.alternatives = set()
             examples = academic.read_json(SITE / 'starts.json')
             for f in self.priorities:
                 for c,t in terms(examples[f]['plan']).items():
                     self.preferred[c].append(t)
-            self.pool = set(self.preferred)
-            return
-        self.pool = evidence.base.keys() | self.eligible.keys()
+                if self.resume:
+                    self.alternatives.update(examples[f]['alternatives'])
+            self.pool = self.preferred.keys() | self.alternatives | evidence.base.keys()
+        else:
+            self.pool = evidence.base.keys() | self.eligible.keys()
+        self.continuation = set()
+        if self.switch and self.cutoff >= 3:
+            completed = terms(evidence.original[:self.cutoff])
+            depth = Counter(k for c in completed for k in evidence.mapping[c]['direct'])
+            for c, row in evidence.ref.items():
+                if (c not in self.pool and c[-3] == '3'
+                        and (row['preq1'] == 'NONE' or row['preq1'] in completed)
+                        and any(depth[f] >= 2 for f in evidence.mapping[c]['direct'])
+                        and any(row[t] == 'X' for t in academic.TERMS[self.cutoff:])):
+                    self.continuation.add(c)
+            self.pool.update(self.continuation)
+        self.candidates = self.pool.copy()
         pending = list(self.pool)
         while pending:
             p = evidence.ref[pending.pop()]['preq1']
@@ -116,7 +135,7 @@ class Scenario:
         now = terms(plan)
         require(now.keys() <= self.pool, 'Unrelated course')
         needs = {e.ref[c]['preq1'] for c in now}
-        require(self.start or now.keys() - self.eligible.keys() - e.base.keys() <= needs, 'Unused gateway')
+        require(now.keys() - self.candidates <= needs, 'Unused gateway')
         require(allocation.keys() == now.keys() & self.eligible.keys(), 'Missing or extra allocation')
         require(all(f in self.eligible[c] for c, f in allocation.items()), 'Invalid field allocation')
         points = extra = 0
@@ -129,11 +148,30 @@ class Scenario:
                 extra += n if self.mode == 'deepen' else 0
             elif p == 'secondary':
                 points += 12 if n >= 3 and max(levels) >= 2 else 0
+        if self.focus:
+            extra = len(allocation)
         common = now.keys() & e.base.keys()
         shifts = [abs(e.base[c] - now[c]) for c in common]
         gaps = sum(not any(now.get(prior, 7) < now[c] for prior in e.prep[c])
                    for c in now.keys() & e.prep.keys())
         return [points, extra, len(common), -gaps, shifts.count(0), -sum(shifts)]
+
+    def contribution(self, c, t):
+        direct = {self.priorities[f] for f in self.eligible.get(c,set())}
+        points = 6 * ('primary' in direct) + 2 * ('secondary' in direct)
+        points -= 70 * (t <= 2 and c[-3] == '3') + 8 * (t == 1 and c[-3] == '2')
+        origins = self.preferred.get(c, [])
+        if self.start:
+            return points + 4 * len(origins) + 3 * (t in origins)
+        points += 6 + 4 * len(origins) if origins else 5 * (c in self.alternatives)
+        if c in self.continuation:
+            points -= 1000
+        if self.priorities.keys() & set(self.e.mapping[c]['support']):
+            points += 2
+        if ('COMP' in self.priorities and 'DISGATE101' not in self.e.original[0]
+                and c in ('DISARIN212','DISMATH211') and t <= 3):
+            points += 12
+        return points
 
     def solve(self):
         """One binary choice per (course, semester, assigned field), including overlaps."""
@@ -155,7 +193,7 @@ class Scenario:
                     continue
                 for field in sorted(self.eligible.get(c, {None})):
                     primary = self.priorities.get(field) == 'primary'
-                    idx = variable(extra=primary and self.mode == 'deepen', kept=c in e.base,
+                    idx = variable(extra=(self.focus and field is not None) or (primary and self.mode == 'deepen'), kept=c in e.base,
                                    still=e.base.get(c) == t, distance=abs(t-e.base.get(c, t)))
                     chosen[idx] = (c, t, field)
                     by_code[c].append(idx)
@@ -174,7 +212,7 @@ class Scenario:
             if p != 'NONE':
                 for i in by_code[c]:
                     row([i], (j for j in by_code[p] if chosen[j][1] < chosen[i][1]))
-            if not self.start and c not in self.eligible and c not in e.base:
+            if c not in self.candidates:
                 row(by_code[c], (j for j, (d, _, _) in chosen.items() if e.ref[d]['preq1'] == c))
             if c in e.prep:
                 penalty = variable(gap=1)
@@ -194,7 +232,7 @@ class Scenario:
                 row([bonus], [i for i in field_items[f] if chosen[i][0][-3] >= threshold])
 
         early = []
-        if self.start:
+        if self.start or self.resume:
             for f in sorted(self.priorities):
                 flag = variable()
                 row([flag],[i for i,(c,t,_) in chosen.items() if t<=2 and f in self.eligible.get(c,set())])
@@ -215,16 +253,19 @@ class Scenario:
         for i, (c, t, _) in chosen.items():
             tie_break[i] = (t - 4) * int(c[-3])
         stages = (obj[0], 25 * obj[1] + obj[2], (25 * obj[3] + obj[4]) * 121 + obj[5], tie_break)
-        if self.start:
-            quality = 2000 * obj[3] + 2 * tie_break
+        if self.start or self.resume:
+            quality = 2000 * obj[3]
+            if not self.switch:
+                quality += 2 * tie_break
             quality[early] = 250
             for i,(c,t,_) in chosen.items():
-                ranks = {self.priorities[f] for f in self.eligible.get(c,set())}
-                quality[i] += 4*len(self.preferred[c]) + 3*(t in self.preferred[c])
-                quality[i] += 6*('primary' in ranks) + 2*('secondary' in ranks)
-                if t<=2 and c[-3]=='3': quality[i] -= 70
-                if t==1 and c[-3]=='2': quality[i] -= 8
-            stages = (obj[0],quality)
+                quality[i] += self.contribution(c, t)
+            # Optimise each component separately, independent of the worker's
+            # mixed-radix encoding. Retention cannot buy a weaker new curriculum.
+            stages = [obj[1], obj[0]] if self.focus else [obj[0], obj[1]]
+            stages.append(quality)
+            if self.switch:
+                stages.extend([obj[2], obj[4], obj[5], tie_break])
         for weights in stages:
             opt = milp(-weights, integrality=1, bounds=Bounds(0, 1), constraints=rules,
                        options={'mip_rel_gap': 0})
@@ -243,27 +284,27 @@ class Scenario:
         for t, before in enumerate(e.original, 1):
             after = {c for c, u, _ in selected if t == u}
             fill = iter(sorted(after - set(before)))
-            plan.append(sorted(after) if self.start else [c if c in after else next(fill) for c in before])
+            plan.append(sorted(after) if not before else [c if c in after else next(fill) for c in before])
         result = dict(plan=plan, allocation={c: f for c, _, f in selected if f})
         score = self.verify(result)
-        require(score == (obj @ x).tolist(), 'Offline score disagrees with returned schedule')
+        require(score == (obj @ x).tolist(), f'Offline score {score} disagrees with returned schedule {(obj @ x).tolist()}')
         require(progression(plan) == tie_break @ x + 24, 'Offline progression mismatch')
         return score, result
 
     def quality(self, result):
-        if not self.start:
+        if not (self.start or self.resume):
             return (*self.verify(result), progression(result['plan']))
-        points,_,_,penalty,_,_ = self.verify(result)
-        score = 2000*penalty + 2*progression(result['plan'])
+        points,extra,retained,penalty,still,distance = self.verify(result)
+        score = 2000*penalty
         early = set()
         for c,t in terms(result['plan']).items():
-            fields = self.eligible.get(c,set())
-            if t<=2: early.update(fields)
-            ranks = {self.priorities[f] for f in fields}
-            score += 4*len(self.preferred[c]) + 3*(t in self.preferred[c])
-            score += 6*('primary' in ranks) + 2*('secondary' in ranks)
-            score -= 70*(t<=2 and c[-3]=='3') + 8*(t==1 and c[-3]=='2')
-        return points,score + 250*len(early)
+            if t<=2: early.update(self.eligible.get(c,set()))
+            score += self.contribution(c, t)
+        score += 250*len(early)
+        leading = (extra, points) if self.focus else (points, extra)
+        if self.switch:
+            return (*leading, score, retained, still, distance, progression(result['plan']))
+        return (*leading, score + 2*progression(result['plan']))
 
 
 def key(request):

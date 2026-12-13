@@ -8,7 +8,7 @@ const diagrams = [
   '<path d="M16 9Q10 4 3 6v19q7-2 13 2 6-4 13-2V6q-7-2-13 3v18M7 12l5 1m-5 4 5 1m8-5 5-1m-5 6 5-1"/>',
 ];
 
-export function chooser({groups,fields}, begin, example) {
+export function chooser({groups,fields}, begin) {
   const panel = document.querySelector('#welcome');
   const chosen = panel.querySelector('#chosen');
   const build = panel.querySelector('#build');
@@ -27,7 +27,7 @@ export function chooser({groups,fields}, begin, example) {
     }
     chosen.innerHTML = `<strong>${selected.size} of 4 selected</strong>` +
       [...selected].map(k => `<button data-clear="${k}" aria-label="Remove ${fields[k]}">${fields[k]}<span aria-hidden="true">×</span></button>`).join('');
-    build.firstChild.textContent = selected.size ? 'Build my plan' : 'Choose a subject';
+    build.setAttribute('aria-describedby', 'chosen');
   }
   panel.addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -40,7 +40,6 @@ export function chooser({groups,fields}, begin, example) {
     if (b.dataset.clear) panel.querySelector(`[data-start="${k}"]`).focus({preventScroll:true});
   });
   build.onclick = () => begin(Object.fromEntries([...selected].map(k => [k,'primary'])));
-  panel.querySelector('#demo').onclick = example;
   return (keys = []) => {
     selected.clear();
     keys.forEach(k => selected.add(k));

@@ -282,9 +282,9 @@ main,#controls,#results,#summary {container-type:inline-size}
   #stats td,#stats td:last-child {width:100%;line-height:1.35}
   #stats td:before {display:block;font-size:.685rem;color:var(--muted);font-weight:500;line-height:1.25;margin-bottom:5px}
   #stats .done:before {content:'Done'}
-  #stats td:nth-child(4):before {content:'Total'}
+  #stats td:nth-child(4):before {content:'Direct'}
   #stats .advanced:before {content:'300s'}
-  #stats td:last-child:before {content:'Target'}
+  #stats td:last-child:before {content:attr(data-caption)}
   .subjects>.line {flex-wrap:wrap}
   #note {display:block}
   .course-foot {flex-wrap:wrap}
@@ -333,7 +333,7 @@ main,#controls,#results,#summary {container-type:inline-size}
 #back {margin:4px 0 0;color:var(--gold)}
 .next-step {margin-top:15px}
 .building #retention,.building .baseline,.building #stats tr>:nth-child(3),.building .legend>div>span:first-child {display:none!important}
-.building .subjects {margin-bottom:0}
+.building .subjects:has(+ .strategy[hidden]) {margin-bottom:0}
 #advance:disabled {opacity:.67}
 #controls:focus:not(:focus-visible) {outline:0}
 #semester:disabled {cursor:default}
@@ -383,4 +383,197 @@ main,#controls,#results,#summary {container-type:inline-size}
 }
 @media(max-height:520px) {
   .build-panel {position:static}
+}
+/* Direct entry and decision controls */
+#demo {color:var(--ink);display:flex;margin:8px 0}
+.more-routes {border-top:1px solid #906c7e;margin-top:24px;padding-top:18px}
+.more-routes h3,.eyebrow {color:var(--gold);font:700 .8rem/1.35 Inter,sans-serif}
+.more-routes button {border-radius:11px;background:#603149;display:flex;width:100%;margin-top:11px;text-align:left;gap:12px;padding:13px;font-size:.88rem;line-height:1.35;font-weight:700}
+.more-routes button span {flex:1}
+.more-routes small,#subjects-list small,.encounters small {font-weight:500;display:block;font-size:.78rem;margin-top:4px;line-height:1.4}
+.more-routes small,.encounters small {color:#efe4ea}
+.more-routes button svg:first-child {color:var(--gold);width:23px;height:23px}
+#subjects-list small {color:#50515a}
+#subjects-list button {font-weight:700;padding:10px}
+#picker:is([data-action=focus],[data-action=other]) {width:min(1030px,calc(100% - 24px))}
+#subjects-list h3 {min-height:0}
+#direction {margin-bottom:19px}
+#direction p {margin-top:7px}
+#direction button {margin:0}
+.planning header {padding-block:15px}
+.planning h1 {font-size:clamp(1.7rem,2.38vw,2.48rem)}
+.planning:has(.sea) h1 {font-size:clamp(1.52rem,2.08vw,2.15rem)}
+#controls .primary,#controls .outline {width:100%;display:flex;min-height:42px;border-radius:9px;font-weight:700;font-size:.875rem;padding:9px 10px;margin-top:12px;line-height:1.35}
+#controls .primary {background:var(--gold);color:var(--ink)}
+#controls .outline {border:1px solid #d5b9c9;color:var(--paper)}
+#controls .primary:disabled {background:#ddcdd5}
+#controls #direction button {margin-top:0}
+#workspace.prefixed .legend>div>span:first-child {display:flex!important}
+#controls:focus-visible {outline-color:var(--ink)}
+#controls :focus-visible,.build-panel :focus-visible {outline-color:var(--gold)}
+#controls .primary:focus-visible,#advance:focus-visible,#build:focus-visible {outline:3px solid white;outline-offset:3px}
+/* Incomplete plans and one question */
+#story-controls .eyebrow {margin-bottom:10px}
+#story-controls h2 {font-size:clamp(1.45rem,1.88vw,1.85rem)}
+#story-controls p {margin-top:10px;line-height:1.52}
+#story-controls .hint {margin:10px auto 0;display:flex}
+#story-summary {border-radius:var(--radius);background:var(--white);border:1px solid var(--line);padding:16px var(--pad)}
+#story-summary p {font-size:.92rem;margin-top:6px;color:#413640;line-height:1.45}
+.guided #story-summary {min-height:105px;display:grid;align-content:center;border-left:5px solid var(--green)}
+.timing-tip {margin-top:8px}
+.timing-tip summary,.outcomes summary {cursor:pointer;font-size:.875rem;font-weight:700;line-height:1.5;min-height:28px;padding-block:4px}
+#story-summary .timing-tip p {font-size:.82rem}
+.vacancy {display:grid;place-items:center;min-height:72px;color:#73686d;font-size:.78rem;border:1px dashed #c9bfc2;border-radius:9px;background:#ffffff40}
+.sea .vacancy span {display:none}
+.sea .vacancy:after {content:"";height:6px;width:6px;border-radius:50%;background:#c9bfc2}
+.encounters,.perspectives {display:grid;gap:5px;margin-top:16px}
+.encounters>* , .perspective {display:flex;gap:10px;text-align:left;font-size:.875rem;font-weight:700;padding:8px;border-radius:8px;align-items:center;justify-content:flex-start;line-height:1.32}
+.encounters>button,.perspectives button {background:#61324a}
+.encounters>button[aria-pressed=true],.perspectives button[aria-pressed=true] {background:#f8f2f5;color:var(--ink)}
+.encounters button[aria-pressed=true] small {color:#51484e}
+.encounters button span:nth-child(2),.perspective span:nth-child(2) {flex:1}
+.encounters button:disabled {opacity:.72}
+.perspective {font-size:.815rem;min-height:36px;font-weight:500}
+.perspective.latest {background:#693953}
+.perspective b {font-weight:700}
+.perspectives button:disabled {color:var(--ink);background:var(--gold)}
+.key {display:inline-grid;place-items:center;border-radius:50%;font-weight:700;font-size:.73rem;background:var(--fill);border:1px solid var(--stroke);height:21px;width:21px;flex:none;color:var(--marker);line-height:1}
+.course-foot .key {font-size:.66rem;width:16px;height:16px;background:var(--marker);color:white;border:0}
+.tone-4 {--fill:#f4d8d0;--stroke:#e6baad;--marker:#893a29;--light:#ffc8bb}
+.tone-5 {--fill:#e2dff4;--stroke:#c6c1e9;--marker:#52418b;--light:#c6b7ef}
+.tone-6 {--fill:#e9e9c3;--stroke:#dbdba6;--marker:#535721;--light:#e9ecad}
+.tone-7 {--fill:#f6dbe8;--stroke:#e9bfd3;--marker:#8c2c56;--light:#efabce}
+.sea .tone-0 {--fill:#d7eadd;--stroke:#accfb7;--marker:#225841;--light:#b5edbf}
+.sea .tone-1 {--fill:#ffe9bb;--stroke:#e2c283;--marker:#854416;--light:#ffdf91}
+.sea .tone-2 {--fill:#d5e9f4;--stroke:#b0d1e4;--marker:#234f72;--light:#a4d5ed}
+.sea .tone-3 {--fill:#e9d8e9;--stroke:#ceb6cf;--marker:#6d3965;--light:#e9b9e8}
+.mini i.empty {background:transparent!important;border:1px solid #968c91}
+.adjustment {margin-bottom:16px;padding:13px 15px;border-radius:10px;background:#fff0d6}
+.adjustment button {background:var(--ink);color:var(--paper);font-size:.81rem;padding:7px 10px;margin:9px 8px 0 0;border-radius:7px;min-height:36px}
+#destinations {margin-top:24px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
+#destinations p {font-size:.87rem;line-height:1.5;margin-top:8px;color:#4e4c54;max-width:84ch}
+.outcomes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(294px,100%),1fr));gap:16px;margin-top:16px;align-items:start}
+.outcomes details {border:1px solid var(--line);background:var(--paper);padding:0 15px;border-radius:10px}
+.outcomes summary {padding-block:13px}
+.outcomes summary span {margin-left:10px;color:var(--muted);font-weight:500}
+.outcomes ul {margin:0;padding:0 0 5px;list-style:none}
+.outcomes li {padding:10px 0;font-size:.83rem;border-top:1px solid var(--line);color:#40303b}
+@media (hover:hover) {
+  .more-routes button:hover,#controls .outline:hover,.encounters>button:enabled:hover,.perspectives button:enabled:hover {box-shadow:inset 0 0 0 2px var(--gold)}
+  #controls .primary:enabled:hover {background:#fff0d5}
+  .outcomes summary:hover,.timing-tip summary:hover {text-decoration:underline;text-underline-offset:3px}
+}
+@media (min-width:1011px) {
+  .story .term,.term {grid-auto-rows:minmax(4.7rem,auto)}
+  .guided .term {grid-auto-rows:minmax(5.1rem,auto)}
+  .guided #story-summary {min-height:7.1rem}
+  #workspace:has(.timing:not([hidden])) #controls {padding-block:15px}
+  .timing,.subjects {padding-bottom:13px;margin-bottom:12px}
+  #stage {margin-bottom:13px;padding-bottom:9px}
+  .slider {margin-top:6px}
+  .choice {margin-top:6px}
+  .strategy .segmented {margin:9px 0}
+  .next-step {margin-top:13px}
+  .strategy .segmented button {min-height:29px}
+  #direction {margin-bottom:12px}
+}
+@media (min-width:1011px) and (max-height:820px) {
+  header {padding-block:16px}
+  .family {padding-block:11px}
+  .family h2 {min-height:48px;margin:0 0 7px}
+  .family button {min-height:40px;padding-block:7px}
+  .build-panel {padding-block:19px}
+  .build-panel p {margin-top:9px}
+  #chosen {margin:16px 0 12px;padding-top:12px}
+  .more-routes {margin-top:17px;padding-top:13px}
+  .more-routes button {padding:10px}
+  .planning header {padding-block:9px}
+  .planning header img {width:100px}
+  #summary,#story-summary {padding:10px var(--pad) 7px}
+  .guided #story-summary {min-height:5.7rem}
+  .top {margin-bottom:6px}
+  #note {padding-top:2px}
+  #summary h2,#story-summary h2 {font-size:1.32rem}
+  #stats th,#stats td {padding-block:2px}
+  .toolbar {margin:6px 0}
+  .toolbar h2 {font-size:1.25rem}
+  .year {margin-bottom:7px;gap:4px}
+  .term,.story .term,.guided .term {grid-auto-rows:minmax(4.17rem,auto);gap:5px}
+  .course,.leaving,.vacancy {min-height:0}
+  .course,.leaving {padding:5px 8px;gap:2px}
+  .card-name {line-height:1.16;font-size:clamp(.77rem,.97vw,.94rem)}
+  #controls {padding-block:14px}
+  .perspectives {gap:4px;margin-top:12px}
+  .perspective {min-height:33px;padding:6px}
+  #story-controls h2 {font-size:1.3rem}
+  #controls .primary,#controls .outline {min-height:38px;margin-top:9px}
+  #story-controls .hint {margin-top:4px}
+  #stage-note,#advance-note {margin-top:5px}
+  #back {margin-top:0}
+  .choice .line {margin-bottom:1px}
+  #add {margin-top:9px}
+  .next-step {margin-top:9px}
+  #controls .strategy p {font-size:.78rem}
+}
+@media(min-width:801px) and (max-width:1010px) {
+  #workspace.story #controls {display:block}
+  #story-controls {display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}
+  #story-controls>* {grid-column:1}
+  #story-controls .perspectives,#story-controls .encounters {grid-column:2;grid-row:1/span 12;margin:0}
+  #direction {grid-column:1;margin:0}
+  .guided .term {grid-auto-rows:minmax(5.4rem,auto)}
+}
+@media(max-width:800px) {
+  .build-panel {padding:11px 12px}
+  #chosen strong {font-size:.75rem}
+  .build-actions {display:grid;grid-template-columns:1fr;gap:7px}
+  .more-routes {display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0;margin:0;border:0}
+  .more-routes h3,.more-routes small,.more-routes svg:last-child {display:none}
+  .more-routes button {margin:0;padding:7px 8px;gap:8px;font-size:.79rem;min-height:46px}
+  .more-routes button svg:first-child {height:19px;width:19px}
+  .family button {scroll-margin-bottom:250px}
+  #build {min-height:38px}
+  .planning header {gap:7px}
+  .planning .intro h1 {font-size:1.58rem}
+  .story .vacancy {min-height:72px}
+  .story #story-summary {padding:13px 15px;min-height:0}
+  .guided #story-summary h2 {font-size:1.22rem}
+  .guided .perspectives {grid-template-columns:1fr 1fr;margin-top:12px}
+  .guided .perspective {font-size:.75rem;padding:4px;gap:5px}
+  .guided .perspective:first-child {grid-column:1/-1}
+  #destinations {margin-top:18px}
+  #controls .mobile {font-size:.815rem;margin-top:13px}
+  .encounters>button,.perspectives button {min-height:43px}
+}
+@media(forced-colors:active) {
+  button,[aria-pressed=true],.key {border:1px solid ButtonText}
+  button[aria-pressed=true] {outline:2px solid Highlight;outline-offset:-3px}
+  .mark {border:2px solid CanvasText}
+  .course-foot .key {border:1px solid CanvasText}
+}
+
+/* Keep the question in view while students inspect the lower rows. */
+.planning:has(#workspace.sea) header {position:sticky;top:0;background:var(--paper);z-index:9}
+html:has(#workspace.sea:not([hidden])) {scroll-padding-top:6rem}
+#stats.immediate tr>:last-child {display:none}
+#summary.comparing .top h2:before {content:"Revision · "}
+.guided .perspectives button {width:100%;background:transparent}
+.guided .perspectives button.latest {background:#693953}
+.guided .perspectives button:hover {background:#693953}
+#story-controls #next-reveal {min-height:3.6em}
+.preview-name {display:none}
+@media (max-width:800px) {
+  .planning:has(#workspace.sea) header {top:-3.75rem}
+  .preview-name {display:block}
+  #story-controls:has(#adopt) .encounters>div {padding:4px 0}
+  #story-controls:has(#adopt) .encounters {gap:3px}
+  .planning:has(.sea) .intro h1 {font-size:clamp(1.3rem,5.5vw,1.58rem)}
+  #controls:has(#adopt) .mobile {display:none!important}
+  #controls:has(#adopt) #story-back {margin:5px auto 0}
+}
+@media(max-height:500px) {
+  .planning:has(#workspace.sea) header {position:static}
+}
+@media (forced-colors:active) {
+  .eyebrow,.more-routes h3 {color:CanvasText}
 }

@@ -215,6 +215,12 @@ Do not claim a deep-link/prefill capability until it actually exists.
 
 The public review pilot at `study-options-pilot/` uses its own curated selection of UCR alternatives from approved counselor records. The pilot assignment authorizes this bounded selection for direct-link review. Build each page from its canonical six-semester schedule and code-keyed course descriptions. Resolve counselor interest rows during the build and export only the supported UCR topics. Match approved alumni shortlists to each curriculum by comparison ID and UCR alternative ID. Publish programme–institution pairs and employer names in the HTML. A list that includes a doctorate uses the heading “Postgraduate programmes”. Keep the workbook, individual histories, counselor links and full-size search fixture out of the pilot output. See the [rebuild and selection instructions](../_study-options-pilot/README.md).
 
+## 5.4 Degree Lab
+
+Keep the [Degree Lab pilot](../pilot/degree-lab/README.md) outside site navigation. Publish only validated illustrative schedules, academic rules, public course evidence and the static application. Process alumni evidence offline. Reuse only approved programme–institution pairs and employer names after checking relevant coursework and at least two historical tracks. Omit private records, identifiers, job histories, individual links and rare combinations that could identify someone. Never imply eligibility or predict outcomes.
+
+Before release, check the workbook on main, verify every offered partial route can lead to a complete plan, rerun the academic and browser checks, and inspect what the client receives. Verify the Pages build and live behaviour at the direct address. Keep the homepage, first simulator, study-options pilot and site configuration unchanged.
+
 ---
 
 # 6. Public example preparation

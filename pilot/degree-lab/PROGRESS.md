@@ -35,3 +35,19 @@ Verified the unchanged reference workbook and the previous release on main. Buil
 The live site opened with zero subjects selected. Economics and data science started with eight and five direct courses. Adding psychology after semester 2 gave six, five and three respectively, with the original eight slots intact. Comparison restored the original 24 courses. Continuing to semester 3 adopted the entire revision. Adding history preserved all twelve completed slots, with five economics, five data science, three psychology and three history courses. Undo and reset worked. A second start with history, sustainability and sociology showed six, seven and four courses and correctly flagged the five-course sociology target. Undo after adding economics restored all 24 original slots. No application errors appeared.
 
 The unlinked pilot is ready for human review. Larger combinations are sampled, and physical phone use and academic judgement on the suggested preparations remain outside automated validation.
+
+## 13 December 2026 · Six decisions, evidence checkpoint
+
+Checked the [assignment](../../docs/Degree_Simulator_Six_Decisions_Assignment.md), governing documents, previous pilot and repository state at `7af32e0373683d5d421135e6cb6b58a158db36b4`. Opened workbook blob `22783315e6d5510522d16a72281859dd62a05294` and verified all six terms. The live homepage, first simulator, study-options example and previous Degree Lab HTML matched this checkout before work began. The release scope is limited to the unlinked pilot, its evidence and its governing documentation. No additional alumni examples are authorised.
+
+## 13 December 2026 · Exploration and investigation checkpoint
+
+The browser builds Psychology with nine direct courses and a first-year encounter with Philosophy of Mind. The revised Philosophy plan after year one retains eleven courses including the eight locked slots. Computer science and Film and media still divide the curriculum into seven, seven and ten. Resolving seventeen early problems in the lists of complementary courses enabled all 500 single-subject follow-ups after exploration. At each decision, 229 of 250 match their recommended immediate starts and 21 lose one course through timing.
+
+The 24 slide positions, six reveals and seven optional perspectives were reconciled with the workbook. All 128 choices were tested. The 112 valid degrees and the adjustments for 16 unsupported choices passed independent checks. The browser now shows each contribution and the true prerequisite term even before that prerequisite appears in the presentation. Reconciled all seven historical shortlists offline. The next checks cover late switches, device behaviour, accessibility and privacy before release.
+
+## 13 December 2026 · Release candidate
+
+All 3,716 cases in the [independent validation](validation.md) passed both workbook and shared feasibility checks. The full-catalogue comparison exposed nine early shortfalls after late switches. A narrowly defined continuation of earlier advanced study resolved them. All 3,000 ordered switches now reach the feasible direct count for their fixed semesters. The 578 switches with suggested preparation gaps remain visible for academic review.
+
+The 876 historical results reproduced exactly. The 778 ordinary starts and revisions, 125 objective tests and 585 exploration schedules also passed. The [browser checks](interaction-six.md) covered 132 accessibility views and all perspective submissions. On a 1,280 × 720 screen, all 24 slots remained fixed through the six reveals. The [alumni review](destinations.md) confirmed only previously approved labels are used. The survey tested 711 schedules. The release includes no private workbooks, historical records, person-level links, tracking or additional alumni material.

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>What if you combine your interests? | University College Roosevelt</title>
+  <title>Degree Lab | University College Roosevelt</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../assets/css/brand.css">
   <link rel="stylesheet" href="lab.css">
   <script type="module" src="lab.js"></script>
 </head>
 <body>
-  <a class="skip" href="#results">Skip to your plan</a>
+  <a class="skip" href="#welcome">Skip to choices</a>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
@@ -23,13 +23,16 @@
     <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4M12 2v4m0 8 4-4M18 7l2-2"/></symbol>
     <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v.5m-1 4h1v5h1"/></symbol>
     <symbol id="undo" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+    <symbol id="explore-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/></symbol>
+    <symbol id="question-icon" viewBox="0 0 24 24"><path d="M2 9q2-3 5 0t5 0 5 0 5 0M2 14q2-3 5 0t5 0 5 0 5 0M2 19q2-3 5 0t5 0 5 0 5 0M7 6a5.5 5.5 0 0 1 10 0"/></symbol>
+    <symbol id="switch" viewBox="0 0 24 24"><path d="M4 20v-3Q4 6 19 6M15 2l4 4-4 4M10 15h9m-4-4 4 4-4 4"/></symbol>
   </svg>
   <main>
     <header>
       <img src="../assets/brand/ucr-primary-plum.png" alt="University College Roosevelt">
       <div class="intro">
-        <h1>What if you combine your interests?</h1>
-        <p>Start with one to four subjects. Build a three-year degree, then see what happens if you change your mind.</p>
+        <h1>Degree Lab</h1>
+        <p>Choose what you want to study. See how your three years at UCR could unfold.</p>
       </div>
       <div class="tools">
         <button id="speed" disabled><svg aria-hidden="true"><use href="#clock"/></svg>Test speed</button>
@@ -42,20 +45,25 @@
       <p>We couldn’t verify a plan. Check your connection and try again in a current browser.</p>
       <button id="retry">Try again</button>
     </div>
-    <section id="welcome" hidden aria-labelledby="welcome-title">
+    <section id="welcome" tabindex="-1" hidden aria-labelledby="welcome-title">
       <div id="catalogue"></div>
       <div class="build-panel">
         <h2 id="welcome-title">Where would you like to start?</h2>
-        <p>Choose subjects from any group. You can adjust their priorities once you see your plan.</p>
+        <p>Choose one subject to focus on, or combine up to four. You can change direction along the way.</p>
         <div id="chosen" aria-live="polite"></div>
         <div class="build-actions">
           <button id="build" disabled>Build my plan<svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button id="demo">Try the psychology example</button>
+          <div class="more-routes">
+            <h3>Or start without a subject</h3>
+            <button id="explore"><svg aria-hidden="true"><use href="#explore-icon"/></svg><span>Explore different subjects<small>Try four courses first</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="investigate"><svg aria-hidden="true"><use href="#question-icon"/></svg><span>Investigate a question<small>Rising seas in Zeeland</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
         </div>
       </div>
     </section>
     <div id="workspace" hidden>
       <aside id="controls" tabindex="-1" aria-label="Plan settings">
+        <div id="story-controls" hidden></div>
         <div id="stage">
           <h2 id="stage-name"></h2>
           <p id="stage-note"></p>
@@ -68,6 +76,10 @@
             <div class="ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
           </div>
           <p class="lock-note"><svg aria-hidden="true"><use href="#lock"/></svg><span id="fixed"></span></p>
+        </div>
+        <div id="direction" hidden>
+          <button id="change-focus" class="outline" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#switch"/></svg>Change of focus</button>
+          <p>Build around a new subject, or add one below to keep your current direction.</p>
         </div>
         <div class="subjects">
           <div class="line"><h2>Your subjects</h2><button class="hint" id="guide"><svg aria-hidden="true"><use href="#info"/></svg>Priorities</button></div>
@@ -90,6 +102,7 @@
         <a class="mobile" href="#results">See your plan ↓</a>
       </aside>
       <section id="results" aria-label="Your results" aria-busy="true" tabindex="-1">
+        <div id="story-summary" tabindex="-1" hidden></div>
         <div id="summary">
           <div class="line top"><h2 id="conclusion"></h2><span id="fit"><svg aria-hidden="true"><use href="#check"/></svg>Fits in six semesters</span></div>
           <div id="stats"></div>
@@ -106,7 +119,7 @@
         <div id="grid" aria-labelledby="title"></div>
         <div class="line legend">
           <div>
-            <span><svg aria-hidden="true"><use href="#lock"/></svg>Completed</span>
+            <span id="completed"><svg aria-hidden="true"><use href="#lock"/></svg>Completed</span>
             <span id="added"><svg aria-hidden="true"><use href="#plus"/></svg>Added</span>
             <span id="moved"><svg aria-hidden="true"><use href="#move"/></svg>Moved</span>
             <span id="replaced"><svg aria-hidden="true"><use href="#x"/></svg>Replaced</span>
@@ -114,6 +127,7 @@
           </div>
           <span>Select a course for details</span>
         </div>
+        <section id="destinations" hidden aria-labelledby="dest-title"></section>
         <a class="mobile" href="#controls">↑ Change your choices</a>
       </section>
     </div>
@@ -126,7 +140,7 @@
   <dialog id="picker" aria-labelledby="picker-heading">
     <form method="dialog"><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#x"/></svg></button></form>
     <h2 id="picker-heading">Add a subject</h2>
-    <p>Choose one field. You can change its priority in your plan.</p>
+    <p id="picker-note">Choose one field. You can change its priority in your plan.</p>
     <div id="subjects-list"></div>
   </dialog>
   <dialog id="details" aria-labelledby="detail-title">
@@ -139,6 +153,7 @@
     <p>Calculate 12 plans and compare their scores with independently solved examples. Keep this tab open. Your plan stays as it is.</p>
     <div id="test-output" role="status" aria-live="polite"></div>
     <button id="run-test" class="solid">Run test</button>
+    <button id="demo" class="link">Open the original Psychology test plan</button>
     <p class="fine">This measures calculation time after loading. The targets are under 500 ms on a computer and under 2,000 ms on a phone. Results stay on this device.</p>
   </dialog>
 </body>

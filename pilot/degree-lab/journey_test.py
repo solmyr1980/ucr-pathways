@@ -39,7 +39,9 @@ def exercise(browser, url, options, width):
             choose(key)
             click('#build')
             assert plan() == sum(seed[key]['plan'],[])
-            assert page.locator(f'[data-stat={key}] .total').inner_text() != '0'
+            direct = int(page.locator(f'[data-stat={key}] .total').inner_text())
+            assert direct == seed[key]['selected'] > 0, (key, direct)
+            assert direct <= seed[key]['feasible'] <= seed[key]['available']
             assert page.locator('.locked').count() == 0
             click('#reset')
     for key in ['ECON','DATA','HIST','COMM']: choose(key)
@@ -73,7 +75,7 @@ def exercise(browser, url, options, width):
     assert page.locator('#semester').get_attribute('min') == '3'
     click('[data-remove=ECON]')
     click('[data-remove=DATA]')
-    click('#swap')
+    click('#change-focus')
     click('[data-add=ECOL]')
     assert plan()[:12] == changed[:12]
     snap('continued')

@@ -259,6 +259,14 @@ def detail(page, data, card, action):
         assert dep in text or data['courses'][dep]['name'] in text
 
 
+def historical(page, touch=False):
+    """The seven-course benchmark is separate from the ordinary Psychology start."""
+    assert page.locator('#demo').is_hidden()
+    for control in ('#speed', '#demo'):
+        getattr(page.locator(control), 'tap' if touch else 'click')()
+    page.locator('#test-dialog').wait_for(state='hidden')
+
+
 def desktop(page, data, options):
     show_courses(page, data, data['original'])
     geometry(page, 'desktop-start', options)
@@ -365,7 +373,7 @@ def desktop(page, data, options):
 
     page.emulate_media(reduced_motion='reduce')
     page.locator('#reset').click()
-    page.locator('#demo').click()
+    historical(page)
     settle(page)
     assert slider.input_value() == '2'
     assert page.locator('[data-mode=keep][aria-pressed=true]').count() == 1
@@ -448,7 +456,7 @@ def touch(page, data, options):
     geometry(page, 'phone-speed', options)
     page.locator('#test-dialog .close').tap()
     page.locator('#reset').tap()
-    page.locator('#demo').tap()
+    historical(page, touch=True)
     settle(page)
     page.locator('[data-year="1"]').tap()
     show_courses(page, data, data['original'], 1)
@@ -495,9 +503,9 @@ def exercise(browser, url, data, options, mode):
         assert 'noindex' in page.locator('meta[name=robots]').get_attribute('content')
         page.wait_for_function('() => observed.received.some(r => r.ready || r.error)')
         assert page.evaluate('() => observed.received.some(r => r.ready)')
-        page.locator('#demo').wait_for()
+        page.locator('#welcome').wait_for()
         geometry(page,mode+'-chooser',options)
-        page.locator('#demo').click()
+        historical(page)
         settle(page)
         fonts = page.evaluate("""async () => [...await document.fonts.ready]
             .filter(f => f.status === 'loaded').map(f => f.family)""")
@@ -539,7 +547,7 @@ def failure(browser):
         assert not page.locator('#results').is_visible()
         assert page.locator('#failure').inner_text().strip()
         page.locator('#retry').click()
-        page.locator('#demo').click()
+        historical(page)
         page.locator(READY).wait_for()
         # Send one invalid term to the real worker, then restore its normal input.
         page.evaluate("""() => {
@@ -555,7 +563,7 @@ def failure(browser):
         assert page.locator('#results').is_hidden()
         assert page.locator('#speed').is_disabled() and page.locator('#reset').is_disabled()
         page.locator('#retry').click()
-        page.locator('#demo').click()
+        historical(page)
         page.locator(READY).wait_for()
         page.locator('#example').click()
         settle(page)

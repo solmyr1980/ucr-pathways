@@ -355,6 +355,12 @@ Programme-specific content must come from approved structured publication record
 
 The direct-link study-options pilot starts with a prospective student's interests. It presents selected, validated six-semester UCR curricula. Dutch bachelor targets connect counselor interests to UCR schedules during preparation. The public pages and browser index contain only UCR study options. Only approved postgraduate programme–institution pairs and employer names from the reviewed related-track alumni shortlists may accompany a curriculum. The pilot stays outside the main navigation during review. Replacing the homepage or expanding to the full catalogue requires a separate decision.
 
+## 7.2 Degree Lab
+
+[Degree Lab](Degree_Simulator_Six_Decisions_Assignment.md) is a separate, unlinked pilot for exploring illustrative UCR degrees. It supports focus, a change of focus, combining interests, open exploration and a curated question. Students can try choices locally without creating a record. Every complete degree must meet the same course evidence and feasibility rules as other UCR schedules. Target counts and illustrative choices carry no official standing.
+
+Only already approved, non-identifying alumni examples may appear with a complete plan. Match them to coursework independently of any comparison title. New material requires explicit public-use approval. Keep the original simulator and study-options pilot separate.
+
 ---
 
 # 8. LinkedIn

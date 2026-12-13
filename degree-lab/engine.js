@@ -12,11 +12,13 @@ const ensure = (ok, message = 'The schedule did not pass its final checks.') => 
   if (!ok) throw new Error(message);
 };
 
-function selection({semester, priorities, mode, start, base}, catalog) {
+function selection({semester, priorities, mode, start, base, prefix, changeFocus}, catalog) {
   const keys = Object.keys(priorities || {}).sort();
   ensure(Number.isInteger(semester) && (start ? semester === 0 && !base : semester >= 1 && semester <= 5) &&
     (mode === 'keep' || mode === 'deepen') && keys.length && keys.length <= 4 &&
-    (start || base || keys.includes('PSYC')) &&
+    (start || base || prefix || keys.includes('PSYC')) &&
+    (!changeFocus || base) &&
+    (!prefix || (!start && !base && Array.isArray(prefix) && prefix.length === semester && semester <= 2)) &&
     keys.every(f => Object.hasOwn(catalog.fields, f) && Object.hasOwn(REWARDS, priorities[f])),
     'Check the semester, fields and priorities.');
   return keys;
@@ -29,7 +31,9 @@ function eligibility(course, fields) {
 // Build a sparse binary programme. Rows below take two lists of unit columns,
 // the left sum minus the right sum. More general costs are used for locking optima.
 function build(catalog, preparation, input, fields) {
-  const {courses, original, pool} = catalog;
+  const {courses, original, pool, alternatives, continuation} = catalog;
+  const redirect = Boolean(input.prefix || input.changeFocus);
+  const focus = redirect && fields.length === 1;
   const {semester, priorities, mode} = input;
   const home = new Map(original.flatMap((codes, i) => codes.map(c => [c, i + 1])));
   const candidates = new Set(pool ? pool.keys() : home.keys());
@@ -76,13 +80,24 @@ function build(catalog, preparation, input, fields) {
       }
       progression[i] = (t - 4) * (level(c) - 2);
       if (pool) {
-        const preferred = pool.get(c);
+        const preferred = pool.get(c) || [];
         const direct = eligibility(courses[c], fields);
-        // Prefer shared foundations and preserve the timing in the source examples.
-        context[i] = 4 * preferred.length + 3 * preferred.includes(t)
+        // A change of focus uses the new fields' introductions and complements.
+        // Old courses only gain academic weight if they too fit that direction.
+        const match = preferred.length ? 6 + 4 * preferred.length
+          : alternatives?.has(c) ? 5 : 0;
+        const support = courses[c].support.some(k => fields.includes(k));
+        context[i] = (redirect ? match + 2 * support : 4 * preferred.length + 3 * preferred.includes(t))
           + 6 * direct.some(k => priorities[k] === 'primary')
           + 2 * direct.some(k => priorities[k] === 'secondary')
           - 70 * (level(c) === 3 && t <= 2) - 8 * (level(c) === 2 && t === 1);
+        // An advanced continuation outside the new profile is a last resort
+        // for retaining academic depth when six advanced courses must still fit.
+        if (continuation.has(c)) context[i] -= 1000;
+        // When first-semester programming was missed, make room for proof
+        // and matrix work before the sole Advanced Algorithms offering.
+        if (redirect && fields.includes('COMP') && home.get('DISGATE101') !== 1 &&
+            ['DISARIN212','DISMATH211'].includes(c) && t < 4) context[i] += 12;
       }
     }
     placements.set(c, slots);
@@ -95,7 +110,7 @@ function build(catalog, preparation, input, fields) {
   for (const c of codes) {
     const eligible = eligibility(courses[c], fields);
     const slots = placements.get(c);
-    if (!pool && !eligible.length && !home.has(c)) {
+    if ((!pool || !pool.has(c)) && !eligible.length && !home.has(c)) {
       // A new gateway with no direct credit needs a selected dependent.
       const dependents = codes.filter(k => courses[k].preq === c);
       row(-24, slots, 0, dependents.flatMap(k => during(k)));
@@ -130,7 +145,7 @@ function build(catalog, preparation, input, fields) {
       firstYear[early] = 1;
       row(-8, [early], 0, codes.filter(c => courses[c].direct.includes(f)).flatMap(c => during(c, 2)));
     }
-    if (mode === 'deepen' && priority === 'primary') {
+    if (focus || (mode === 'deepen' && priority === 'primary')) {
       for (const i of all) extra[i] = 1;
     }
     const count = REWARDS[priority].map(reward => {
@@ -153,22 +168,26 @@ function build(catalog, preparation, input, fields) {
   const numCols = points.length, numRows = rowLower.length;
   const model = {
     numCols, numRows, sense: -1,
-    colCost: points.map((p, i) => (p * 25 + extra[i]) * 25 + kept[i]),
+    colCost: points.map((p, i) => focus ? extra[i] * 400 + p
+      : (p * 25 + extra[i]) * 25 + (redirect ? 0 : kept[i])),
     colLower: Array(numCols).fill(0), colUpper: Array(numCols).fill(1),
     integrality: Array(numCols).fill(1), rowLower, rowUpper,
     matrix: {numCols, numRows, format: 'csr', starts, indices, values},
   };
   // Total movement <= 120. Progression spans at most 2 * 4 * (3+2+1+0+1+2) = 72.
   const second = pool ? negativeGaps.map((g,i) =>
-    g * 2000 + (firstYear[i] || 0) * 250 + (context[i] || 0) + progression[i] * 2)
+    g * 2000 + (firstYear[i] || 0) * 250 + (context[i] || 0) + (input.changeFocus ? 0 : progression[i] * 2))
     : negativeGaps.map((g, i) =>
     ((g * 25 + same[i]) * 121 + negativeDistance[i]) * 73 + progression[i]);
-  return {model, goals, second, placements, term, credit};
+  // Once academic fit is optimal, protect overlap, slots and timing in that order.
+  const stability = input.changeFocus && kept.map((v, i) =>
+    ((v * 25 + same[i]) * 121 + negativeDistance[i]) * 73 + progression[i]);
+  return {model, goals, second, stability, redirect, placements, term, credit};
 }
 
 const dot = (coefficients, x) => coefficients.reduce((s, a, i) => s + a * x[i], 0);
 
-function optimize(highs, {model, goals, second}) {
+function optimize(highs, {model, goals, second, stability, redirect}) {
   return highs.withModel(model, m => {
     m.options.set({
       output_flag: false, mip_abs_gap: 0, mip_rel_gap: 0,
@@ -194,16 +213,25 @@ function optimize(highs, {model, goals, second}) {
       return x;
     }
     const first = solve(model.colCost);
-    const fixed = goals.slice(0, 3).map(goal => dot(goal, first));
-    fixed.forEach((value, j) => {
+    function lock(weights, value) {
       const indices = [], values = [];
-      goals[j].forEach((a, i) => {
+      weights.forEach((a, i) => {
         if (a) { indices.push(i); values.push(a); }
       });
       if (indices.length) m.addRow(value, value, {indices, values});
-    });
-    m.changeColsCost({kind: 'range', from: 0, to: model.numCols - 1}, second);
-    const x = solve(second);
+    }
+    const fixed = goals.slice(0, redirect ? 2 : 3).map(goal => dot(goal, first));
+    fixed.forEach((value, j) => lock(goals[j], value));
+    const range = {kind: 'range', from: 0, to: model.numCols - 1};
+    m.changeColsCost(range, second);
+    let x = solve(second);
+    if (stability) {
+      const quality = dot(second, x);
+      lock(second, quality);
+      m.changeColsCost(range, stability);
+      x = solve(stability);
+      ensure(dot(second, x) === quality);
+    }
     const score = goals.slice(0, 6).map(goal => dot(goal, x));
     ensure(fixed.every((v, i) => v === score[i]));
     return {x, score};
@@ -236,7 +264,7 @@ function unpack({original}, {placements, term, credit}, x) {
 
 // Check the reconstructed result, including the reported objective, independently of
 // the model's auxiliary variables. Never post an unverified plan to the interface.
-function validate({original, courses}, preparation, input, fields, {plan, allocation, score}) {
+function validate({original, courses, pool}, preparation, input, fields, {plan, allocation, score}) {
   const {semester, priorities, mode} = input;
   const selected = plan.flat();
   ensure(selected.length === 24 && new Set(selected).size === 24);
@@ -259,7 +287,7 @@ function validate({original, courses}, preparation, input, fields, {plan, alloca
       if (eligible.length) ensure(eligible.includes(allocation[c]));
       else {
         ensure(!Object.hasOwn(allocation, c));
-        ensure(input.start || old >= 0 || selected.some(k => courses[k].preq === c));
+        ensure(pool?.has(c) || old >= 0 || selected.some(k => courses[k].preq === c));
       }
       if (preparation[c] && !preparation[c].some(k => previous.has(k))) gaps++;
     });
@@ -273,13 +301,14 @@ function validate({original, courses}, preparation, input, fields, {plan, alloca
     if (counted.length >= rewards.length && counted.some(c => level(c) >= LEVEL[priority])) {
       points += BONUS[priority];
     }
-    if (mode === 'deepen' && priority === 'primary') extra += counted.length;
+    if (((input.prefix || input.changeFocus) && fields.length === 1) ||
+        (mode === 'deepen' && priority === 'primary')) extra += counted.length;
   }
   ensure([points, extra, kept, -gaps, same, -distance].every((v, i) => v === score[i]));
 }
 
-function checkBase(plan, courses) {
-  ensure(Array.isArray(plan) && plan.length === 6);
+function checkBase(plan, courses, partial = false) {
+  ensure(Array.isArray(plan) && (partial || plan.length === 6));
   const previous = new Set();
   for (const [i,row] of plan.entries()) {
     ensure(Array.isArray(row) && row.length === 4);
@@ -289,14 +318,15 @@ function checkBase(plan, courses) {
     }
     row.forEach(c => previous.add(c));
   }
-  ensure(previous.size === 24 && plan.slice(0,2).flat().includes('ACCPPDE101') &&
+  ensure(previous.size === plan.length * 4);
+  if (!partial) ensure(plan.slice(0,2).flat().includes('ACCPPDE101') &&
     [...previous].filter(c => level(c) === 3).length >= 6);
 }
 
 export function planDegree(highs, catalog, preparation, input, starts) {
   const fields = selection(input, catalog);
-  if (input.start) {
-    const pool = new Map();
+  if (input.start || input.prefix || input.changeFocus) {
+    const pool = new Map(), alternatives = new Set(), continuation = new Set();
     for (const f of fields) {
       const seed = starts[f].plan;
       checkBase(seed, catalog.courses);
@@ -304,9 +334,34 @@ export function planDegree(highs, catalog, preparation, input, starts) {
         if (!pool.has(c)) pool.set(c, []);
         pool.get(c).push(i+1);
       }));
+      if (!input.start) {
+        for (const c of starts[f].alternatives) alternatives.add(c);
+      }
     }
-    const original = fields.length === 1 ? starts[fields[0]].plan : terms.map(() => []);
-    catalog = {...catalog, original, pool};
+    let original = fields.length === 1 ? starts[fields[0]].plan : terms.map(() => []);
+    if (!input.start) {
+      const previous = input.prefix || input.base;
+      checkBase(previous, catalog.courses, !!input.prefix);
+      original = terms.map(t => previous[t - 1] || []);
+      for (const c of [...previous.flat(), ...alternatives]) if (!pool.has(c)) pool.set(c, []);
+    }
+    if (input.changeFocus && input.semester >= 3) {
+      // Only count completed direct encounters here. Two courses establish
+      // some grounding in the older subject. Do not start a new gateway chain.
+      const done = original.slice(0, input.semester).flat();
+      const depth = new Map();
+      for (const c of done) for (const f of catalog.courses[c].direct) {
+        depth.set(f, (depth.get(f) || 0) + 1);
+      }
+      for (const [c, course] of Object.entries(catalog.courses)) {
+        if (pool.has(c) || level(c) !== 3 || !course.direct.some(f => depth.get(f) >= 2)) continue;
+        if (course.preq !== 'NONE' && !done.includes(course.preq)) continue;
+        if (!course.terms.some(t => t > input.semester)) continue;
+        continuation.add(c);
+        pool.set(c, []);
+      }
+    }
+    catalog = {...catalog, original, pool, alternatives, continuation};
   } else if (input.base) {
     checkBase(input.base, catalog.courses);
     catalog = {...catalog, original:input.base};
@@ -315,6 +370,9 @@ export function planDegree(highs, catalog, preparation, input, starts) {
   const {x, score} = optimize(highs, problem);
   const result = {...unpack(catalog, problem, x), score, status: 'optimal'};
   validate(catalog, preparation, input, fields, result);
+  if (input.changeFocus) {
+    result.continuation = result.plan.flat().filter(c => catalog.continuation.has(c));
+  }
   if (input.start) {
     ensure(result.plan.flat().every(c => catalog.pool.has(c)));
     const kept = catalog.original.flat().length;

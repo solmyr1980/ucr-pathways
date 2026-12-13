@@ -1,10 +1,39 @@
-# Combining interests in a UCR degree
+# Degree Lab
 
-[Open the unlinked pilot](https://solmyr1980.github.io/ucr-pathways/degree-lab/) · [Assignment](../../docs/Degree_Simulator_Feasibility_Assignment.md) · [First simulator](https://solmyr1980.github.io/ucr-pathways/degree-simulator/) · [Progress](PROGRESS.md)
+[Open Degree Lab](https://solmyr1980.github.io/ucr-pathways/degree-lab/) · [Assignment](../../docs/Degree_Simulator_Six_Decisions_Assignment.md) · [First simulator](https://solmyr1980.github.io/ucr-pathways/degree-simulator/) · [Progress](PROGRESS.md)
 
-The pilot asks whether students can explore several new interests at once and get an academically feasible answer quickly. It calculates a fresh plan in the browser, including on a static GitHub Pages site. It collects no choices or test results. The unlinked address is public.
+This unlinked, public pilot lets prospective students explore an illustrative three-year UCR degree. It works locally in the browser. The app sends no choices or test results to a server. Select any course for its contribution, description, offerings and prerequisites. A preparation symbol flags useful earlier study. On a phone, use the year buttons to move between semesters.
 
-Students can start with one to four of the 25 subjects. Choose **Build my plan** and edit the subjects and priorities while all six semesters are open. Select **Explore a change** to keep this plan for comparison. Move the semester slider and change subjects. **Continue with this plan** advances to a later decision, while **Undo this step** returns to the preceding one.
+## Present the five stories
+
+Use **Reset** to return to the opening screen. The presenter controls every step. The [live slides](../curriculum-video/degree-choice/UCR-Choosing-a-Bachelors-Degree-Live.pptx) provide the narrative.
+
+| Story | What to do | What to point out |
+| --- | --- | --- |
+| Focus | Select **Psychology** and **Build my plan**. Open Philosophy of Mind in semester two. | Nine courses teach Psychology directly. The other fifteen include research methods and an early opportunity to discover Philosophy. |
+| Change of focus | From Psychology choose **Explore a change**. Leave two semesters completed. Select **Change of focus** and **Philosophy**. Toggle **Show original**, then turn it off. | The first eight courses stay fixed. The student takes seven Philosophy courses and retains eleven original courses. Compare the changes in Law and Political science. **Continue with this plan** moves to the next decision. Try Law, then **Undo this step**. |
+| Combine | Select **Computer science** and **Film and media**. Keep both primary. Open **About this plan**. | Seven courses count towards each subject. The remaining ten include mathematics and AI for computing, and literature, art and creative practice for media. |
+| Explore | Select **Explore different subjects**. Take the first combination, choose Psychology and build the rest. Repeat with **Explore for one more semester**. | Only four courses are scheduled at first. The introductions stay fixed. Both paths can reach nine Psychology courses. Try Economics to see why a missed offering can matter. |
+| Investigate | Select **Investigate a question**. Reveal the contributions one at a time. Open a legend item or course, then try **Choose perspectives**. | The same 24 slots tell the Zeeland story. Remove Mathematics and Statistics while retaining Economics to see a required methods course. Keep only the foundations to see the last valid plan and feasible repairs. Restore the full example or replay. |
+
+To contrast adding an interest with changing direction, return to Psychology after two semesters. Use **Add a subject**, select Philosophy and make it primary alongside Psychology. With **Keep courses** this leaves 22 courses in place and gives nine and five direct courses respectively. A shared course can count once only. Up to four subjects may be active at any ordinary decision.
+
+Below each complete degree, open the available alumni lists. The full Zeeland plan has four programmes and three employers. Economics with Data science has two programmes and no employers. Psychology alone has too little closely related approved evidence to display examples. A gap in these lists implies nothing about eligibility. They change with the displayed courses, including during comparisons. No new alumni material is authorised.
+
+## Evidence and judgement
+
+| What was checked | Result |
+| --- | --- |
+| [Depth and course roles](focus.md) | All 25 subjects have individual counts. Two recommended starts leave out a first-semester-only advanced project to allow preparation. |
+| [Independent validation](validation.md) | 3,716 plans passed the course rules, including all 3,000 ordered single-subject switches. The tests also check the historical benchmark and combinations. |
+| [Ten open starts](explore.md) | At either decision point, 229 of 250 choices preserve the full recommended depth. Each other choice loses one direct course through timing. |
+| [Zeeland](zeeland.md) | All 128 choices tested, with 112 distinct degrees and verified adjustments for the other 16. The slide schedule is unchanged. |
+| [Historical examples](destinations.md) | The seven approved selections were reconciled offline. Of 711 surveyed degrees, 313 matched at least one approved example. This measures coverage of the available evidence. |
+| [Browser interaction](interaction-six.md) | Desktop, projection, emulated touch, keyboard, reduced motion, accessibility and recovery checks. See [performance tests](validation.md) for calculation and rendering times. |
+
+For a human review, check the two leadership courses counted towards Psychology, the supporting courses after a change of focus and the quantitative load in a second semester of exploration. Consider the timing of Advanced Algorithms in a late computing start and Behavioral Economics in the guided example. Compare the academic fit of the alumni examples with the specific courses on screen, particularly for employers with varied activities. Check the controls on a physical phone and the smallest course labels from the back of a presentation room.
+
+All plans use Fall 2026 to Spring 2029. Each course contributes 7.5 EC. The enforced rules cover completed places, semester offerings, earlier formal prerequisites, first-year Personal & Professional Development, 24 distinct courses and at least six 300-level courses. These checks do not establish timetable compatibility, course capacity, readiness, graduation, admissions or employment.
 
 ## Test an open start
 
@@ -12,9 +41,9 @@ Try **Economics** and **Data science** together. With both primary, the starting
 
 See [starting plans and validation](starting-plans.md) for all 25 example curricula, how the planner combines subjects, the limits of the evidence and the new tests.
 
-## Reproduce the psychology example
+## Reproduce the historical Psychology example
 
-Select **Reset** and **Try the psychology example**. This optional route opens the previous experiment directly.
+Select **Test speed** and **Open the original Psychology test plan**. This optional regression route uses the seven-course baseline from the [previous assignment](../../docs/Degree_Simulator_Feasibility_Assignment.md).
 
 1. Select **Try Economics + AI**. Read the totals and try **Show original**. The first eight courses should stay fixed. Select a coloured course to check why it counts.
 2. Select **Go deeper**. Decide whether the extra psychology study is worth giving up two more original courses. Inspect the two leadership courses that contribute to psychology. Do their descriptions justify counting them?
@@ -50,14 +79,22 @@ The model rewards breadth before further depth. Primary, secondary and explorato
 
 ## Rebuild and run
 
-Use the repository root with Python 3.12 and the packages in the [benchmark instructions](benchmark.md#reproduce-the-checks). The catalogue compiler checks the Git blob of the source workbook and the frozen starting plan before building. The device script independently calculates the 12 expected score sets. The three outputs are deterministic in the tested environment.
+Use the repository root with Python 3.12 and the packages in the [benchmark instructions](benchmark.md#reproduce-the-checks). The catalogue compiler checks the Git blob of the source workbook and the frozen starting plan before building. The device script independently calculates the 12 expected score sets. The generated files are deterministic in the tested environment. See the linked reports above for the separate objective, browser, privacy and academic tests.
 
 ```sh
 python pilot/degree-lab/build.py
 python pilot/degree-lab/starts.py
 python pilot/degree-lab/device.py
-git diff --exit-code -- degree-lab/catalog.json degree-lab/starts.json degree-lab/device.json
+python pilot/degree-lab/explore.py
+python pilot/degree-lab/zeeland.py --check
+git diff --exit-code -- degree-lab/catalog.json degree-lab/starts.json degree-lab/device.json degree-lab/explore.json
+python pilot/degree-lab/validation.py --all-switches
+python pilot/degree-lab/focus_test.py
+python pilot/degree-lab/explore_test.py
+python pilot/degree-lab/zeeland_test.py
+node pilot/degree-lab/destinations_test.mjs
+python pilot/degree-lab/scenarios_test.py
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local page](http://127.0.0.1:8000/degree-lab/). The [site files](../../degree-lab/) include the solver and [license](../../degree-lab/LICENSE.txt). Serving over HTTP is needed for module workers. Changes to the reference, starting plan, priorities or field definitions require a fresh academic review and a rerun of both test suites.
+Open [the local page](http://127.0.0.1:8000/degree-lab/). The [site files](../../degree-lab/) include the solver and [license](../../degree-lab/LICENSE.txt). Serving over HTTP is needed for module workers. Changes to the reference, starting plan, priorities or field definitions require a fresh academic review and a rerun of the affected test suites.

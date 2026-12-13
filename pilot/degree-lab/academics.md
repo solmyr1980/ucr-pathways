@@ -1,6 +1,6 @@
 # What each field counts
 
-The [feasibility pilot](../../docs/Degree_Simulator_Feasibility_Assignment.md) now offers [25 starting fields and combinations](starting-plans.md). Its optional psychology example starts with the [same fictional psychology programme](../degree-simulator/original.json) as the first simulator. Its [academic rationale](../degree-simulator/academics.md) connects mental health across the lifespan to research methods, neuroscience and the body. Seven courses study psychology directly, including four at 300 level. A further 16 courses contribute methods, applications or context. Personal & Professional Development completes the programme.
+The [current pilot](../../docs/Degree_Simulator_Six_Decisions_Assignment.md) offers [25 starting fields and combinations](starting-plans.md). The [ordinary Psychology start](focus.md#psychology-in-the-ordinary-chooser) now includes nine direct courses. The historical benchmark still uses the [same fictional psychology programme](../degree-simulator/original.json) as the first simulator. Its [academic rationale](../degree-simulator/academics.md) connects mental health across the lifespan to research methods, neuroscience and the body. Seven courses study psychology directly, including four at 300 level. A further 16 courses contribute methods, applications or context. Personal & Professional Development completes the programme.
 
 ## Evidence and scope
 
@@ -8,7 +8,7 @@ The [enriched course workbook](../../data/reference/ucr_courses_enriched.xlsx) f
 
 The [compiler](build.py) checks the workbook blob, the exact 22 headers and the SHA-256 of the original plan. It reads `preq1` for formal prerequisites and counts only an explicit X in `2026h2`, `2027h1`, `2027h2`, `2028h1`, `2028h2` and `2029h1` as a planned offering. A different cohort or a change to the reference requires a new review. The evidence cannot establish timetable compatibility, available places or graduation.
 
-The six groups follow the workbook departments. The 25 subject tracks give students 24 choices alongside psychology. Gateway courses can contribute to a subject. Neither GATE nor PPDE is a separate interest.
+The six groups follow the workbook departments. Students can choose any of the 25 subjects. Gateway courses can contribute to a subject. Neither GATE nor PPDE is a separate interest.
 
 ## How to read an allocation
 
@@ -62,7 +62,7 @@ Of 151 courses, 144 qualify for at least one field. Of those, 29 qualify for two
 
 ## What the original psychology student can still take
 
-The search includes the original 24 courses, courses eligible for direct study in a selected field, and their formal prerequisites recursively. A new course that contributes only preparation must unlock a course the student actually takes. This excludes unrelated electives and excludes MCCCOMM112 even with communication selected. The [preparation preferences](../../degree-lab/preparation.json) favour useful sequences among otherwise suitable plans, such as machine learning before deep learning. They neither add formal prerequisites nor open extra elective places.
+This section describes the retained benchmark for adding an interest. A [change of focus](model.md#changing-focus-and-finishing-an-exploration) can also bring in new complementary courses. The benchmark search includes the original 24 courses, courses eligible for direct study in a selected field, and their formal prerequisites recursively. A new course that contributes only preparation must unlock a course the student actually takes. This excludes unrelated electives and excludes MCCCOMM112 even with communication selected. The [preparation preferences](../../degree-lab/preparation.json) favour useful sequences among otherwise suitable plans, such as machine learning before deep learning. They neither add formal prerequisites nor open extra elective places.
 
 The earliest decision comes after semester 1. Introduction to Economics and Research in a Sustainable Delta appear only in that completed semester. Spatial Planning appears only in semester 4 and requires ENSGATE201, which requires ENSGATE101. Starting after semester 1, the earliest available gateway sequence is semesters 3 and 4. A prerequisite must precede the course it unlocks. These three courses remain visible in the evidence but cannot enter a revised plan.
 

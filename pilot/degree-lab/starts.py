@@ -57,7 +57,8 @@ profile('LIFE', 'How do molecular and cellular processes explain health, disease
     'BIOM111 BIOM211 BIOM311 BIOM312 BIOM313 ECOL111 ECOL211 ECOL212 ECOL311 HCBGATE102 COGN112 LIFE214 DATA111 PSYC211 PSYC313 PSYC311 PHIL212 COGN212 COGN311 ECOL112 ENVI311 ENSGATE101')
 profile('COGN', 'How does the brain support perception, language and behaviour?',
     'HCBGATE102 HCBGATE101 PSYC111 PSYC211 PSYC313 PSYC314 PSYC212 PSYC312 LIFE212 PHIL214 PHIL311 PHIL313 PHIL111 DATA111 BIOM211 PSYC311 PSYC315 COMM211 COMM111 COMM311 ARIN111 PHIL212')
-profile('PSYC', 'How do brain, behaviour and social experience shape mental health across the lifespan?', '')
+profile('PSYC', 'How do brain, behaviour and social experience shape mental health across the lifespan?',
+    'BENGATE102 DATA111 PSYC211 PSYC313 HCBGATE101 PHIL214 COGN112 COGN212 PHIL313 PHIL311 SOCI212 LIFE212 BIOM111 BIOM311 PHIL212 COGN311 COMM311 LEAD111 COGN312 BIOM313')
 profile('COMM', 'How do language, persuasion and media influence public understanding?',
     'MEDI111 MEDI211 MEDI212 MEDI311 MEDI312 LITR111 LITR212 LITR311 LITR312 SUST111 PSYC111 SOCI111 SOCI212 LEAD111 BENGATE102 LEAD311 LEAD312 ENTR211 MEDI112 SOCI215 LITR211 PHIL212')
 profile('HEAM', 'Who interprets the past through art, objects and museums?',
@@ -67,11 +68,40 @@ profile('LITR', 'How do texts travel across languages, cultures and media?',
 profile('MEDI', 'How do film and digital platforms shape public narratives?',
     'LITR111 LITR112 LITR211 LITR212 LITR312 COMM111 COMM211 COMM213 COMM311 COMM312 SOCI111 SOCI212 HIST111 HIST112 HEAM111 HEAM312 HIST311 PSYC111 COMM212 SUST111 HEAM316')
 
-def single(key, names):
-    if key == 'PSYC':
-        return data['original']
+# Additional reviewed options for an already started degree. First-year
+# introductions can displace autumn courses or close particular chains.
+# These options expand the subsequent pool, never the original comparison.
+resume = {
+    'BUSI': 'DELT312 POLI312',
+    'SOCI': 'LAWJ213 ARIN111 MEDI212',
+    'LIFE': 'BENGATE102 ECOL312',
+    'ECOL': 'ENVI312 DISGATE102 MATH314',
+    'ENVI': 'DISGATE102 MATH314',
+}
+
+
+def complements(names):
     aliases = {c[3:]: c for c in courses if 'GATE' not in c}
     ranking = list(dict.fromkeys(aliases.get(n, n) for n in names))
+    assert set(ranking) <= courses.keys()
+    return ranking
+
+
+def single(key, names):
+    if key == 'PSYC':
+        # The earlier seven-course benchmark stays frozen in catalog.original.
+        # Build from the gateway through social, clinical and applied psychology.
+        # Put research methods before both leadership courses and retain a genuine
+        # first-year encounter with philosophy. See focus.md for the content review.
+        return [
+            ['HCBGATE102', 'HCBGATE101', 'DISDATA111', 'ACCPPDE101'],
+            ['HCBPSYC111', 'BENGATE102', 'HCBCOGN112', 'GOSPHIL214'],
+            ['HCBPSYC211', 'HCBLIFE212', 'HCBBIOM111', 'GOSPHIL313'],
+            ['HCBPSYC314', 'BENLEAD211', 'GOSSOCI212', 'HCBPSYC212'],
+            ['HCBPSYC311', 'HCBPSYC315', 'HCBBIOM311', 'BENLEAD311'],
+            ['HCBPSYC312', 'HCBPSYC313', 'HCBCOGN212', 'GOSPHIL311'],
+        ]
+    ranking = complements(names)
     direct = {c for c,v in courses.items() if key in v['direct']}
     pool = direct | set(ranking) | {'ACCPPDE101'}
     while True:
@@ -127,8 +157,26 @@ if __name__ == '__main__':
         academic.check_schedule(plan, ref)
         assert any(key in courses[c]['direct'] for c in sum(plan[:2], []))
         assert not any(c[-3] == '3' for c in plan[0])
-        output[key] = dict(question=question,plan=plan)
-        print(key, sum(key in courses[c]['direct'] for c in sum(plan,[])),
+        # A schedule attaining the catalogue upper bound proves feasibility.
+        direct = {c for c,v in courses.items() if key in v['direct'] and v['terms']}
+        selected = set(sum(plan, []))
+        assert selected <= direct | set(complements(names)) | {'ACCPPDE101'} | {courses[c]['preq'] for c in selected}
+        witness = [row.copy() for row in plan]
+        if key in ('DELT', 'SUST'):
+            assert direct - selected == {'ENSSUST313'}
+            witness[0][witness[0].index('DISDATA111')] = 'ENSSUST313'
+        academic.check_schedule(witness, ref)
+        feasible = len(direct.intersection(sum(witness, [])))
+        assert feasible == len(direct)
+        prior = set()
+        for row in plan:
+            for c in row:
+                assert c not in prep or prior.intersection(prep[c])
+            prior.update(row)
+        choices = complements(names + resume.get(key, '').split())
+        output[key] = dict(question=question, plan=plan, available=len(direct), feasible=feasible,
+                           selected=len(direct & selected), alternatives=[c for c in choices if c not in selected])
+        print(key, len(direct & selected),
               ' | '.join(' '.join(c[3:] if 'GATE' not in c else c for c in term) for term in plan))
     fixtures = {k: academic.fixture(k, v['plan']) for k,v in output.items()}
     test = academic.validator(fixtures)
