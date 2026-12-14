@@ -1,7 +1,7 @@
 {
   "batch": "N002",
-  "stage": "ultra_locked",
-  "reason": "Independent audit of collected 4ae66b426845b04bb7a31f48782c3932db692fc1, MA-70\u201376. Seven reviewed_open, 187 full and 271 boundary scopes, 35 findings and 89 issues. No High findings viewed before this lock. Await remote verification before comparison in the same dispatch.",
+  "stage": "comparison_stop",
+  "reason": "N002 only, MA-70 through MA-76. Both reviews preserved and independently reconciled after remote Ultra lock. All seven reviewed_open. 189 full and 297 boundary scopes, 99 issues. Of 41 critical corrections, 13 were detected in both arms, 18 by Ultra alone, 3 by High alone and 7 in adjudication only. Partial misses are additional consequences in the ledger. High fails the critical-miss criterion. Ultra also missed critical decisions. Hold affected advice and stop for Alexei. No subsequent dispatch.",
   "required_models": {
     "collect": "Astra 6.3 High",
     "review": "Astra 6.3 High",
@@ -24,11 +24,10 @@
   "baseline_targets": 1549,
   "population_complete": false,
   "register_status": {
-    "reviewed_open": 25,
+    "reviewed_open": 32,
     "reserved": 13,
     "unassigned": 785,
-    "excluded": 1,
-    "submitted": 7
+    "excluded": 1
   },
   "next_dispatch": null,
   "configuration": "c6f26b13965158d9fa8b27b2732209e987dcffb2793d46db173dbfec4a131f7f",
@@ -36,8 +35,22 @@
   "snapshots": {
     "collection": "fc434354054fa80f3cf5b06e6c49e5e11fd88c130ceb2f324a0e1e7e920a7f3d",
     "high": "ee981da1d0879fabb3326bf332bf7fa2c9b5524f69a236971a2b487a4e7ab56a",
-    "ultra": "3c9de7106b5a0ee17e82c2fd00b16015390f844dff3ffb6300baae1ec5f03b74"
+    "ultra": "3c9de7106b5a0ee17e82c2fd00b16015390f844dff3ffb6300baae1ec5f03b74",
+    "final": "cfd12d8ee8c1e2916761de8c5408b09f138c8a06a04d8d4b5c1130f5889a2f36"
   },
-  "adjudication": {},
-  "data_sha256": "14c3e4c677e285c3eab201b3e9805a865c3b9b95fab91873b5d452cea743acbc"
+  "adjudication": {
+    "both.critical": 13,
+    "both.evidence": 1,
+    "common_miss.academic": 1,
+    "common_miss.critical": 7,
+    "common_miss.scope": 2,
+    "high.academic": 3,
+    "high.critical": 3,
+    "high.evidence": 3,
+    "high.scope": 1,
+    "ultra.academic": 2,
+    "ultra.critical": 18,
+    "ultra.evidence": 1
+  },
+  "data_sha256": "8ae66c8abe38fec281527db9ab38ccfb79db2316e2f119f118a66bc765b2d260"
 }
