@@ -24,10 +24,10 @@ def schema():
     for name,h in FIELDS.items():
         with (P/(name+'.csv')).open('x',newline='') as f:csv.writer(f,lineterminator='\n').writerow(h)
     (P/'logic.json').write_text('{}\n')
-def rows(name,folder=P):
+def rows(name,folder=P,extra=()):
     with (folder/(name+'.csv')).open(encoding='utf-8',newline='') as f:
         d=csv.DictReader(f)
-        check(d.fieldnames==FIELDS[name],'wrong header '+name)
+        check(d.fieldnames==FIELDS[name]+list(extra),'wrong header '+name)
         out=list(d)
     check(all(None not in x and None not in x.values() for x in out),'malformed '+name)
     return out
@@ -54,7 +54,7 @@ def validate_rules(routes,links,rules,logic):
     claims=[];ledger=[]
     for scope,keys in links.items():
         for key in sorted(keys):
-            r={k:v or None for k,v in (routes[scope]|rules[key]).items() if k not in ('scope','rule_id','depth','basis','restriction')}
+            r={k:v or None for k,v in (routes[scope]|rules[key]).items() if k not in ('scope','rule_id','depth','basis','restriction','preparation','planning_role','decision_effect')}
             if r['value'] is not None:
                 v=float(r['value']);check(math.isfinite(v),'invalid threshold')
                 r['value']=int(v) if v.is_integer() else v
@@ -70,7 +70,7 @@ def validate_rules(routes,links,rules,logic):
                     rule_digest=extract(r),retained_file=''))
     if claims:validate(claims,ledger,[],logic)
     else:check(not logic,'unlinked logic')
-def evaluate(d,roster,logic,stage,preview=False,topics_required=TOPICS):
+def evaluate(d,roster,logic,stage,preview=False,topics_required=TOPICS,university='Maastricht University'):
     check(stage in STAGES,'wrong stage')
     work=index(d['work'],'programme_id')
     routes=index(d['routes'],'scope')
@@ -96,7 +96,7 @@ def evaluate(d,roster,logic,stage,preview=False,topics_required=TOPICS):
         p=r['programme_id']
         required(r,'intake route_id route_name applicant_scope route_outcome basis')
         check(p in work and r['depth'] in ('full','boundary') and r['basis'] in evidence,'unlinked route')
-        check(r['rio_code']==roster[p]['rio_code'] and r['programme_name']==roster[p]['programme_name'] and r['university']=='Maastricht University','wrong registered identity')
+        check(r['rio_code']==roster[p]['rio_code'] and r['programme_name']==roster[p]['programme_name'] and r['university']==university,'wrong registered identity')
         if r['depth']=='boundary':required(r,'restriction')
         scopes[p].add(s);used[s].add(r['basis'])
     check(len({(v['programme_id'],v['route_id'],v['intake']) for v in routes.values()})==len(routes),'duplicate route')

@@ -1,6 +1,6 @@
 # Postgraduate planning at UCR
 
-14 December 2026 · The [academic replay](../research/masters-admissions/database/Academic_Audit.md) preserves MA-46–51. The [assignment](../research/masters-admissions/database/Phase_2_Assignment.md) and [Nash instructions](../research/masters-admissions/database/Nash.md) limit the next trial to MA-52–56. Collect academic eligibility, selection, English, academic evidence and progression only. Exclude fees, immigration and application administration even when consequential for attendance. Assess cost and quality before any expansion. Private inputs remain private.
+14 December 2026 · The [admissions replay](../research/masters-admissions/database/Planning_Audit.md) preserves MA-46–56. The [assignment](../research/masters-admissions/database/Phase_2_Assignment.md) and [Nash instructions](../research/masters-admissions/database/Nash.md) limit the next trial to Tilburg MA-57–61. Collect academic entry, selection, language and proof comprehensively for both master’s and preparatory routes. Summarise preparation and preserve exceptional onward gates. Exclude ordinary internal assessment and graduation rules. Exclude fees, immigration and application administration even when consequential for attendance. Assess cost and quality before any expansion. Private inputs remain private.
 
 The [original preparation brief](../research/masters-admissions/Collection_Preparation_Assignment.md) records Phase 1 scope. The [live checkpoint](../research/masters-admissions/database/handover.json) governs continuation. Keep structured facts and dated versions. Discard temporary copies of source documents after checking them. Follow [Master Specification §9](../docs/UCR_Pathways_Master_Specification.md#9-public-curation-and-privacy).
 
@@ -38,10 +38,10 @@ The pilot tested these 11 programmes. The following design records the original 
 | --- | --- | --- |
 | MA-04 | Erasmus University Rotterdam | Sociology |
 | MA-07 | Radboud University | Cognitive Neuroscience (research) |
-| MA-08 | Maastricht University | Psychology |
+| MA-08 | Tilburg University | Psychology |
 | MA-22 | University of Amsterdam | Media Studies (60 EC) |
 | MA-28 | Utrecht University | Social, Health and Organisational Psychology |
-| MA-32 | Maastricht University | International Business |
+| MA-32 | Tilburg University | International Business |
 | MA-41 | Erasmus University Rotterdam | Health Economics, Policy & Law |
 | MA-42 | Utrecht University | Human Geography |
 | MA-43 | Radboud University | Mathematics |

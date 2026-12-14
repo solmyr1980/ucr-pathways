@@ -40,6 +40,15 @@ The [working tables](Operations.md) separate a condition from its route assignme
 
 For current data use [the pilot tables](Operations.md). Each rule has one row in applications.csv, identifying its scopes and evidence. Use the tuple of commit, programme, route, intake and condition to reproduce a specific claim. A source change prompts a new check of linked scopes. The scope of a rule never expands automatically. Keep distinct triggers or exceptions on separate rows even if the basic test is the same.
 
-For nested expressions use [academic/logic.json](academic/logic.json) following the [historical examples](collection/logic.json). Bind a relation as `logic.json#name`. Include the programme, route and intake in scope. Use all, any, one, not or at_least and preserve unknown inputs. Recheck every alternative and threshold. Do not mix branches across routes.
+For nested expressions use [tilburg/logic.json](tilburg/logic.json) following the [historical examples](collection/logic.json). Bind a relation as `logic.json#name`. Include the programme, route and intake in scope. Use all, any, one, not or at_least and preserve unknown inputs. Recheck every alternative and threshold. Do not mix branches across routes.
 
 The [first trial](collection/requirements.xlsx), [original citations](collection/source_links.csv), [versions](collection/versions.csv), [captures](collection/captures.csv), [findings](collection/findings.csv) and [earlier observations](test/observations.csv) retain their dated keys. For MA-46 only, [the crosswalk](calibration/crosswalk.csv) links each original condition revision to its disposition and [questions](calibration/questions.csv) link to affected scopes and condition IDs.
+
+
+## Tilburg operational fields
+
+The 35-column expanded claim remains compatible with the earlier vocabulary. Three additional fields in the working tables determine depth and are covered by review fingerprints.
+
+- In routes.csv set `preparation` to `none`, `local` or `external`. Use the latter two even when a completed credential confers direct eligibility. Separate different providers when their decisions differ. A bridge cannot have none.
+- In rules.csv classify `planning_role` as `identity`, `entry`, `selection`, `evidence`, `outline` or `progression`. Use entry for admission to either level. Use outline only for informational summaries, without choice, pool or expression links. Use progression at stage remedy or progression for destination recognition, conditions and exceptions. Store actual entry minima and selection criteria outside the outline.
+- State the affected academic decision in `decision_effect`. For example, “Determines whether an LAS graduate may enter this preparation” or “A first-sitting pass is required for nomination to the partner”. For a summary identify the preparation it describes. Do not copy boilerplate.

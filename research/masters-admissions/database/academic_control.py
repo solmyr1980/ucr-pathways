@@ -148,15 +148,7 @@ def replay(export=None):
             check(truth(original,dict(values,sent=True))==truth(entry['expression'],values),'academic alternative changed')
         entry['purpose']='Academic proof only. Keep unresolved inputs unknown. Never infer admission.'
 
-    if export:
-        export.mkdir(exist_ok=True,parents=True)
-        with (export/'logic.json').open('x') as out:
-            json.dump(logic,out,indent=2,ensure_ascii=False)
-        for name,data in [('rules',output),('questions',questions),('routes',paths)]:
-            with (export/(name+'.csv')).open('x',newline='') as f:
-                w=csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n')
-                w.writeheader()
-                w.writerows(data)
+    return output,questions,paths,logic
 
 def audit(m,tests):
     if tests:
@@ -181,42 +173,3 @@ def audit(m,tests):
     check(digest(c.P)==frozen['data_sha256']=='ad8c283dba7aec8d8e916908de91e79c1d726c111fb8d507a0fdf5bce5a51b8c','historical pilot changed')
     c.evaluate({k:c.rows(k) for k in c.FIELDS},c.plan(base),json.loads((c.P/'logic.json').read_text()),'five_stop')
     return roster(base)
-
-def main(m):
-    if not __debug__: raise SystemExit('Run without -O')
-    ap=argparse.ArgumentParser()
-    ap.add_argument('--test',action='store_true')
-    ap.add_argument('--preview',action='store_true')
-    ap.add_argument('--export',type=m.Path)
-    ap.add_argument('--seal',choices=STAGES)
-    ap.add_argument('--reason',default='')
-    args=ap.parse_args()
-    plan=audit(m,args.test)
-    replay(args.export)
-    check({f.name for f in LIVE.iterdir()}=={k+'.csv' for k in c.FIELDS}|{'plan.csv','logic.json'},'unexpected trial files')
-    prev=json.loads(m.H.read_text())
-    stage=args.seal or prev['stage']
-    reason=args.reason if args.seal else prev['reason']
-    check(reason.strip(),'missing reason')
-    d={k:c.rows(k,LIVE) for k in c.FIELDS}
-    logic=json.loads((LIVE/'logic.json').read_text())
-    scope(d,logic)
-    if args.preview:
-        print(json.dumps(c.evaluate(d,plan,logic,'pause',True,TOPICS),indent=2))
-        return
-    c.evaluate(d,plan,logic,STAGES[stage],topics_required=TOPICS)
-    if args.seal:
-        allowed={'five_stop':['academic_ready'],'academic_ready':['academic_review','pause'],
-                 'academic_review':['academic_stop','pause'],'pause':['pause','academic_review','academic_stop']}
-        check(stage in allowed.get(prev['stage'],[]),'invalid stage transition')
-    result=dict(stage=stage,reason=reason,required_models=MODELS,baseline_groups=831,baseline_targets=1549,
-                population_complete=False,pilot_programmes=list(plan),pilot_status=dict(Counter(x['status'] for x in d['work'])),
-                pilot_unassigned=5-len(d['work']),pilot_questions=len(d['issues']),
-                next_dispatch={'academic_ready':'collect','academic_review':'review'}.get(stage),data_sha256=digest(LIVE))
-    if args.seal:
-        tmp=m.H.with_suffix('.tmp')
-        tmp.write_text(json.dumps(result,indent=2)+'\n')
-        tmp.replace(m.H)
-    else:
-        check(prev==result,'checkpoint mismatch')
-    print(json.dumps(result,indent=2))
