@@ -1,6 +1,6 @@
 # National admissions register and evidence
 
-14 December 2026 · [N001](N001/plan.csv) is reserved. Start only under [Nash’s instructions](../Nash.md). The national baseline contains 831 review groups, 1,549 investigation targets and 1,873 source rows. It remains subject to catalogue reconciliation. Ten assigned groups and 805 unassigned groups remain after the sixteen pilots. A reserved identity provides no admissions evidence.
+14 December 2026 · [N001](N001/plan.csv) is closed. The register covers 831 groups, 1,549 investigation targets and 1,873 source rows. Of 26 completed groups, 25 were independently reviewed with scoped uncertainties and one was excluded. Twenty groups are reserved in [three batches](Batches.md), leaving 785 unassigned. Only [N002](N002/Comparison.md) can launch under [Nash’s instructions](../Nash.md). Reconcile the catalogue during research.
 
 ## Reproduce the national view
 
@@ -38,4 +38,4 @@ Within a batch record one shared fact and enumerate every applicable scope with 
 
 For annual review start with the changed URL, cycle or issue trigger. Find all matching evidence versions, then follow provenance to rules and applications, holds and routes. Check inventory_evidence, route basis and the originating coverage tables as well. Review shared changes across every affected programme before regenerating receipts. Unchanged neighbouring decisions retain their own evidence. The national projection checks identifiers and source links. Human review still determines whether the official wording is exhaustive and whether a shared provision really applies.
 
-After N001 compare the cost per reviewed programme and full scope, shared effort, rework and changed planning conclusions. Record feasible checks left undone as incomplete. Stop for a decision on further batches. A single university cluster cannot establish national throughput.
+The [timing migration](Timing.md) preserves the signed December records. N002 snapshots are separate. The national view uses the submission until adjudication, then only final/. The signed High and Ultra evidence remains available for audit. No automatic continuation.

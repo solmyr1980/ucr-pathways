@@ -1,5 +1,4 @@
 """Read-only consolidation of reviewed cohorts and one authorised production roster."""
-import argparse
 import json
 from collections import Counter, defaultdict
 import planning as p
@@ -128,7 +127,7 @@ def historic(m,test):
     c.evaluate(data,plan,logic['57-61'],'five_stop',topics_required=p.TOPICS,university=p.UNI)
     return rules,questions,paths,trace,logic
 
-def build(history,data,live_logic):
+def build(history,data,live_logic,active=None):
     rules,questions,paths,trace,logic=history
     logic['N001']=live_logic
     tables=defaultdict(list)
@@ -138,8 +137,14 @@ def build(history,data,live_logic):
     decisions=c.index(read(ROOT/'decisions.csv'),'issue_id')
     readings=json.loads((ROOT/'readings.json').read_text())
     raw,apps,orig,source,bindings={},{},{},{},defaultdict(set)
-    for b,f in FOLDERS.items():
+    folders=dict(FOLDERS)
+    if active:
+        folders['N002']=ROOT/'N002'
+        logic['N002']=active[1]
+    for b,f in folders.items():
         def rows(k):
+            if b=='N002':
+                return active[0][k]
             return data[k] if b=='N001' else read(f/(k+'.csv'))
         raw[b]=c.index(rows('rules'),'rule_id')
         apps[b]=c.index(rows('applicability' if b=='46' else 'applications'),'rule_id')
@@ -152,7 +157,7 @@ def build(history,data,live_logic):
             orig[b]=c.index(rows('issues'),'issue_id')
             for e in rows('evidence'):
                 tables['evidence'].append(dict(e,evidence_id=b+'.'+e['evidence_id'],batch=b))
-        if b in ('57-61','N001'):
+        if b in ('57-61','N001','N002'):
             paths.extend(source[b].values())
             for key,x in raw[b].items():
                 rules.append(dict(x,batch=b,rule_id=b+'.'+key,source_ids=b+'.'+key,
@@ -161,7 +166,7 @@ def build(history,data,live_logic):
                 questions.append(dict(x,batch=b,anchors='|'.join(b+'.'+k for k in x['rule_ids'].split('|'))))
     for b,route_set in source.items():
         for s,x in route_set.items():
-            tables['routes'].append(dict(x,batch=b,scope=b+'.'+s,basis=b+'.'+x['basis'] if x.get('basis') else '',
+            tables['routes'].append(dict({k:v for k,v in x.items() if k in c.FIELDS['routes']+['preparation']},batch=b,scope=b+'.'+s,basis=b+'.'+x['basis'] if x.get('basis') else '',
                                          restriction=x.get('restriction',''),preparation=x.get('preparation','legacy')))
     check(len(paths)==len(tables['routes']),'lost scope')
     route_index=c.index(tables['routes'],'scope')
@@ -176,7 +181,7 @@ def build(history,data,live_logic):
         row['rule_id']=key
         for field in ('stage','relation','subject','planning_role','decision_effect'):
             row[field]=first.get(field,'') if 'summary-' not in key else ''
-        row['value_role']=x.get('value_role','') if b=='N001' else meanings.pop(key)['value_role'] if x['value'] else ''
+        row['value_role']=x.get('value_role','') if b.startswith('N') else meanings.pop(key)['value_role'] if x['value'] else ''
         value(row)
         tables['rules'].append(row)
         for s in sorted(c.ids(x['scopes'])):
@@ -203,8 +208,8 @@ def build(history,data,live_logic):
         check(len(keys)==1,'ambiguous original issue '+x['question'])
         ident=b+'.'+keys[0]
         v=orig[b][keys[0]]
-        tags=decisions.pop(ident) if b!='N001' else v
-        alt=readings.pop(ident,None) if b!='N001' else json.loads(v['readings']) if v['readings'] else None
+        tags=decisions.pop(ident) if not b.startswith('N') else v
+        alt=readings.pop(ident,None) if not b.startswith('N') else json.loads(v['readings']) if v['readings'] else None
         if alt:
             alt['facts']={k:b+'.'+z for k,z in alt['facts'].items()}
             if alt['scope']:
@@ -226,7 +231,7 @@ def build(history,data,live_logic):
     for name,key in [('rules','rule_id'),('issues','issue_id'),('evidence','evidence_id')]:
         c.index(tables[name],key)
     for name,count in dict(routes=554,rules=1516,applications=14789,issues=187).items():
-        check(sum(not x.get('scope',x.get('rule_id',x.get('issue_id'))).startswith('N001.') for x in tables[name])==count,name)
+        check(sum(not x.get('scope',x.get('rule_id',x.get('issue_id'))).startswith(('N001.','N002.')) for x in tables[name])==count,name)
     return tables,logic
 
 def legacy(tables):
@@ -250,7 +255,7 @@ def legacy(tables):
             row['evidence_ids']='|'.join(sorted(refs[row['original']]))
         check(row['evidence_ids'] and c.ids(row['evidence_ids'])<=catalogue.keys(),'missing citation '+row['original'])
         batch,key=row['original'].split('.',1)
-        if batch!='N001':
+        if not batch.startswith('N'):
             original=originals_by_batch[batch][key]
             check(sha(encode(original))==row['source_hash'],'source changed')
             urls={catalogue[k]['url'] for k in c.ids(row['evidence_ids'])}
@@ -333,64 +338,32 @@ def transition(prev,stage):
     check(stage in allowed.get(prior,[]),'invalid stage transition')
     return prior
 
-def main(m):
-    if not __debug__:
-        raise SystemExit('Run without -O')
-    ap=argparse.ArgumentParser()
-    ap.add_argument('--test',action='store_true')
-    ap.add_argument('--export',type=m.Path)
-    action=ap.add_mutually_exclusive_group()
-    action.add_argument('--preview',action='store_true')
-    action.add_argument('--seal',choices=STAGES)
-    ap.add_argument('--reason',default='')
-    args=ap.parse_args()
-    check({f.name for f in LIVE.iterdir()}=={k+'.csv' for k in c.FIELDS}|{'plan.csv','logic.json'},'unexpected batch file')
+def archive(m,test,active=None):
+    """Check the unchanged N001 export before adding any subsequent cohort."""
     plan=roster(m.cat.Baseline(),LIVE)
-    check(len(plan)==10,'ten required')
     d={k:c.rows(k,LIVE,EXTRA.get(k,())) for k in c.FIELDS}
     logic=json.loads((LIVE/'logic.json').read_text())
     guard(d,logic)
-    prev=json.loads(m.H.read_text())
-    stage=args.seal or prev['stage']
-    reason=args.reason if args.seal else prev['reason']
-    check(reason.strip(),'missing reason')
-    if args.seal:
-        prior=transition(prev,stage)
-    sig=c.evaluate(d,plan,logic,'pause' if args.preview else STAGES[stage],args.preview,p.TOPICS,p.UNI)
-    history=historic(m,args.test)
-    if args.test:
-        from copy import deepcopy
-        frozen=deepcopy(history)
-    tables,expressions=build(history,d,logic)
+    c.evaluate(d,plan,logic,'five_stop',False,p.TOPICS,p.UNI)
+    history=historic(m,test)
+    from copy import deepcopy
+    tables,expressions=build(deepcopy(history),d,logic)
     legacy(tables)
     audit=list(summary(tables))
     check(read(ROOT/'migration.csv')==[{k:str(v) for k,v in x.items()} for x in audit],'migration changed')
     pinned={f:sha((ROOT/f).read_bytes()) for f in ('values.csv','decisions.csv','readings.json','migration.csv','N001/plan.csv')}
     check(sha(encode(pinned))=='83edc9fe964a5b8e091453c1e554967afe310f134f89e8e7edb4ffa1b946ce75','changed migration or roster')
-    if args.test:
-        tests(tables,frozen)
-    if args.preview:
-        print(json.dumps(sig,indent=2))
-        return
-    result=dict(stage=stage,reason=reason,required_models=p.MODELS,baseline_groups=831,baseline_targets=1549,
-                population_complete=False,batch='N001',programme_ids=list(plan),
-                register_status=dict(Counter(x['status'] for x in tables['register'])),
-                batch_status=dict(Counter(x['status'] for x in d['work'])),batch_questions=len(d['issues']),
-                next_dispatch={'production_ready':'collect','production_review':'review'}.get(stage),
-                data_sha256=sha(encode([pinned,p.digest(LIVE),tables,expressions])))
-    if stage=='pause':
-        result['resume_from']=prior if args.seal else prev['resume_from']
-    if not args.seal:
-        check(prev==result,'checkpoint mismatch')
-    if args.export:
-        args.export.mkdir(parents=True,exist_ok=False)
-        for k,rows in tables.items():
-            dest=args.export/(k+'.csv')
-            p.write(dest,rows)
-            check(read(dest)==rows,'round trip '+k)
-        (args.export/'logic.json').write_text(json.dumps(expressions,indent=2,ensure_ascii=False)+'\n')
-    if args.seal:
-        tmp=m.H.with_suffix('.tmp')
-        tmp.write_text(json.dumps(result,indent=2)+'\n')
-        tmp.replace(m.H)
-    print(json.dumps(result,indent=2))
+    digest=sha(encode([pinned,p.digest(LIVE),tables,expressions]))
+    check(digest==json.loads((HERE/'N001-stop.json').read_text())['data_sha256']==
+          '243ddecf67621ef4b972c0e98aa90395799f98e6c7f62c9a43501610b0ece946','N001 replay changed')
+    if test:
+        tests(tables,history)
+    if active:
+        combined,expressions=build(history,d,logic,active)
+        legacy(combined)
+        for key,rows in tables.items():
+            check([x for x in combined[key] if x.get('batch')!='N002' and
+                   not any(x.get(k,'').startswith('N002.') for k in ('scope','rule_id','issue_id'))]==rows,
+                   'historical rows changed '+key)
+        tables=combined
+    return tables,expressions,digest

@@ -1,54 +1,23 @@
-# Phase 2 · Tilburg production batch N001
+# Phase 2 · N002 matched review
 
-14 December 2026 · Run only the two confirmed sessions in [Nash.md](Nash.md) on explicit launch. The four pilots are closed. No eleventh target, national expansion, UCR equivalences, personal data, applicant assessment, deployment or institutional contact.
+14 December 2026 · Only the seven Tilburg groups MA-70–76 in [the plan](production/N002/plan.csv) are in scope. Estimated 102 full routes. Complete the actual inventory regardless of estimate. Do not start [deferred batches](production/Batches.md), classify UCR courses, assess applicants, contact institutions, use private material or deploy anything.
 
-## Start from GitHub
+## Before each dispatch
 
-Use a fresh complete checkout of [main](https://github.com/solmyr1980/ucr-pathways) at the verified SHA. Read [root rules](../../../AGENTS.md), [database rules](AGENTS.md), [roadmap](../../../future/postgraduate-planning.md), [protocol](Protocol.md), [dictionary](Dictionary.md), [operating procedure](Operations.md), [national data guide](production/README.md), [plan](production/N001/plan.csv) and [handover](handover.json). No project files or private inputs are needed.
+Use a fresh complete checkout of [main](https://github.com/solmyr1980/ucr-pathways) at the verified SHA. Read [root rules](../../../AGENTS.md), [database rules](AGENTS.md), [roadmap](../../../future/postgraduate-planning.md), [protocol](Protocol.md), [dictionary](Dictionary.md), [operating procedure](Operations.md), [national guide](production/README.md), [comparison](production/N002/Comparison.md), [Nash instructions](Nash.md) and [handover](handover.json). No other input is needed.
 
-Run from repository root with Python 3.10+ and openpyxl.
-
-```sh
-cd research/masters-admissions/database
-python -B manage.py --test
-```
-
-Check stage, expected hash and targets against the dispatch. Pause on mismatch. Use only structured public facts, URLs and locators. Do not retain source files. Edit only the nine operational CSVs under production/N001/, production/N001/logic.json and handover.json. Preserve the plan, historical cohorts, mapping and tests.
-
-## Fixed roster
-
-These ten Tilburg groups each have one baseline listing and one source row. Their registered names suggest opportunities to share research on economics and business admissions. Confirm the responsible faculty and exceptions separately. The [plan](production/N001/plan.csv) pins every key. Reuse MA-09 and MA-31 as identities only. Earlier illustrative assessments cannot establish a current requirement.
-
-| ID | Registered title | RIO |
-| --- | --- | --- |
-| MA-62 | Information Management | 60055 |
-| MA-63 | Econometrics and Mathematical Economics | 60056 |
-| MA-64 | Quantitative Finance and Actuarial Science | 60058 |
-| MA-31 | Marketing Management | 60063 |
-| MA-65 | Marketing Analytics | 60064 |
-| MA-66 | Strategic Management | 60066 |
-| MA-67 | Supply Chain Management | 60093 |
-| MA-68 | International Management | 60407 |
-| MA-69 | Research Master in Economics (research) | 60909 |
-| MA-09 | Economics | 66401 |
-
-Do not substitute programmes. Record potential additions and mergers in catalogue_result with a public source, stable identifiers and a follow-up. Count only the assigned groups. Distinguish shared findings from repeated applications. Check that the assumptions behind every number, alternative, scope and exception survive the offline reconstruction. State which specific decisions remain open and which preparation advice survives.
+From research/masters-admissions/database run `python -B manage.py --test` with Python 3.10+ and openpyxl. Confirm model, stage, digest and roster. Stop on mismatch. Use parallel roles with disjoint scratch files and one coordinator. Assign shared checks and programme owners, record inspection purposes and time, and use the same search depth for both reviews. Use public structured facts and source pointers only.
 
 ## Dispatch 1 · Astra 6.3 High
 
-Start at production_ready. Assign one owner per target in parallel waves as capacity permits and a coordinator for shared research, merging and publication. Use disjoint scratch files. Record start times and source inspections as work proceeds.
+Begin at comparison_ready. Reconcile all seven rows and listings in both directions. Check responsible faculty, aliases, sites, titles, languages, partners, tracks, actual starts, closures and exceptions. Record other leads without pursuing them. For Dutch WO LAS graduates prioritise September 2027. Follow all plausible academic paths, including preparatory entry and onward gates. Check formal degree or major restrictions, subject-credit requirements, methods, selection, evidence and language. Distinguish any professional recognition rules from academic admission.
 
-1. Reconcile all ten register rows and ten listings in both directions against current official detail pages. Preserve aliases, modes, sites, partners, tracks, changed titles, relevant intakes, closures and unexplained differences. Record wider leads without pursuing them.
-2. Prioritise a Dutch WO UCR LAS graduate seeking September 2027 entry. Check every plausible academic route, preparatory path and progression decision. Apply the eight topics and boundary rules in the protocol. Preserve the university's own terminology. Apply the stopping rule in [Protocol](Protocol.md) on every path. Record complete admission criteria at both levels, a short programme outline and any exceptional progression conditions. Skip internal assessment, ordinary graduation and administration.
-3. Independently inspect both languages where available, including linked forms, exceptions, tables and regulations. Check common evidence once per version and applicability locally. Reuse earlier facts only after verifying content, scope, effective cycle and destination. Compare all relevant cells, axes and notes before reusing a grid.
-4. Reconstruct a qualifying example, near miss, exception and unresolved case offline. Resolve missing accessible evidence. Link remaining academic uncertainty to affected decisions. Measure shared and local effort, seal production_review, validate, publish and verify. Stop without self-review.
+Check Dutch and English evidence, operative regulations, matrices, forms and references. Verify common evidence once per version and applicability locally. Reuse prior facts only after checking for changes. Preserve numerical meanings, rival interpretations, effective cycles, separate preparation and destination dates, duration and conditional completion. Summarise preparation and omit internal assessment, ordinary graduation and administration. Reconstruct a qualifying example, near miss, exception and unresolved case offline. Resolve feasible gaps. Seal collected, validate, publish, verify and stop.
 
-## Dispatch 2 · Astra 6.3 Ultra
+## Dispatches 2 and 3 · High review and Ultra audit
 
-Start only after Dispatch 1 ends and its remote checkpoint and report agree. Use fresh independent reviewers. Before opening sources, reconstruct the four cases. Then enumerate routes independently from official sources, verify shared material once and compare every local application. Check the Dutch and English lists, progression from each preparation, course prerequisites versus recommendations, language waivers, score matrices, Board exceptions and future-year uncertainty. Apply the same stopping rule as collection. Reject routine assessment research and administrative material. Independently check any material ambiguous entry barrier, including those mentioned inside a curriculum.
+Use independent teams. Follow [the fixed protocol](production/N002/Comparison.md) and [checkpoint commands](Operations.md). Both teams start with the unchanged collected submission. Reconstruct the four cases offline, independently enumerate official routes and check each application, timing claim, missing condition and exception. Apply identical academic boundaries. Record one underlying finding once, link every affected programme and have a second person or independent role check amendments. Document residual holds precisely. Mark missing feasible checks or unchecked changes incomplete.
 
-Preserve the submission commit. Trace every correction to its prior claim and source. Have someone independent check additions and changed interpretations. Record correction counts and affected advice under [Operations](Operations.md). Mark unperformed checks or unchecked changes incomplete. A documented academic uncertainty can be reviewed_open. Hold the affected advice. Seal production_stop with actual limitations, run the full tests, publish, verify and stop. An incomplete case never authorises expansion.
+Dispatch 2 seals high_locked and stops. Dispatch 3 first seals and publishes ultra_locked. Verify it remotely before inspecting High findings. Then reconcile and independently verify the union in final/ in the same dispatch. Preserve every snapshot. Seal comparison_stop, run full tests, publish, verify and stop.
 
-## Report
-
-Provide commit, stage, digest, validation, model confirmation and dispositions. Compare with [the pilot migration](production/migration.csv) and [Tilburg measurements](tilburg/metrics.csv). Report distinct academic rules, applications, academic questions, named exceptions, consequential omissions before review, evidence-only changes, scope removals and residual risks. Avoid counting a common error repeatedly in batch totals. Report shared, local and wall minutes, inspections, reuse, rework and any observed allowance changes with measurement limits. If measured, divide total cost including review by reviewed programmes and report groups, listings and scopes. Keep incomplete cases visible. Stop after the two sessions. No additional group is authorised.
+Report checkpoint links, hashes, dispositions, confirmed findings and misses in both directions, common misses, actual changes to advice, open decisions, model settings and measurements prescribed in the comparison. State whether the decision criteria were met. Never promote a model or release a later batch automatically.

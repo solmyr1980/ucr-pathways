@@ -54,7 +54,7 @@ def validate_rules(routes,links,rules,logic):
     claims=[];ledger=[]
     for scope,keys in links.items():
         for key in sorted(keys):
-            r={k:v or None for k,v in (routes[scope]|rules[key]).items() if k not in ('scope','rule_id','depth','basis','restriction','preparation','planning_role','decision_effect','value_role')}
+            r={k:v or None for k,v in (routes[scope]|rules[key]).items() if k not in ('scope','rule_id','depth','basis','restriction','preparation','planning_role','decision_effect','value_role','original_event','preparation_start','master_entry','duration','timing_rules','qualification')}
             if r['value'] is not None:
                 v=float(r['value']);check(math.isfinite(v),'invalid threshold')
                 r['value']=int(v) if v.is_integer() else v

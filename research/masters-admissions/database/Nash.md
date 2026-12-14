@@ -1,35 +1,32 @@
-# Nash · Tilburg production batch N001
+# Nash · N002 only
 
-Only launch on explicit instruction from Alexei. Use [the assignment](https://github.com/solmyr1980/ucr-pathways/blob/main/research/masters-admissions/database/Phase_2_Assignment.md), [plan](production/N001/plan.csv) and [handover](handover.json) on verified main. All sixteen pilot targets are complete or excluded. N001 is the only authorised roster after explicit launch. No earlier authority carries over. No private input or project context is needed.
+Launch only on Alexei’s explicit instruction. Use the [assignment](Phase_2_Assignment.md), [plan](production/N002/plan.csv), [comparison protocol](production/N002/Comparison.md) and [handover](handover.json) on verified GitHub main. No private inputs or project context. Stop after this comparison, including if incomplete. No N003 or N004.
 
-| Stage | Permitted action | Required setting |
-| --- | --- | --- |
-| production_ready | Launch one collection session for the ten groups in N001 | Astra 6.3 High |
-| production_review | After verified collection and final report, launch one independent review session | Astra 6.3 Ultra |
-| production_stop | Report and stop, including when incomplete | None |
-| pause, mismatch or failed launch | Preserve last verified checkpoint and report blocker | None |
+| Dispatch | Expected stage | Required Work setting | Required published result |
+| --- | --- | --- | --- |
+| 1 · Collect MA-70–76 | comparison_ready | Astra 6.3 High | collected |
+| 2 · Independently review collection | collected | Astra 6.3 High | high_locked |
+| 3 · Independently audit the original collection, then reconcile | high_locked | Astra 6.3 Ultra | ultra_locked followed by comparison_stop in the same session |
 
-Confirm model and reasoning level in the launcher before each start and verify at launch. Keep speed at Standard where selectable. Record settings, start and finish times, and weekly allowance just before and after each session if visible. Do not infer the selected model from a prompt or handover. If unavailable, unconfirmed or wrong, stop and report. Never substitute, silently relaunch, schedule repeats or overlap sessions. Maximum two launches for this instruction.
+Use exactly three sequential launches at most. Confirm model, reasoning level and Standard speed where selectable in the launcher before each start and verify at launch. Record settings, start and finish times and visible account allowance before and after each session. Never infer settings from instructions. Stop on missing confirmation, wrong model, pause, mismatch, failed tests, incomplete handover or publication failure. No substitutes, overlaps, automatic repeats or fourth launch.
 
-Wait for the collection session to finish. Verify its final report, successful tests, remote SHA, digest, ten IDs and next stage before starting review. Ignore intermediate commits. If main advanced, check that governing files and checkpoint contents agree before proceeding. Pause on conflict, failed publication or absent verification. Confirm the final review checkpoint the same way.
+Wait for the previous session to finish. Verify its final report, stage, all seven IDs, successful tests, remote SHA and data_sha256 before each new launch. Keep the **collected** commit and digest for both reviews. If main advanced verify governing files, frozen snapshots and handover unchanged. Pass only identifiers and operating instructions to dispatch 3. Withhold review findings, even examples, until Ultra has published its independent snapshot. The coordinator can verify the handover while keeping reviewers on the original submission. The ultra_locked checkpoint never triggers a launch.
 
 ## Work message
 
-Replace every bracketed value with the observed value.
+Replace brackets with observed values. Omit the submission reference during collection.
 
 ```text
-Dispatch [1 collect OR 2 independently review and stop]. Only the ten groups in N001.
-Confirmed Work setting [Astra 6.3 High for 1 OR Astra 6.3 Ultra for 2].
-Verified main [full SHA]. Expected stage [stage]. Expected data_sha256 [digest].
-Execute only this dispatch using the GitHub assignment
+Dispatch [number and action from table] for N002 only, MA-70 through MA-76.
+Confirmed Work setting [exact model and level]. Verified main [full SHA].
+Expected [stage] and data_sha256 [digest].
+Original collected submission [SHA and digest for dispatches 2 and 3].
+Follow the assignment and matched review protocol at
 https://github.com/solmyr1980/ucr-pathways/blob/main/research/masters-admissions/database/Phase_2_Assignment.md
-Verify the checkpoint before research. Use parallel agents on disjoint work.
-Check academic entry to both the master’s and each plausible preparation in full.
-Summarise preparatory content. Preserve exceptional onward gates.
-Skip routine internal assessment, graduation rules and all administration.
-Record value roles, decision-specific holds and rival readings. Test them offline.
-Apply the same scope during review. Log source inspections by purpose.
-Record workload, validate, publish, verify and return the required report. Stop.
+Use disjoint parallel roles and preserve the sealed snapshots. For dispatch 3
+keep reviewers on the original collected submission until independent findings
+are locked and published. Then adjudicate both reviews in this same session.
+Validate, publish, verify, report and stop. No other batch.
 ```
 
-Return both checkpoint links, launch confirmations, time and observed allowance readings. Report academic omissions, evidence corrections, exclusions, unresolved decisions and changes in actual advice separately. Distinguish shared findings from repeated applications. Account-wide readings are approximate. No automatic continuation, including another model test.
+Return four checkpoint links and verified digests, launch settings, measured costs, independent findings by impact and direction, adjudication, common misses, residual risks and the predeclared model recommendation. Distinguish shared findings from repeated applications. Flag any leakage or evidence changes. No further launch.
