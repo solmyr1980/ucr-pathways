@@ -1,5 +1,7 @@
 # Dutch master's admissions and UCR curriculum feasibility
 
+For current work open the [Phase 2 assignment](database/Phase_2_Assignment.md), [handover](database/handover.json) and [Nash instructions](database/Nash.md). The following 40-programme research pilot is historical. Keep its illustrative curriculum assessments separate from collection.
+
 This research pilot examines whether official Dutch WO master's admissions requirements can be collected systematically and used to plan undergraduate preparation at University College Roosevelt. It is separate from Pathways production. It covers 40 master's programmes and six worked curricula, with admissions evidence checked on 7 November 2026.
 
 | File | Contents |

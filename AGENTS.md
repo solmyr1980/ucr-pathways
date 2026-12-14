@@ -1,5 +1,9 @@
 # Repository operating rules
 
+## Public repository boundary
+
+Follow [Master Specification §9](docs/UCR_Pathways_Master_Specification.md#9-public-curation-and-privacy). Use this repository by default for authorised public work. Never publish graduate data, including completed tracks or courses, individual student interests, personal records, confidential material, private links, credentials, or restricted third-party material. Inspect files and generated results before staging. Keep admissions evidence to structured public facts and citations. Never commit university page or document copies.
+
 ## GitHub destination and branch policy
 
 - The canonical repository is `solmyr1980/ucr-pathways`.
@@ -24,7 +28,7 @@ When Alexei shares a prospective student's interests and asks which printed prog
 
 ## Master's admissions database
 
-- Before working on the master's admissions database, read [the subproject instructions](research/masters-admissions/database/AGENTS.md). Keep admissions collection in that directory. Linking admissions to curricula, counselor comparisons or student records is a separate phase.
+- Before working on the master's admissions database, read [the subproject instructions](research/masters-admissions/database/AGENTS.md). Follow the [Phase 2 assignment](research/masters-admissions/database/Phase_2_Assignment.md) and its authorisation limits. Keep admissions collection in that directory. Linking admissions to curricula, counselor comparisons or student records is a separate phase.
 
 ## Validation
 

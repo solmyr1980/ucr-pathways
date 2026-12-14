@@ -1,0 +1,151 @@
+{
+  "CNS": {
+    "scope": "MA-07/dutch-wo-track/2027-09",
+    "purpose": "Subject gate only",
+    "expression": {
+      "any": [
+        {
+          "all": [
+            "biophysics",
+            "neuroscience"
+          ]
+        },
+        {
+          "all": [
+            "psychonomics",
+            "design-statistics"
+          ]
+        }
+      ]
+    }
+  },
+  "IB-test": {
+    "scope": "MA-32/general-dutch-wo/2027-09",
+    "purpose": "Academic capability evidence only. Portfolio requires individual review. Old scores remain unresolved for use.",
+    "expression": {
+      "any": [
+        "portfolio",
+        {
+          "all": [
+            "test-dispatch",
+            {
+              "any": [
+                "gmat-new-total",
+                {
+                  "all": [
+                    "gmat-old-total",
+                    "gmat-old-writing",
+                    "old-gmat-validity"
+                  ]
+                },
+                {
+                  "all": [
+                    "gre-reasoning",
+                    "gre-writing"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "IB-bridge": {
+    "scope": "MA-32/um-ib-premaster/unstated",
+    "purpose": "Dossier branches in mixed-cycle source. Reconstruct only. No current entitlement.",
+    "anchor": "gpa-dossier",
+    "facts": {
+      "common": "Shared bridge dossier complete",
+      "high": "GPA ≥7.0",
+      "statement": "GPA statement",
+      "low": "GPA <7.0",
+      "new": "Current GMAT ≥515",
+      "old": "Old GMAT ≥550 and valid",
+      "reason": "Sufficient matrix score",
+      "writing": "GRE writing ≥3.5"
+    },
+    "expression": {
+      "all": [
+        "common",
+        {
+          "one": [
+            {
+              "all": [
+                "high",
+                "statement"
+              ]
+            },
+            {
+              "all": [
+                "low",
+                {
+                  "any": [
+                    "new",
+                    "old",
+                    {
+                      "all": [
+                        "reason",
+                        "writing"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "Tilburg": {
+    "scope": "MA-45/*/unstated",
+    "purpose": "Does the early date apply? Choose the autumn or winter row separately.",
+    "anchor": "permit-deadline",
+    "facts": {
+      "nonEEA": "Non-EEA nationality",
+      "dutch": "Dutch degree",
+      "lawful": "Legal residence in NL at start"
+    },
+    "expression": {
+      "all": [
+        "nonEEA",
+        "dutch",
+        {
+          "not": "lawful"
+        }
+      ]
+    }
+  },
+  "UCR": {
+    "scope": "MA-28/named-ucr/unstated",
+    "purpose": "Named preparation. Count and credit wording must be considered together. No automatic equivalence.",
+    "expression": {
+      "all": [
+        "ucr-degree",
+        "advanced",
+        "advanced-count"
+      ]
+    }
+  },
+  "media": {
+    "scope": "MA-22/subject-credit/2027-09",
+    "purpose": "One media pool. The cap limits counted introductory credits. No source rule here defines an entire UCR course as introductory.",
+    "expression": {
+      "all": [
+        "subject-credits",
+        "introductory-cap"
+      ]
+    }
+  },
+  "proofs": {
+    "scope": "MA-43/related-mathematics/2027-09",
+    "purpose": "The 9 EC proof component sits within 18 EC calculus and analysis.",
+    "expression": {
+      "all": [
+        "calculus-analysis",
+        "rigorous-analysis"
+      ]
+    }
+  }
+}

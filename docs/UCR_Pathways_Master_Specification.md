@@ -385,6 +385,20 @@ Publication remains human-controlled unless a later decision explicitly changes 
 
 # 9. Public curation and privacy
 
+## 9.1 Repository boundary · 14 December 2026
+
+Use the existing public repository by default for approved project work, including instructions, reusable code, structured public facts, sources and quality checks. Publication to GitHub does not grant permission to publish a case in an application, on the website or on social media.
+
+Keep these materials out of GitHub, including history, issues, logs, test fixtures and generated files.
+
+- All real student and prospective student interests, interpretations and records. Keep the **entire graduate dataset** private, including completed tracks, individual courses, curricula, destinations and linkages. Removing names or replacing identifiers does not release any part of these records.
+- Confidential institutional material and unapproved internal analyses. Project uploads remain private unless specifically cleared for a public purpose. Prefer independently reproducible public inputs.
+- Credentials, private access links and mappings, personal contact data, and third-party material unsuitable for redistribution.
+
+For admissions, publish only structured facts from public sources, concise factual paraphrases, public URLs, precise locators, version history and review metadata. Do not retain copies of university pages, PDFs, screenshots or attachments in the repository. If a necessary detail cannot be represented safely, record the gap and its effect without disclosing the material.
+
+## 9.2 Publication of examples
+
 Neither the student app nor the counselor app automatically publishes a case.
 
 A comparison becomes public only after substantive human review, explicit approval for public use, and creation of a publication-safe record conforming to the current repository contract.

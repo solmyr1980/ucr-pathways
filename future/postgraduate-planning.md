@@ -1,6 +1,8 @@
 # Postgraduate planning at UCR
 
-14 December 2026 · The private end-to-end pilot is complete. The next task is [Phase 1 — prepare admissions collection](../research/masters-admissions/Collection_Preparation_Assignment.md). The pilot and its results remain private.
+14 December 2026 · Phase 1 is complete. The evidence and independent review method is approved. The [Phase 2 assignment](../research/masters-admissions/database/Phase_2_Assignment.md) and [Nash instructions](../research/masters-admissions/database/Nash.md) are ready. Start the two-session operational trial only when explicitly commissioned. Obtain separate authorisation after the trial before scaling. The original end-to-end planner and personal inputs remain private. The public workflow uses only GitHub and official public sources.
+
+The [original preparation brief](../research/masters-admissions/Collection_Preparation_Assignment.md) records Phase 1 scope. The [live checkpoint](../research/masters-admissions/database/handover.json) governs continuation. Keep structured facts and dated versions. Discard temporary copies of source documents after checking them. Follow [Master Specification §9](../docs/UCR_Pathways_Master_Specification.md#9-public-curation-and-privacy).
 
 The central question is how much freedom students can exercise in designing their degree while keeping postgraduate options open. The project would help students choose courses, give advisers evidence for moderation meetings and help cluster teams decide where curriculum development would make the greatest difference.
 
@@ -80,4 +82,4 @@ Test credit thresholds, alternative routes, duplicate counting, changes in cours
 
 Use the 21 August 2026 DUO/RIO higher education export as the frozen population baseline for publicly funded current and planned Dutch research-university master’s programmes. Reconcile registered programmes and variants with university offerings. Priorities may determine batch order. Coverage extends to the full agreed population. Add multi-destination planning, then compare curriculum interventions. Test whether apparent gains survive conservative credit assumptions.
 
-Keep the student interface deterministic. Record dependencies between rules, course evidence and results. Recheck official sources annually and reassess affected plans whenever requirements or the course workbook change. Withhold outdated conclusions pending review. Seek separate approval before public release or external correspondence.
+Keep the student interface deterministic. Record dependencies between rules, course evidence and results. Recheck official sources annually and reassess affected plans whenever requirements or the course workbook change. Withhold outdated conclusions pending review. Public Phase 2 research records follow the approved repository boundary. Seek separate approval for application releases, internal analyses or external correspondence.

@@ -4,13 +4,13 @@
 
 Build an admissions database for Dutch research-university master's programmes. Start with programme identity from DUO/RIO and verify the programme, specialisation, applicant category and intake against the university's own admissions information. Record published admissions rules and their sources. Keep admissions research and its outputs in `research/masters-admissions/database/`.
 
-The existing files one directory up are pilot evidence. Use them as a starting point and preserve their history. The production workbook is `master_admission_requirements.xlsx` in this directory. Use one plain worksheet, `admission_requirements`, with one row per admission condition. Repeat programme and route information on each row. Keep the workbook flat, with one header row and no merged cells, formatting, formulas or cross-sheet references.
+The existing files one directory up are pilot evidence. Use them as a starting point and preserve their history. Preserve `master_admission_requirements.xlsx` as the original 298-row production snapshot. During Phase 2 work only in [collection/requirements.xlsx](collection/requirements.xlsx) and the companion tables listed in [the assignment](Phase_2_Assignment.md). It starts as a copy of [Admissions-Test.xlsx](Admissions-Test.xlsx). Its 416 candidates and 27 history rows are unapproved research records until independently checked for each scope. Keep the originals and frozen references unchanged. A future release needs a separate decision. Use one plain worksheet, `admission_requirements`, with one row per admission condition. Repeat programme and route information on each row. Keep the workbook flat, with one header row and no merged cells, formatting, formulas or cross-sheet references.
 
 Linking admissions to UCR courses or curricula, counselor comparisons and student records belongs to a later phase. Changes in this phase belong in this directory. Follow the root repository rules for work on `main` and publication.
 
 ## Workbook columns
 
-Use these columns in the order shown.
+Keep the original 28 columns first. Append the seven columns below in order. Follow [the dictionary](Dictionary.md) and [the first-visit protocol](Protocol.md). The [checkpoint procedure](Operations.md) governs acceptance and restart.
 
 | Column | What to enter |
 | --- | --- |
@@ -27,7 +27,7 @@ Use these columns in the order shown.
 | `condition_id` | Stable identifier within the programme, route and intake. |
 | `condition_type` | `required`, `selection`, `recommended`, `conditional_outcome` or `information`. |
 | `subject` | What the condition concerns, such as academic writing, statistics or English language proficiency. |
-| `operator` | `min`, `max`, `equal`, `approx` or `lookup` when applicable. |
+| `operator` | `min`, `max`, `equal`, `approx`, `stated`, `gt`, `lt` or `lookup` when applicable. |
 | `value` | Numeric threshold when published. Leave blank for rules without a numeric value or for an external lookup. |
 | `unit` | Unit of the threshold, such as `EC`, `GPA (1–10)` or `GMAT score`. |
 | `condition` | Short paraphrase of the rule, including any trigger, exception or outcome needed to interpret it. |
@@ -42,6 +42,13 @@ Use these columns in the order shown.
 | `supporting_source_url` | Second official source when it adds detail, qualifies the rule or conflicts with it. |
 | `supporting_source_section` | Location of the relevant material in that second source. |
 | `verified_on` | Date the sources for the row were checked, as `YYYY-MM-DD`. |
+| `revision` | Positive integer for this condition key. |
+| `row_state` | candidate or history. |
+| `evidence_state` | stated, explicit absence, silent, inaccessible, conflict or open. |
+| `cycle_basis` | What establishes this clause’s date or cycle. |
+| `stage` | entry, application, selection, enrolment, remedy or progression. |
+| `applies_if` | Additional applicant or event restriction. |
+| `relation` | Other condition, credit rule or named expression. |
 
 ## Recording rules
 
@@ -51,7 +58,7 @@ Use these columns in the order shown.
 - Keep recommendations, selection factors and conditional outcomes separate from minimum eligibility conditions. Use `approx` only when the university describes a figure as indicative or approximate. Record a published score matrix as a `lookup` and link to the exact table. Record any separate effect of a higher score on a `conditional_outcome` row.
 - Use `individual_review` when the university explicitly leaves a decision to its admissions committee. Use `not_published` when the relevant official information was found and gives no rule on the point being recorded. Use `unverified` when evidence is missing, inaccessible or conflicting. Identify the open point in `condition`.
 - Use programme-specific official sources and the applicable applicant category. Check formal regulations or linked checklists where they qualify the admissions page. Record the stated intake separately from the date checked. Preserve the applicable cycle and record any unresolved discrepancy. Keep earlier verified intake rows when the rules change for a new intake.
-- Capture source evidence at extraction. Preserve a dated factual extract or a checked transcription in `evidence/` when a linked table, named list, checklist, or complex clause cannot be reconstructed from the row. Record the official URL, locator, date checked, and applicable cycle when stated. Save only the relevant material. For a conflict, retain each source's position and its scope. For inaccessible material, identify the missing detail and mark it unresolved if it can affect the outcome. Preserve earlier evidence versions when a source changes.
+- Capture source evidence at extraction. Add dated structured facts in `collection/findings.csv` with links through `collection/captures.csv` when a linked table, named list, checklist, or complex clause cannot be reconstructed from the row. Record the official URL, locator, date checked, and applicable cycle when stated. Existing evidence notes remain historical. Never publish copied web pages, PDFs or forms. Use only public facts and short paraphrases. For a conflict, retain each source's position and its scope. For inaccessible material, identify the missing detail and mark it unresolved if it can affect the outcome. Preserve earlier evidence versions when a source changes.
 - For each programme, track and intake, review every route in the declared applicant scope against the official sources before marking collection complete. Check the prior qualification, academic conditions, accepted evidence, language, selection, deadlines, application or enrolment conditions, and any bridge. Capture the trigger and limits of each exception or remedy, including nonacademic restrictions. Keep AND/OR combinations explicit. Record how credit pools relate, including any published rules for overlapping or double-counted credits. Record silence on a consequential point without inferring a policy.
 - Reconcile reviewed programmes against the scoped programme list. Keep an explicit record of any route or consequential detail whose source cannot be verified. Use an information row for a gap where the source and the affected route can be identified. A deliberately selected test slice is partial coverage.
 - Before marking a production batch complete, have a second reviewer independently compare the workbook with the official admissions sources for the declared scope. Check for missing routes, conditions and exceptions. Correct omissions and record any points the reviewer cannot verify under the rules above.
