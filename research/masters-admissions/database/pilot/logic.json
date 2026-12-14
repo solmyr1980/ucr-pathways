@@ -1,1 +1,207 @@
-{}
+{
+  "WO-capabilities": {
+    "scope": "*/dutch-wo/2027-09",
+    "purpose": "Only the capability evidence gate. Unconfirmed portfolio authority, form, expiry or official dispatch must stay unknown. Never use this result alone to grant admission.",
+    "anchor": "portfolio",
+    "facts": {
+      "permitted": "The portfolio is permitted for the actual diploma and applicable intake, resolving portfolio-authority and portfolio-version.",
+      "dossier": "All required portfolio option clauses satisfied, including all three skills, example, caps and sole-authored English sample.",
+      "sent": "SBE receives the official test-centre report in time.",
+      "new": "GMAT Exam at least 515.",
+      "old": "Legacy total at least 550.",
+      "writing": "Legacy AWA at least 4.0.",
+      "valid": "Legacy score accepted despite the expiry issue.",
+      "grid": "C.gregrid plus or double plus.",
+      "greWriting": "GRE writing at least 3.5."
+    },
+    "expression": {
+      "any": [
+        {
+          "all": [
+            "permitted",
+            "dossier"
+          ]
+        },
+        {
+          "all": [
+            "sent",
+            {
+              "any": [
+                "new",
+                {
+                  "all": [
+                    "old",
+                    "writing",
+                    "valid"
+                  ]
+                },
+                {
+                  "all": [
+                    "grid",
+                    "greWriting"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "bridge-wo-proof": {
+    "scope": "*/bridge-wo/2027-02",
+    "purpose": "Score or GPA proof only. The transcript and other dossier items, including a motivation letter where applicable, are separate. Unknown grade equivalence remains unknown.",
+    "anchor": "br-proof",
+    "facts": {
+      "high": "GPA at least 7.00 on the applicable basis or accepted equivalent.",
+      "form": "Correct standard statement with required fields.",
+      "sent": "Official results received directly from test centre.",
+      "focus": "GMAT Exam at least 515.",
+      "old": "Legacy total at least 550.",
+      "writing": "Legacy AWA at least 4.0.",
+      "valid": "Accepted legacy validity, subject to br-old-valid.",
+      "grid": "C.gregrid plus or double plus, no automatic pre-master entry.",
+      "greWriting": "GRE writing at least 3.5."
+    },
+    "expression": {
+      "one": [
+        {
+          "all": [
+            "high",
+            "form"
+          ]
+        },
+        {
+          "all": [
+            {
+              "not": "high"
+            },
+            "sent",
+            {
+              "any": [
+                "focus",
+                {
+                  "all": [
+                    "old",
+                    "writing",
+                    "valid"
+                  ]
+                },
+                {
+                  "all": [
+                    "grid",
+                    "greWriting"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "bridge-wo-eco-proof": {
+    "scope": "MA-51/bridge-wo-eco/2027-02",
+    "purpose": "Score or GPA proof only. The transcript and other dossier items, including a motivation letter where applicable, are separate. Unknown grade equivalence remains unknown.",
+    "anchor": "br-proof",
+    "facts": {
+      "high": "GPA at least 7.00 on the applicable basis or accepted equivalent.",
+      "form": "Correct standard statement with required fields.",
+      "sent": "Official results received directly from test centre.",
+      "focus": "GMAT Exam at least 515.",
+      "old": "Legacy total at least 550.",
+      "writing": "Legacy AWA at least 4.0.",
+      "valid": "Accepted legacy validity, subject to br-old-valid.",
+      "grid": "C.gregrid plus or double plus, no automatic pre-master entry.",
+      "greWriting": "GRE writing at least 3.5."
+    },
+    "expression": {
+      "one": [
+        {
+          "all": [
+            "high",
+            "form"
+          ]
+        },
+        {
+          "all": [
+            {
+              "not": "high"
+            },
+            "sent",
+            {
+              "any": [
+                "focus",
+                {
+                  "all": [
+                    "old",
+                    "writing",
+                    "valid"
+                  ]
+                },
+                {
+                  "all": [
+                    "grid",
+                    "greWriting"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "bridge-wo-fin-proof": {
+    "scope": "MA-51/bridge-wo-fin/2027-02",
+    "purpose": "Score or GPA proof only. The transcript and other dossier items, including a motivation letter where applicable, are separate. Unknown grade equivalence remains unknown.",
+    "anchor": "br-proof",
+    "facts": {
+      "high": "GPA at least 7.00 on the applicable basis or accepted equivalent.",
+      "form": "Correct standard statement with required fields.",
+      "sent": "Official results received directly from test centre.",
+      "focus": "GMAT Exam at least 515.",
+      "old": "Legacy total at least 550.",
+      "writing": "Legacy AWA at least 4.0.",
+      "valid": "Accepted legacy validity, subject to br-old-valid.",
+      "grid": "C.gregrid plus or double plus, no automatic pre-master entry.",
+      "greWriting": "GRE writing at least 3.5."
+    },
+    "expression": {
+      "one": [
+        {
+          "all": [
+            "high",
+            "form"
+          ]
+        },
+        {
+          "all": [
+            {
+              "not": "high"
+            },
+            "sent",
+            {
+              "any": [
+                "focus",
+                {
+                  "all": [
+                    "old",
+                    "writing",
+                    "valid"
+                  ]
+                },
+                {
+                  "all": [
+                    "grid",
+                    "greWriting"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
