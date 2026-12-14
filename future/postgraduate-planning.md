@@ -1,8 +1,17 @@
 # Postgraduate planning at UCR
 
-14 December 2026 · Project plan for future reference. The proposed pilot is private. This document does not initiate implementation or authorize publication of results.
+14 December 2026 · The private end-to-end pilot is complete. The next task is [Phase 1 — prepare admissions collection](../research/masters-admissions/Collection_Preparation_Assignment.md). The pilot and its results remain private.
 
 The central question is how much freedom students can exercise in designing their degree while keeping postgraduate options open. The project would help students choose courses, give advisers evidence for moderation meetings and help cluster teams decide where curriculum development would make the greatest difference.
+
+## Agreed sequence for expansion
+
+1. **Prepare collection.** Audit the schema and research protocol, reconcile the existing DUO/RIO population and build a reproducible register of investigations. Test the method on the existing evidence.
+2. **Collect admission requirements.** Cover the full agreed population in resumable batches. Record what each university requires for every relevant route, preserving its own terminology, qualifications and sources. Maintain explicit records of unresolved cases.
+3. **Classify and interpret.** Only after collection is complete across the population, use the full evidence to develop reusable academic categories and propose UCR course equivalences. Bring recurring decisions to Alexei with their frequency, consequences and university-specific exceptions. Keep these decisions separate from the published rules.
+4. **Develop applications.** Rebuild the planner, advising tools and institutional simulations from versioned inputs. A change to a UCR mapping should trigger recalculation without repeating source research unless the evidence has changed or is incomplete.
+
+For this exercise assume continuity of UCR psychology courses across curriculum renewal, including title and code changes. Preserve historical course names in the university evidence. This UCR working assumption does not establish a university's recognition of a major, thesis or individual course. Questions about Utrecht equivalents, Maastricht writing credits and Amsterdam course classifications can wait until interpretation. Collect the universities' actual rules and uncertainties now.
 
 ## Three uses
 
@@ -19,9 +28,9 @@ The central question is how much freedom students can exercise in designing thei
 - The [exploratory review](../research/masters-admissions/EXPANSION_REVIEW.md) examined 40 programmes. The [structured database](../research/masters-admissions/database/master_admission_requirements.xlsx) contains 298 condition rows for 11 programme identifiers at the date of this plan. Keep published requirements separate from UCR's interpretation, following the [database instructions](../research/masters-admissions/database/AGENTS.md).
 - Use the [enriched course workbook](../data/reference/ucr_courses_enriched.xlsx) from current main as the sole UCR course reference. Verify it opens and record its version. Apply the [Master Specification](../docs/UCR_Pathways_Master_Specification.md) and [Production Instructions](../docs/UCR_Pathways_Production_Instructions.md) where applicable.
 
-## Private end-to-end pilot
+## Private end-to-end pilot · reference design
 
-Use the following fixed set before expanding the database. Preserve programme identifiers when names or requirements change.
+The pilot tested these 11 programmes. The following design records the original test scope. Its provisional mappings do not govern population-wide collection. Preserve programme identifiers when names or requirements change.
 
 | ID | University | Programme |
 | --- | --- | --- |
@@ -41,7 +50,7 @@ Use the following fixed set before expanding the database. Preserve programme id
 
 Start with a UCR graduate seeking direct entry with a Dutch research-university bachelor's degree. Check for UCR-specific provisions, specialisations and alternative routes. Report pre-master's routes separately. Verify university sources for September 2027 where available. Record source, intake, verification date and exact scope. Flag undated or conflicting evidence. A published cycle can illustrate preparation for a later cohort without predicting that cohort's requirements.
 
-Distinguish course requirements from degree designation, grades, thesis content, language, selection, documentation and deadlines. Do not assume that historical references to a UCR major or named courses transfer to the redesigned curriculum. Check this explicitly for MA-28.
+Distinguish course requirements from degree designation, grades, thesis content, language, selection, documentation and deadlines. For MA-28 retain the named UCR route separately from general assessment. Apply the psychology continuity assumption only in the interpretation layer.
 
 ### 2. Establish what counts
 
@@ -69,6 +78,6 @@ Test credit thresholds, alternative routes, duplicate counting, changes in cours
 
 ## Expansion and maintenance
 
-Review the pilot before scaling. If the evidence supports useful advice, prioritize 100–150 programmes using alumni destinations, coverage across clusters and strategic opportunities. Add multi-destination planning, then compare curriculum interventions. Test whether apparent gains survive conservative credit assumptions.
+Use the 21 August 2026 DUO/RIO higher education export as the frozen population baseline for publicly funded current and planned Dutch research-university master’s programmes. Reconcile registered programmes and variants with university offerings. Priorities may determine batch order. Coverage extends to the full agreed population. Add multi-destination planning, then compare curriculum interventions. Test whether apparent gains survive conservative credit assumptions.
 
 Keep the student interface deterministic. Record dependencies between rules, course evidence and results. Recheck official sources annually and reassess affected plans whenever requirements or the course workbook change. Withhold outdated conclusions pending review. Seek separate approval before public release or external correspondence.
