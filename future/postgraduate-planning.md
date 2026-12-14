@@ -1,0 +1,74 @@
+# Postgraduate planning at UCR
+
+14 December 2026 · Project plan for future reference. The proposed pilot is private. This document does not initiate implementation or authorize publication of results.
+
+The central question is how much freedom students can exercise in designing their degree while keeping postgraduate options open. The project would help students choose courses, give advisers evidence for moderation meetings and help cluster teams decide where curriculum development would make the greatest difference.
+
+## Three uses
+
+**Assess an existing curriculum.** In Degree Lab, a student opens a master's programme and sees which published conditions their 24 courses appear to cover. For each condition show the required and supported credits where applicable, the courses counted, any shortfall, the evidence still needed and a link to the university's rules. Keep historical alumni destinations in a separate section. An alumnus entering a programme establishes a precedent for further investigation. It cannot establish current eligibility.
+
+**Plan backwards from a destination.** A student selects a master's programme, identifies completed semesters and indicates subjects they want to retain. Offer a feasible six-semester plan where possible. Show the smallest changes needed to an existing plan, explain the trade-offs and identify which choices remain open. Later, allow students to explore several destinations together and identify choices that preserve multiple routes.
+
+**Evaluate the curriculum.** Compare feasible routes before and after adding, removing or rescheduling a course. Identify bottlenecks, essential courses, alternatives and the latest semester in which a student can change direction. Assess how these results vary by starting plan. Compare gains with demand and staff hours. A small, deliberately selected pilot cannot establish the proportion of all Dutch master's programmes accessible from UCR.
+
+## Starting evidence
+
+- The [Degree Lab planner](../pilot/degree-lab/model.md) constructs schedules from academic interests. Its existing rules for field credit serve a different purpose from external admissions rules.
+- The [alumni matching brief](../docs/Degree_Lab_Alumni_Matching_Assignment.md) describes the historical evidence. Preserve the principle that identical course sets produce the same academic assessment under the same admissions rules. Timing matters when proposing changes to an unfinished plan.
+- The [exploratory review](../research/masters-admissions/EXPANSION_REVIEW.md) examined 40 programmes. The [structured database](../research/masters-admissions/database/master_admission_requirements.xlsx) contains 298 condition rows for 11 programme identifiers at the date of this plan. Keep published requirements separate from UCR's interpretation, following the [database instructions](../research/masters-admissions/database/AGENTS.md).
+- Use the [enriched course workbook](../data/reference/ucr_courses_enriched.xlsx) from current main as the sole UCR course reference. Verify it opens and record its version. Apply the [Master Specification](../docs/UCR_Pathways_Master_Specification.md) and [Production Instructions](../docs/UCR_Pathways_Production_Instructions.md) where applicable.
+
+## Private end-to-end pilot
+
+Use the following fixed set before expanding the database. Preserve programme identifiers when names or requirements change.
+
+| ID | University | Programme |
+| --- | --- | --- |
+| MA-04 | Erasmus University Rotterdam | Sociology |
+| MA-07 | Radboud University | Cognitive Neuroscience (research) |
+| MA-08 | Maastricht University | Psychology |
+| MA-22 | University of Amsterdam | Media Studies (60 EC) |
+| MA-28 | Utrecht University | Social, Health and Organisational Psychology |
+| MA-32 | Maastricht University | International Business |
+| MA-41 | Erasmus University Rotterdam | Health Economics, Policy & Law |
+| MA-42 | Utrecht University | Human Geography |
+| MA-43 | Radboud University | Mathematics |
+| MA-44 | Leiden University | Philosophy (60 EC) |
+| MA-45 | Tilburg University | Communication and Information Sciences |
+
+### 1. Verify the applicable admissions route
+
+Start with a UCR graduate seeking direct entry with a Dutch research-university bachelor's degree. Check for UCR-specific provisions, specialisations and alternative routes. Report pre-master's routes separately. Verify university sources for September 2027 where available. Record source, intake, verification date and exact scope. Flag undated or conflicting evidence. A published cycle can illustrate preparation for a later cohort without predicting that cohort's requirements.
+
+Distinguish course requirements from degree designation, grades, thesis content, language, selection, documentation and deadlines. Do not assume that historical references to a UCR major or named courses transfer to the redesigned curriculum. Check this explicitly for MA-28.
+
+### 2. Establish what counts
+
+For each academic condition, record which courses qualify and why. Use three judgments. Supported contributions count in the main calculation. Plausible contributions enter a separate sensitivity calculation. Unsupported contributions receive no credit. Record missing evidence separately from evidence of a shortfall.
+
+Respect alternative conditions, shared credit pools, level restrictions and limits on reuse. Never assign arbitrary fractions of a mixed course or count the same credits twice where overlap is unclear. Show which disputed judgments could change the result. For example, test whether the interpretation of methods credits changes the conclusion for MA-08.
+
+### 3. Assess and redesign curricula
+
+Run forward checks on the 25 Degree Lab starting plans and selected mixed plans. Assess all applicable routes separately. For each destination, construct a plan from scratch and test changes to an existing plan with completed semesters locked. Search the full relevant course catalogue, including admissions prerequisites outside the student's initial interests.
+
+Enforce UCR constraints first. Seek a plan meeting the supported academic conditions, then preserve student preferences and minimize disruption. When no supported plan emerges, distinguish a demonstrated gap, a timing constraint, uncertain recognition and an incomplete search. A solver timeout cannot establish infeasibility. Recheck each schedule independently against UCR rules and recompute admissions credits from the selected courses.
+
+### 4. Review the results privately
+
+Produce a flat evidence workbook, a reproducible assessment and optimization workflow, and a private demonstration of both directions. Use illustrative curricula only. Keep the public site unchanged. For each of the 11 programmes provide five outputs.
+
+1. Verified requirements and outstanding source questions.
+2. Course mappings with evidence and uncertainty.
+3. Results for existing curricula, including a breakdown by condition.
+4. A validated optimized plan where feasible, with changes and remaining choices.
+5. The limiting conditions and any practical remedy, including questions for the admitting university.
+
+Test credit thresholds, alternative routes, duplicate counting, changes in course order and frozen semesters. Compare supported and plausible results. Review at least one case where a small course change matters and one unresolved case if the evidence supports them. Report how many programmes can be assessed credibly and how often uncertainty affects advice. A defensible unresolved finding counts as a completed assessment. Only the admitting institution can decide admission.
+
+## Expansion and maintenance
+
+Review the pilot before scaling. If the evidence supports useful advice, prioritize 100–150 programmes using alumni destinations, coverage across clusters and strategic opportunities. Add multi-destination planning, then compare curriculum interventions. Test whether apparent gains survive conservative credit assumptions.
+
+Keep the student interface deterministic. Record dependencies between rules, course evidence and results. Recheck official sources annually and reassess affected plans whenever requirements or the course workbook change. Withhold outdated conclusions pending review. Seek separate approval before public release or external correspondence.
