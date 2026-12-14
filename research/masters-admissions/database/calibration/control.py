@@ -24,8 +24,8 @@ def schema():
     for name,h in FIELDS.items():
         with (P/(name+'.csv')).open('x',newline='') as f:csv.writer(f,lineterminator='\n').writerow(h)
     (P/'logic.json').write_text('{}\n')
-def rows(name):
-    with (P/(name+'.csv')).open(encoding='utf-8',newline='') as f:
+def rows(name,folder=P):
+    with (folder/(name+'.csv')).open(encoding='utf-8',newline='') as f:
         d=csv.DictReader(f)
         check(d.fieldnames==FIELDS[name],'wrong header '+name)
         out=list(d)
@@ -70,7 +70,7 @@ def validate_rules(routes,links,rules,logic):
                     rule_digest=extract(r),retained_file=''))
     if claims:validate(claims,ledger,[],logic)
     else:check(not logic,'unlinked logic')
-def evaluate(d,roster,logic,stage,preview=False):
+def evaluate(d,roster,logic,stage,preview=False,topics_required=TOPICS):
     check(stage in STAGES,'wrong stage')
     work=index(d['work'],'programme_id')
     routes=index(d['routes'],'scope')
@@ -119,7 +119,7 @@ def evaluate(d,roster,logic,stage,preview=False):
             held[s].update(ids(x['rule_ids']))
     for x in d['coverage']:
         required(x,'scopes topic outcome evidence_ids note')
-        check(x['topic'] in TOPICS and x['outcome'] in ('captured','silent','explicit absence','not applicable','unresolved'),'topic or disposition')
+        check(x['topic'] in topics_required and x['outcome'] in ('captured','silent','explicit absence','not applicable','unresolved'),'topic or disposition')
         es=ids(x['evidence_ids']);ks=ids(x['rule_ids'])
         check(es<=evidence.keys(),'unknown evidence')
         for s in ids(x['scopes']):
@@ -144,7 +144,7 @@ def evaluate(d,roster,logic,stage,preview=False):
             if state=='excluded':check(not ss,'exclusion with active scopes')
             else:check(any(routes[s]['depth']=='full' for s in ss),'no UCR scope')
             for s in ss:
-                expected=set(TOPICS) if routes[s]['depth']=='full' else {'identity','entry'}
+                expected=set(topics_required) if routes[s]['depth']=='full' else {'identity','entry'}
                 check(expected<=topics[s] and bound[s] and cited[s]==bound[s],'missing scope coverage '+s)
                 check(all(k in held[s] for k in bound[s] if rules[k]['evidence_state'] in ('conflict','open','inaccessible')),'unlogged material uncertainty')
         if state in ('reviewed','reviewed_open'):

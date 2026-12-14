@@ -1,6 +1,6 @@
 # Postgraduate planning at UCR
 
-14 December 2026 · The first operational pilot ended after two sessions. The [MA-46 replay](../research/masters-admissions/database/calibration/README.md) preserves the evidence and separates reviewed research from unresolved decisions. The [revised assignment](../research/masters-admissions/database/Phase_2_Assignment.md) and [Nash instructions](../research/masters-admissions/database/Nash.md) cover five additional Maastricht programmes only. Wait for explicit authorisation. Assess marginal effort and evidence quality before any broader run. Private planner inputs remain private.
+14 December 2026 · The [academic replay](../research/masters-admissions/database/Academic_Audit.md) preserves MA-46–51. The [assignment](../research/masters-admissions/database/Phase_2_Assignment.md) and [Nash instructions](../research/masters-admissions/database/Nash.md) limit the next trial to MA-52–56. Collect academic eligibility, selection, English, academic evidence and progression only. Exclude fees, immigration and application administration even when consequential for attendance. Assess cost and quality before any expansion. Private inputs remain private.
 
 The [original preparation brief](../research/masters-admissions/Collection_Preparation_Assignment.md) records Phase 1 scope. The [live checkpoint](../research/masters-admissions/database/handover.json) governs continuation. Keep structured facts and dated versions. Discard temporary copies of source documents after checking them. Follow [Master Specification §9](../docs/UCR_Pathways_Master_Specification.md#9-public-curation-and-privacy).
 
@@ -9,7 +9,7 @@ The central question is how much freedom students can exercise in designing thei
 ## Agreed sequence for expansion
 
 1. **Prepare collection.** Audit the schema and research protocol, reconcile the existing DUO/RIO population and build a reproducible register of investigations. Test the method on the existing evidence.
-2. **Collect admission requirements.** Cover the full agreed population in resumable batches. Record what each university requires for every relevant route, preserving its own terminology, qualifications and sources. Maintain explicit records of unresolved cases.
+2. **Collect admission requirements.** Cover the full agreed population in resumable batches. Record what each university requires academically for every relevant route, preserving its own terminology, qualifications and sources. Maintain explicit records of unresolved cases.
 3. **Classify and interpret.** Only after collection is complete across the population, use the full evidence to develop reusable academic categories and propose UCR course equivalences. Bring recurring decisions to Alexei with their frequency, consequences and university-specific exceptions. Keep these decisions separate from the published rules.
 4. **Develop applications.** Rebuild the planner, advising tools and institutional simulations from versioned inputs. A change to a UCR mapping should trigger recalculation without repeating source research unless the evidence has changed or is incomplete.
 
@@ -52,7 +52,7 @@ The pilot tested these 11 programmes. The following design records the original 
 
 Start with a UCR graduate seeking direct entry with a Dutch research-university bachelor's degree. Check for UCR-specific provisions, specialisations and alternative routes. Report pre-master's routes separately. Verify university sources for September 2027 where available. Record source, intake, verification date and exact scope. Flag undated or conflicting evidence. A published cycle can illustrate preparation for a later cohort without predicting that cohort's requirements.
 
-Distinguish course requirements from degree designation, grades, thesis content, language, selection, documentation and deadlines. For MA-28 retain the named UCR route separately from general assessment. Apply the psychology continuity assumption only in the interpretation layer.
+Distinguish course requirements from degree designation, grades, thesis content, language, selection, academic evidence and completion milestones. For MA-28 retain the named UCR route separately from general assessment. Apply the psychology continuity assumption only in the interpretation layer.
 
 ### 2. Establish what counts
 
