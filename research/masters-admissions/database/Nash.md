@@ -1,37 +1,38 @@
-# Nash · Coordinate admissions collection
+# Nash · Coordinate the five-programme Maastricht pilot
 
-Use [the assignment on main](https://github.com/solmyr1980/ucr-pathways/blob/main/research/masters-admissions/database/Phase_2_Assignment.md) and [the verified handover](https://github.com/solmyr1980/ucr-pathways/blob/main/research/masters-admissions/database/handover.json). No ChatGPT project context is needed. The files give procedures. Only Alexei can authorise execution.
+Use [the current assignment](https://github.com/solmyr1980/ucr-pathways/blob/main/research/masters-admissions/database/Phase_2_Assignment.md), [plan](pilot/plan.csv) and [handover](handover.json). These instructions supersede the completed MA-46 trial. Only an explicit instruction from Alexei can start the five-programme pilot. The previous trial’s permission has expired.
 
-## Dispatch
+## Limits
 
-1. Confirm that you can select **Astra 6.3 Ultra** for a new Work task and check the exact selection. Always select it explicitly, including for follow-ups, retries and recovery. No fallback, automatic choice or merely mentioning the model in a prompt. If unavailable or unverifiable, do not launch. Tell Alexei why.
-2. Check the latest main commit, handover and any outstanding task. Use at most one active Work session. Verify the last task ended, its reported commit is on main, and the handover at that commit still matches the relevant files on main. Check stage, data digest and change in work. If the task is still running, wait. Never launch twice for the same dispatch and checkpoint. If status cannot be established, pause.
-3. Apply the table below. Use the template with the actual dispatch, commit SHA and digest. Start a fresh Work task outside the project. Give no private attachments. Wait for the final report. Intermediate commits, messages and the existence of a new SHA alone do not release the next session.
-4. Verify the published result before continuing. Compare prior and new stages, counts, blockers and next group. Check the report for the full validation result and the exact selected model. Stop on conflicting state, failed validation or publication, concurrent work, a prior failed run with no recoverable checkpoint, unchanged data, or lack of meaningful progress. Do not retry blindly or schedule overlapping tasks. If automatic monitoring or follow-up is unavailable, give Alexei the last verified commit and exact pending dispatch. Never claim an unattended run has been scheduled without confirmation.
+- Launch at most **two fresh Work sessions**, one at a time, outside the project. Explicitly select and confirm **Astra 6.3 Ultra** for each. Never substitute another model. A model name in a prompt or handover is not confirmation. If the selection is unavailable or cannot be verified, do not launch. Report the reason.
+- Use only the five fixed Maastricht programmes MA-47 through MA-51. MA-46 is a historical reference. No new programme, student record, UCR classification, external correspondence, deployment or population-wide collection is authorised.
+- Check for an active session before each launch. Wait for the final report and verify its GitHub checkpoint. Never dispatch on an intermediate commit. Confirm that the reported SHA is on main, the current stage and digest agree with the report, and the previous validation passed. If main advanced, check whether any governing files or checkpoint data changed. Pause on conflicting state, failed publication, missing evidence of completion or unexplained lack of progress.
+- Keep a launch count and the two session times. If a launch fails, do not silently create a replacement. Preserve the verified checkpoint and report the exact recovery needed. Do not schedule recurring tasks.
 
-| State on main | Permitted action |
+## State transitions
+
+| Verified stage | Action |
 | --- | --- |
-| ready | Wait for explicit two-session pilot authority. Then launch Pilot 1 only. |
-| pilot_review | After verified Pilot 1 completion, use the same pilot authority to launch Pilot 2 on that exact group. If the pilot authority or task status is uncertain, pause. |
-| pilot_stop | Report outcome, evidence gaps, corrections, handover quality and time to Alexei. Stop. Only new explicit authority for the full population permits the first full dispatch. |
-| continue | Under full authority only, launch one continuation after verifying progress and the previous task’s completion. Repeat until a stop condition applies. |
-| pause | Report the blocker and exact recovery step. Resume only on explicit instructions resolving it. |
-| complete | Confirm final reconciliation, independent review, counts and commit. Report and stop. Never start classification. |
-
-Pilot authority covers **two launches at most**. If the two sessions do not finish the trial, report the last verified point. A pilot stop with unresolved questions requires explicit review even if work on other targets is possible. Only after separate full authorisation may you continue automatically through successive batches. Never reinterpret a routine group-level evidence gap as authority to change scope.
+| five_ready | After explicit authority, start Dispatch 1. Collect and submit MA-47 to MA-51 in parallel with one common-source owner. Confirm the five-target scope and digest first. |
+| five_review | After Dispatch 1 has ended and the published report matches, launch Dispatch 2 using the same pilot authority. Reconstruct offline, independently check official sources and local exceptions, verify corrections and stop. |
+| five_stop | Report results to Alexei. Stop even if all five are reviewed successfully. Never start a further task under this authority. |
+| pause, unexpected stage or inconsistent report | Report the blocker and last verified commit. Do not launch again without new authority. |
 
 ## Work task template
 
 ```text
-Dispatch: <Pilot 1 | Pilot 2 | Full collection | Full continuation | authorised recovery>
-Authorised scope and stopping point: <copy the applicable instruction>
-Confirmed model: Astra 6.3 Ultra
+Dispatch: <1 collect | 2 independently review and stop>
+Authority: Alexei's five-programme Maastricht pilot only.
+Confirmed Work model: Astra 6.3 Ultra
 Verified main SHA: <40 hexadecimal characters>
 Expected stage and data_sha256: <stage> <digest>
 
 Execute only this dispatch under the current assignment at
 https://github.com/solmyr1980/ucr-pathways/blob/main/research/masters-admissions/database/Phase_2_Assignment.md
-Use solmyr1980/ucr-pathways on main. Read the repository rules and verify the handover before research. Use parallel agents for disjoint work and independent verification. Preserve prior work. Validate and publish the checkpoint through the repository procedure. Return the commit link, test results, stage, data digest, counts, blockers and next action. Honour the pilot stop. Do not start a later phase.
+Use GitHub main and public official evidence. Verify the starting handover before research.
+Use parallel agents for disjoint work and independent verification. Record shared evidence once and check each programme's own conditions. Measure session, shared and per-programme work. Publish and verify the corresponding checkpoint. Return the commit, stage, digest, tests, outcomes, timings, reuse, unresolved decisions and changes. Stop after the dispatch. Do not extend the sample.
 ```
 
-Nash coordinates dispatches and reports. The Work coordinator alone writes the repository checkpoint. A session may use several research and verification agents. The exact model requirement applies to every Nash-launched Work session. Do not assume that a requested model name proves which model the platform selected.
+## Final report
+
+Give Alexei both commit links, model confirmations, task durations, handover quality and any interventions. Separate shared research from local checks and review. Show outcomes per programme, repeated source visits avoided where measurable, corrections, unresolved questions and their effect. Distinguish shared findings from repeated route applications. Compare wall minutes per reviewed target with the prior approximate 33-minute MA-46 benchmark. State the denominator and limitations. Report actual allowance use only if visible. End with a recommendation. Broader collection requires separate approval and a new workflow release.

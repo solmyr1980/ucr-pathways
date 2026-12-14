@@ -212,21 +212,5 @@ def run_tests():
                  ['operations/catalogue.py','--self-test'],['operations/batch.py'],['verification/check_workflow.py']]:
         subprocess.run([sys.executable,'-B',*args],cwd=ROOT,check=True)
 if __name__=='__main__':
-    if not __debug__:raise SystemExit('Run without -O')
-    ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--test',action='store_true')
-    ap.add_argument('--preview',action='store_true',help='show proposed evidence and review hashes only')
-    ap.add_argument('--seal',choices=['ready','pilot_review','pilot_stop','pause','continue','complete'])
-    ap.add_argument('--reason',default='')
-    args=ap.parse_args()
-    if args.test:run_tests()
-    if args.preview:state('pause','preview',True)
-    else:
-        old={} if args.seal else json.loads(H.read_text())
-        result=state(args.seal or old['stage'],args.reason if args.seal else old['reason'])
-        if args.seal:
-            tmp=H.with_suffix('.tmp')
-            tmp.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
-            tmp.replace(H)
-        else:need(result==old,'handover differs from verified data')
-        print(json.dumps(result,indent=2,ensure_ascii=False))
+    from calibration.control import main
+    main(sys.modules[__name__])

@@ -2,7 +2,7 @@
 
 14 December 2026 · Phase 2 collection standard
 
-The working copy keeps the 28 production fields in order and appends seven. It has one plain worksheet, `admission_requirements`. Each new row records one operative condition, exception, consequence or unresolved point. Retained statements can include the surrounding clause. Some inherited rows still bundle several conditions. The version history preserves their original content. Filter `row_state` to `candidate` for the current research view. Only separately reviewed scopes count toward completion.
+The [working tables](Operations.md) separate a condition from its route assignments. The first ten fields below come from routes.csv. The remaining fields come from rules.csv, except revision and row_state. During the bounded trial use immutable Git checkpoints for history. Each checkpoint presents one current candidate per composite key. Once published, give a changed fact a fresh rule_id, cite its predecessor in evidence.prior_ref and update only affected links. Keep the prior commit. The validation join uses revision 1 within each current snapshot. Never identify a version without the commit SHA. The original workbook keeps its own revision and history fields.
 
 ## The existing fields
 
@@ -38,11 +38,8 @@ The working copy keeps the 28 production fields in order and appends seven. It h
 
 ## Links and supporting records
 
-A condition key is `programme_id/route_id/intake/condition_id`. Append `@revision` for an immutable version. Keep slashes and @ out of IDs. A changed intake creates a different key. Link the old and new records if the later finding resolves a previous uncertainty. Never substitute an observation number, source number or worksheet row for the stable key.
+For current data use [the pilot tables](Operations.md). Each rule has one row in applications.csv, identifying its scopes and evidence. Use the tuple of commit, programme, route, intake and condition to reproduce a specific claim. A source change prompts a new check of linked scopes. The scope of a rule never expands automatically. Keep distinct triggers or exceptions on separate rows even if the basic test is the same.
 
-- [Versions](collection/versions.csv) records a previous version, successor, reason and date. Multiple edges represent a split. The evidence date stays unchanged on five scope-only revisions.
-- [Source links](collection/source_links.csv) identifies each version’s primary and supporting citations and any retained files. The source ID hashes the exact URL. The snapshot ID hashes URL and check date for this once-per-day exercise. A later same-day observation requires a separate event identifier, timestamp and content digest. The rule digest checks all row fields. A file digest identifies retained bytes. Neither proves a live page is unchanged.
-- The [261 pilot observations](test/observations.csv) link to November condition keys. Treat them as leads with their recorded dates and limits. [Captures](collection/captures.csv) and [findings](collection/findings.csv) record new dated facts. [Operations](Operations.md) specifies how to join and validate these tables.
-- The [test expressions](collection/logic.json) represent only the named fragments. Atoms refer to condition IDs or explicit predicates from the anchor. `all` requires all, `any` at least one, `one` exactly one, `not` negates a predicate and `at_least` counts distinct alternatives. Count topics only when the source provides the universe and the grouping. The evaluator propagates unknown facts. It must not choose an easier interpretation or infer that two individually valid routes can be combined.
+For nested expressions use [pilot/logic.json](pilot/logic.json) following the [historical examples](collection/logic.json). Bind a relation as `logic.json#name`. Include the programme, route and intake in scope. Use all, any, one, not or at_least and preserve unknown inputs. Recheck every alternative and threshold. Do not mix branches across routes.
 
-The catalogue files define investigation ownership and relationships. The evidence observations define university rules. Future classifications, UCR mappings, applicant decisions and schedule calculations belong outside both.
+The [first trial](collection/requirements.xlsx), [original citations](collection/source_links.csv), [versions](collection/versions.csv), [captures](collection/captures.csv), [findings](collection/findings.csv) and [earlier observations](test/observations.csv) retain their dated keys. For MA-46 only, [the crosswalk](calibration/crosswalk.csv) links each original condition revision to its disposition and [questions](calibration/questions.csv) link to affected scopes and condition IDs.
