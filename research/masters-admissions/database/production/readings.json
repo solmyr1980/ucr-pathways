@@ -1,0 +1,182 @@
+{
+  "57-61.I59.q.average": {
+    "scope": "I59.standard",
+    "facts": {
+      "bachelor": "I59.gpa",
+      "exception": "I59.director",
+      "standard": "I59.hrgpa",
+      "equivalent": "I59.alternate"
+    },
+    "options": {
+      "Appendix III": {
+        "all": [
+          {
+            "any": [
+              "bachelor",
+              "exception"
+            ]
+          },
+          "standard"
+        ]
+      },
+      "National substitution": {
+        "any": [
+          "bachelor",
+          "equivalent"
+        ]
+      }
+    }
+  },
+  "57-61.L58.q.threshold": {
+    "scope": "",
+    "facts": {
+      "floor": "L58.law42",
+      "higher": "L58.best90"
+    },
+    "options": {
+      "42 for consideration, 90 for fit": "floor",
+      "If 90 also binds": {
+        "all": [
+          "floor",
+          "higher"
+        ]
+      }
+    }
+  },
+  "57-61.B60.Q.load": {
+    "scope": "",
+    "facts": {
+      "ordinary": "B60.standard",
+      "exception": "B60.exception"
+    },
+    "options": {
+      "Ordinary ceiling": "ordinary",
+      "If BAOR exception applies": "exception"
+    }
+  },
+  "57-61.B60.Q.eor": {
+    "scope": "",
+    "facts": {
+      "web": "B60.webDirect",
+      "grid": "B60.localGrid"
+    },
+    "options": {
+      "Direct list": "web",
+      "If minor required": "grid"
+    }
+  },
+  "57-61.T.legacy": {
+    "scope": "",
+    "facts": {
+      "dutch": "T.old.NL",
+      "english": "T.old.EN"
+    },
+    "options": {
+      "Dutch minimum": "dutch",
+      "English minimum": "english"
+    }
+  },
+  "57-61.F57.q.mix": {
+    "scope": "",
+    "facts": {
+      "management": "F57.mix",
+      "marketing": "F57.mix",
+      "combined": "F57.mix"
+    },
+    "options": {
+      "One field": {
+        "any": [
+          "management",
+          "marketing"
+        ]
+      },
+      "If pooling permitted": {
+        "any": [
+          "management",
+          "marketing",
+          "combined"
+        ]
+      }
+    }
+  },
+  "57-61.P61.named": {
+    "scope": "",
+    "facts": {
+      "anyLAS": "P61.directEPGC",
+      "listedMajor": "P61.directEPGC"
+    },
+    "options": {
+      "National list": "anyLAS",
+      "Appendix restriction": {
+        "all": [
+          "anyLAS",
+          "listedMajor"
+        ]
+      }
+    }
+  },
+  "47-51.Q.S.majority50": {
+    "scope": "",
+    "facts": {
+      "firstDegreeBranch": "S.prior50",
+      "majorityBranch": "S.prior50",
+      "subsequentRequirements": "S.majority50"
+    },
+    "options": {
+      "If both branches require subsequent proof": {
+        "all": [
+          {
+            "any": [
+              "firstDegreeBranch",
+              "majorityBranch"
+            ]
+          },
+          "subsequentRequirements"
+        ]
+      },
+      "If subsequent proof attaches only to the majority branch": {
+        "any": [
+          "firstDegreeBranch",
+          {
+            "all": [
+              "majorityBranch",
+              "subsequentRequirements"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "47-51.Q.S.majority51": {
+    "scope": "",
+    "facts": {
+      "firstDegreeBranch": "S.prior51",
+      "majorityBranch": "S.prior51",
+      "subsequentRequirements": "S.majority51"
+    },
+    "options": {
+      "If both branches require subsequent proof": {
+        "all": [
+          {
+            "any": [
+              "firstDegreeBranch",
+              "majorityBranch"
+            ]
+          },
+          "subsequentRequirements"
+        ]
+      },
+      "If subsequent proof attaches only to the majority branch": {
+        "any": [
+          "firstDegreeBranch",
+          {
+            "all": [
+              "majorityBranch",
+              "subsequentRequirements"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

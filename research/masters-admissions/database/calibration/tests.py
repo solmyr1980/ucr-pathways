@@ -1,7 +1,7 @@
 """Synthetic tests only. No site access or live ledger writes."""
 import copy
 from calibration.control import *
-def run(folder=P,topics=TOPICS,guard=None,university='Maastricht University'):
+def run(folder=P,topics=TOPICS,guard=None,university='Maastricht University',complete=None):
     def validate_batch(data,roster,logic,stage,preview=False):
         if guard:
             guard(data,logic)
@@ -74,6 +74,8 @@ def run(folder=P,topics=TOPICS,guard=None,university='Maastricht University'):
         add('reviews',programme_id=p,reviewer='B',checked_on=day,inventory_check='checked',offline_pass='test',
             near_miss='test',uncertainty='test',source_check='test',corrections='academic=0 evidence=0 scope=0',decision='reviewed_open',fingerprint=h)
     validate_batch(d,roster,{},'five_stop')
+    if complete:
+        complete(d)
     def reject(f):
         bad=copy.deepcopy(d);f(bad)
         try:validate_batch(bad,roster,{},'five_stop')
@@ -100,4 +102,4 @@ def run(folder=P,topics=TOPICS,guard=None,university='Maastricht University'):
         reject(lambda b:b['rules'][0].update(planning_role='outline'))
         reject(lambda b:b['rules'][0].update(condition='Midterm weighting and resit schedule'))
         reject(lambda b:b['routes'][0].update(university='Maastricht University'))
-    print('Five-programme submission and review with one shared issue passed. Invalid cases rejected.')
+    print('Roster submission and review with one shared issue passed. Invalid cases rejected.')

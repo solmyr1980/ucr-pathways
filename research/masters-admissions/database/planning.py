@@ -166,6 +166,8 @@ def project(d,latest,export):
         with (export/'logic.json').open('x') as out:
             json.dump({'47-51':logic,'52-56':latest},out,indent=2,ensure_ascii=False)
 
+    return output,questions,paths,trace,{"47-51":logic,"52-56":latest}
+
 def roster(base):
     path=LIVE/'plan.csv'
     check(sha(path.read_bytes())=='ba49314a5cce2156d405f8fc6f2ab287bc2a0f674228f437a61d6121387bc802','changed roster')

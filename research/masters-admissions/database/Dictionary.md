@@ -2,7 +2,7 @@
 
 14 December 2026 · Phase 2 collection standard
 
-The [working tables](Operations.md) separate a condition from its route assignments. The first ten fields below come from routes.csv. The remaining fields come from rules.csv, except revision and row_state. During the bounded trial use immutable Git checkpoints for history. Each checkpoint presents one current candidate per composite key. Once published, give a changed fact a fresh rule_id, cite its predecessor in evidence.prior_ref and update only affected links. Keep the prior commit. The validation join uses revision 1 within each current snapshot. Never identify a version without the commit SHA. The original workbook keeps its own revision and history fields.
+The [working tables](Operations.md) separate a condition from its route assignments. The first ten fields below come from routes.csv. The remaining fields come from rules.csv, except revision and row_state. During each bounded batch use immutable Git checkpoints for history. Each checkpoint presents one current candidate per composite key. Once published, give a changed fact a fresh rule_id, cite its predecessor in evidence.prior_ref and update only affected links. Keep the prior commit. The validation join uses revision 1 within each current snapshot. Never identify a version without the commit SHA. The original workbook keeps its own revision and history fields.
 
 ## The existing fields
 
@@ -40,15 +40,27 @@ The [working tables](Operations.md) separate a condition from its route assignme
 
 For current data use [the pilot tables](Operations.md). Each rule has one row in applications.csv, identifying its scopes and evidence. Use the tuple of commit, programme, route, intake and condition to reproduce a specific claim. A source change prompts a new check of linked scopes. The scope of a rule never expands automatically. Keep distinct triggers or exceptions on separate rows even if the basic test is the same.
 
-For nested expressions use [tilburg/logic.json](tilburg/logic.json) following the [historical examples](collection/logic.json). Bind a relation as `logic.json#name`. Include the programme, route and intake in scope. Use all, any, one, not or at_least and preserve unknown inputs. Recheck every alternative and threshold. Do not mix branches across routes.
+For nested expressions use [production/N001/logic.json](production/N001/logic.json) following the [historical examples](collection/logic.json). Bind a relation as `logic.json#name`. Include the programme, route and intake in scope. Use all, any, one, not or at_least and preserve unknown inputs. Recheck every alternative and threshold. Do not mix branches across routes.
 
 The [first trial](collection/requirements.xlsx), [original citations](collection/source_links.csv), [versions](collection/versions.csv), [captures](collection/captures.csv), [findings](collection/findings.csv) and [earlier observations](test/observations.csv) retain their dated keys. For MA-46 only, [the crosswalk](calibration/crosswalk.csv) links each original condition revision to its disposition and [questions](calibration/questions.csv) link to affected scopes and condition IDs.
 
 
-## Tilburg operational fields
+## Operational fields
 
 The 35-column expanded claim remains compatible with the earlier vocabulary. Three additional fields in the working tables determine depth and are covered by review fingerprints.
 
 - In routes.csv set `preparation` to `none`, `local` or `external`. Use the latter two even when a completed credential confers direct eligibility. Separate different providers when their decisions differ. A bridge cannot have none.
 - In rules.csv classify `planning_role` as `identity`, `entry`, `selection`, `evidence`, `outline` or `progression`. Use entry for admission to either level. Use outline only for informational summaries, without choice, pool or expression links. Use progression at stage remedy or progression for destination recognition, conditions and exceptions. Store actual entry minima and selection criteria outside the outline.
 - State the affected academic decision in `decision_effect`. For example, “Determines whether an LAS graduate may enter this preparation” or “A first-sitting pass is required for nomination to the partner”. For a summary identify the preparation it describes. Do not copy boilerplate.
+
+## Decision fields for national batches
+
+In rules.csv set `value_role` for every nonempty value and leave it blank otherwise. Preserve the actual operator, units, scope, cycle, rounding and exception. Split independently operative numbers. Use the role that describes the published function.
+
+- `entry_minimum` and `grade_minimum` identify lower bounds only. `degree_size` identifies an exact credential size. `test_score` retains the test, scale and component. `exemption` describes a waiver or relief condition.
+- `indicative`, `recommendation`, `best_fit_disputed`, `reference` and `comparator` distinguish a profile, advice, disputed stronger language, a reference unit and a comparison curriculum. None alone establishes an admission floor. A disputed fit needs rival readings.
+- `programme_load`, `package_bound`, `deficiency_cap`, `curriculum_constraint`, `progression`, `permission`, `capacity`, `conversion`, `time_or_attempt` and `evidence_format` retain the other academic uses. A maximum remedy size never promises an offer.
+
+In issues.csv record one or more pipe-separated `decision_effects`. Use `curriculum` for direct subject, level or credit choices and `preparation` for choices on a preparatory or alternative route. Add `route`, `progression`, `timing`, `grade`, `test`, `proof`, `selection`, `cycle` or `context` as applicable. Specify the precise conclusion to withhold in consequence. Split distinct scopes or decisions when their effects differ.
+
+Use `readings` for competing interpretations of a decision. Leave it empty for a simple missing fact. Encode a JSON object as a quoted CSV field. In [examples](production/readings.json) the outer keys identify historical issues. Store only the inner object. Use local rule IDs in facts, a local scope or an empty string for every listed scope, and two or more named options. Each option is a fact name or a nested object with one key (`all`, `any` or exactly `one`) and at least two operands. Each fact must cite a rule on the affected scope. State what constitutes each predicate in the clause or consequence. A reading models one possible interpretation. Never join competing readings with applicant choice OR. Use logic.json for the source’s own nested requirements. Review fingerprints include the new fields.

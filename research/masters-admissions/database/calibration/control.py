@@ -54,7 +54,7 @@ def validate_rules(routes,links,rules,logic):
     claims=[];ledger=[]
     for scope,keys in links.items():
         for key in sorted(keys):
-            r={k:v or None for k,v in (routes[scope]|rules[key]).items() if k not in ('scope','rule_id','depth','basis','restriction','preparation','planning_role','decision_effect')}
+            r={k:v or None for k,v in (routes[scope]|rules[key]).items() if k not in ('scope','rule_id','depth','basis','restriction','preparation','planning_role','decision_effect','value_role')}
             if r['value'] is not None:
                 v=float(r['value']);check(math.isfinite(v),'invalid threshold')
                 r['value']=int(v) if v.is_integer() else v
@@ -84,7 +84,7 @@ def evaluate(d,roster,logic,stage,preview=False,topics_required=TOPICS,universit
     stop=stage=='five_stop'
     if stage=='five_ready':check(not any(d.values()) and not logic,'ready must contain no work')
     check(all(v.get('scope','').split('/')[0] in set(work)|{'*'} for v in logic.values()),'expression outside pilot')
-    if active:check(work.keys()==roster.keys(),'five targets required')
+    if active:check(work.keys()==roster.keys(),'whole roster required')
     if stop:check(reviews.keys()==roster.keys(),'missing independent review')
     if stage=='five_review':check(not reviews,'premature review')
     scopes=defaultdict(set); bound=defaultdict(set);used=defaultdict(set);topics=defaultdict(set)

@@ -38,7 +38,7 @@ Inspect an individual course only when an official source indicates a possible e
 
 ## Required close-out topics
 
-Use [coverage.csv](tilburg/coverage.csv) once per applicable topic. Several scopes can share one coverage row only if the conclusion, identifiers and supporting evidence are identical. Independently enumerate the routes first.
+Use [coverage.csv](production/N001/coverage.csv) once per applicable topic. Several scopes can share one coverage row only if the conclusion, identifiers and supporting evidence are identical. Independently enumerate the routes first.
 
 | Topic | What the record must establish |
 | --- | --- |
@@ -56,6 +56,13 @@ Full routes require all eight. Boundary routes require identity and entry plus a
 
 ## Rechecking
 
-For each change find affected evidence IDs, rule IDs and scopes through [applications](tilburg/applications.csv). Compare the issuing authority, precise locator, effective cycle and local exceptions. Capture the old and new positions in versioned facts. Do not renew a rule on the basis of an application timetable, file name or unchanged URL. Revisit only affected scopes at publication of a new regulation, a recorded trigger or the next annual check. Reuse unchanged lists or matrices only after checking all relevant axes, footnotes, membership, version and programme-specific outcomes.
+For each change find affected evidence IDs, rule IDs and scopes through [applications](production/N001/applications.csv). Compare the issuing authority, precise locator, effective cycle and local exceptions. Capture the old and new positions in versioned facts. Do not renew a rule on the basis of an application timetable, file name or unchanged URL. Revisit only affected scopes at publication of a new regulation, a recorded trigger or the next annual check. Reuse unchanged lists or matrices only after checking all relevant axes, footnotes, membership, version and programme-specific outcomes.
 
 Keep psychology continuity solely for later UCR interpretation. Preserve the university’s historical wording. No mappings, feasibility judgements or applicant predictions in collection.
+
+
+## Offline decision check
+
+For each full route describe what a student could plan now, what depends on a specific interpretation, and what the institution still decides. A discretionary outcome can coexist with a clear preparation requirement. Record the fact of discretion as stated. Open an issue only for a material unknown. An unpublished future regulation limits claims for that cycle. It does not erase the dated comparator.
+
+Identify the meaning of each number. Test just below and at a binding threshold. Test a profile that falls below an indicative amount without treating it as disqualified. Keep overlapping pools, counting conventions and unresolved allocations visible. For rival logical readings retain both with their sources, give a case where they differ and withhold the disputed conclusion. Confirm that the unknown case remains unknown. Review these distinctions independently before signing. See [field definitions](Dictionary.md).
