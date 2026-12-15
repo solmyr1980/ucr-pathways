@@ -1,33 +1,27 @@
 # How sure do I have to be?
 
 **UCR Degree Lab · Psychology · 16 December 2026**  
-Full conversation for Alexei and a current UCR student · 20 minutes
+Alexei and a current UCR student · About 12–15 minutes, including the demonstration and audience replies
 
-[Running order](Psychology-Running-Order.pdf) · [Student guide](Psychology-Student.pdf) · [Presenter guide](Psychology-Presenter.pdf) · [Public Degree Lab](https://solmyr1980.github.io/ucr-pathways/degree-lab/)
+*Use this conversation in place of the earlier timed running order. Follow the student’s questions at a natural pace. It’s fine to finish early. Italics are cues for the speakers.*
 
-*Both speakers appear as themselves. The student tries out a possible degree on behalf of the audience. Save one genuine question for Alexei and one real decision for the end. Use the dialogue as a rehearsal text. Italics are stage directions. The times include the demonstration and audience replies.*
+*Open the [public Degree Lab](https://solmyr1980.github.io/ucr-pathways/degree-lab/). Have the closing QR codes ready. Keep the private planner off screen. The student speaks as herself, imagining a possible degree until Alexei asks about her own experience.*
 
-*Before starting, open the public Degree Lab and prepare the closing QR codes from page 16 of the full guide. Keep the private planner off the projector throughout.*
-
-## 00:00–01:00 · How sure do I have to be?
+## How sure do I have to be?
 
 **Student**  
-Hi, I’m *[name]*. I study here at UCR. Today I get to go back to choosing a degree and ask Alexei what I wish I’d asked then. We’ve prepared most of the questions together. There’s one he hasn’t heard.
+Hi, I’m *[name]*. I study here at UCR. Today I get to go back to choosing a degree. Only this time I get to see what happens if I change my mind.
 
 **Alexei**  
-I’m Alexei. I teach here. How sure do you think you have to be about what you want to study?
+I’m Alexei. I teach here. Before we start, I’d like to ask everyone in the room something. Are you the same person you were when you were ten?
+
+*Give people a moment. Take one short answer or ask for a show of hands. Let the student respond in her own words.*
 
 **Student**  
-Well, if you’re asking me to spend three years doing it, pretty sure.
-
-*Show the six semesters.*
+I’m going to need to know what you mean by “the same”.
 
 **Alexei**  
-Three years. Twenty-four courses. We’ll try five ways to start. First, a question for everyone. Are you the same person you were when you were ten?
-
-*Take one short answer. If the room is quiet, ask for a show of hands.*
-
-## 01:00–03:00 · Focus · How much Psychology?
+Let’s come back to that. Here’s one you’ve probably been asked quite a lot lately. What do you want to study?
 
 **Student**  
 I think I want to study Psychology.
@@ -36,70 +30,56 @@ I think I want to study Psychology.
 You *think* you want to study Psychology?
 
 **Student**  
-Well, I’m pretty sure.
+Well, how sure do I have to be?
 
 **Alexei**  
-What interests you about it?
+What are you sure about?
 
 **Student**  
-Why people behave the way they do. Sometimes people do things that make absolutely no sense to me.
+I’d love to know how people become the way they are. Take your question about being ten. I can think of things that mattered desperately to me then that I barely think about now. I’d like to understand how that happens.
 
 **Alexei**  
-Including yourself?
-
-**Student**  
-Especially myself, probably.
-
-**Alexei**  
-How confident are you that you’ll enjoy studying Psychology at university?
+And how confident are you that you’ll enjoy studying Psychology at university?
 
 **Student**  
 How am I supposed to know before I’ve actually studied it?
 
 *Give that a moment.*
 
-**Student**  
-But suppose I’m right. Why come here? If I can study all these other things, how much Psychology do I actually get?
+## Focus · How much Psychology?
 
-*Select Psychology → Build my plan. Let the student look over all six semesters.*
+**Student**  
+But suppose I’m right. I’ve looked at Psychology degrees. If I come here and study all these other things, how much Psychology do I actually get?
+
+*Select Psychology → Build my plan. Let the audience see all six semesters.*
 
 **Alexei**  
-Nine courses directly in Psychology in this example. See that one in the fourth semester?
+Here’s one way you could spend your three years at UCR. Twenty-four courses, nine of them directly in Psychology. Look at the fourth semester.
 
 **Student**  
-Lifespan Developmental Psychology. Is this why you asked us about being ten?
+Lifespan Developmental Psychology. That sounds like the one I want.
 
 **Alexei**  
-Yes. Suppose we could meet you at ten and again today. What could we measure to see how you’ve changed?
+What would you want to find out about yourself at ten?
 
 **Student**  
-How tall I am, for a start.
-
-**Alexei**  
-That one’s easy. What would be harder?
-
-**Student**  
-How much I care what other people think of me. I’d like to know whether I care more or less now.
+How much I cared what other people thought of me. And whether I care more or less now.
 
 **Alexei**  
 How would you find out?
 
 **Student**  
-I could ask ten-year-old me. Would you trust either of us to answer honestly?
+Well, I could ask ten-year-old me. Would you trust either of us to answer honestly?
 
-*Let her scan the earlier semesters. Open Philosophy of Mind in semester two.*
-
-**Student**  
-Hang on. What’s Philosophy of Mind doing in my Psychology degree?
-
-**Alexei**  
-Suppose we could describe every single way you’ve changed since you were ten. Would that settle the question I asked at the beginning?
+*Let her look back through the first year.*
 
 **Student**  
-Whether I’m still the same person?
+Hang on. What’s Philosophy of Mind doing in my second semester?
+
+*Open Philosophy of Mind.*
 
 **Alexei**  
-Yes.
+Remember when you asked what I meant by “the same”? Suppose I could tell you exactly how much you cared about other people’s opinions at ten. In fact, suppose I could describe every way you’ve changed. Would that answer my question?
 
 **Student**  
 No. I could give you a very long list of things that are different. I’d still say that was me.
@@ -107,82 +87,78 @@ No. I could give you a very long list of things that are different. I’d still 
 **Alexei**  
 What makes it you?
 
-## 03:00–06:00 · Change of focus · What happens to my first year?
-
 **Student**  
 Well, I remember being ten.
 
 **Alexei**  
 Do you remember being two?
 
-**Student**  
-No. Oh, I see where you’re going with this.
-
-**Alexei**  
-Go on.
+*Pause.*
 
 **Student**  
-If it’s my memories that make me the same person, what do I do with the years I can’t remember? Is that the sort of thing I’d get to argue about in Philosophy of Mind?
+Oh. So if it’s my memories that make me the same person, what do I do with the years I can’t remember?
 
 **Alexei**  
-Yes. Personal identity is one of the questions you’d encounter there.
+That’s a question about personal identity. You’d get to explore it in Philosophy of Mind.
+
+## Change of focus · What happens to my first year?
 
 **Student**  
-All right. Suppose it’s June. I’ve finished my first year, I’ve taken that course, and this is still the question I’m thinking about on the way home. I’ve started looking at Philosophy degrees. Have I left it too late?
+All right. Suppose it’s June. I’ve finished my first year. I’ve taken that course, and this is still the question I’m thinking about on the way home. I’ve even started looking at Philosophy degrees.
 
 **Alexei**  
-What are you worried you’d lose?
+What would you like to do?
 
 **Student**  
-A year. I’d have to start again in September, wouldn’t I?
+I’d like to switch. But I’m a year into my degree. Would I have to start again in September?
 
 **Alexei**  
-Let’s keep the first year exactly as you studied it. And let’s take that question seriously enough to make Philosophy your main subject.
+Let’s see. We’ll tell Degree Lab you’ve finished two semesters and you’d like to focus on Philosophy.
 
-*Press Esc → Explore a change → 2 semesters → Change of focus → Philosophy. Let the new plan appear. Give her time to inspect it.*
+*Press Esc → Explore a change → 2 semesters → Change of focus → Philosophy. Let the new plan appear.*
 
 **Student**  
 Wait. What happened to my first year?
 
 **Alexei**  
-You tell me. Pick a course you remember taking.
+Pick a course you remember taking.
 
 **Student**  
 Social Psychology. Second semester.
 
-*Toggle Show original. Let her locate the course. Toggle back.*
+*Toggle Show original. Let her find the course. Toggle back.*
 
 **Student**  
 Still there. And Philosophy of Mind is still there. Actually, the whole first year looks the same.
 
 **Alexei**  
-All eight courses. Now look at the first semester of your second year.
+All eight courses. Now look at what you could take straight after the summer.
 
 **Student**  
-Free Will, Time & the Self. I’d quite like to go to that one.
+Free Will, Time & the Self. Yes, please.
 
 **Alexei**  
-And if you follow the colour through to the end, you’ll find seven Philosophy courses in this degree.
+Follow that colour through to the end and you’ll find seven Philosophy courses.
 
 **Student**  
 And I can still finish in three years?
 
 **Alexei**  
-Yes, in this example.
+In this example, yes.
 
 **Student**  
-But you said I keep my first year. How much of the *rest* of my plan do I keep?
+Can you show me the original again? I want to see how much of the *rest* I’ve kept.
+
+*Toggle between the two plans. Let her point out a change.*
 
 **Alexei**  
-Eleven of the original twenty-four courses are still there altogether.
+Eleven of the original twenty-four courses are still there.
 
 **Student**  
-Eight of those are in my first year. So only three of the courses I was planning to take afterwards are still there?
+Eight in the first year. So I’ve changed thirteen courses without losing a single one I’ve taken?
 
 **Alexei**  
-Exactly. You’ve kept everything you’ve already done. You’ve changed thirteen decisions about what to do next.
-
-*Pause on the two remaining years.*
+Exactly.
 
 **Student**  
 You know, there’s something a little strange about this.
@@ -199,66 +175,45 @@ Does that strike you as strange?
 **Student**  
 No. Actually, it makes a lot of sense.
 
-*Let her look back at the original plan.*
+## Combine · Which question would I give up?
+
+*Leave the plans visible. Let the student take the lead.*
 
 **Student**  
-Although now I can see what I’d miss.
-
-## 06:00–08:00 · Combine · Why choose between them?
-
-**Student**  
-I still want to know what happens to us as we grow up. You got me interested in that question and then you talked me into switching to Philosophy.
+Can we go back a moment? I said I liked Philosophy. I didn’t say I’d stopped liking Psychology.
 
 **Alexei**  
-Fair point.
+What do you want to keep?
 
 **Student**  
-Can I do both?
+I still want to understand how people change as they grow up. But now I also want to understand what makes them the same person despite all those changes.
 
 **Alexei**  
-Yes. This time let’s give both subjects equal weight from the start.
-
-*Reset → select Psychology and Philosophy as equal primary interests → Build my plan. Allow time for both colours to appear.*
+Which of those questions would you be willing to give up?
 
 **Student**  
-Is that still nine Psychology courses?
+Neither.
 
 **Alexei**  
-It is. And six in Philosophy. Pick one from each that you’d want to bring to our conversation about being ten.
+Then why choose?
 
 **Student**  
-I want Lifespan Developmental Psychology back. And I’ll keep Free Will, Time & the Self.
+Show me what I could do if I came in wanting to study both. And I want to see how much Psychology I’d have to give up.
+
+*Reset → select Psychology and Philosophy as equal primary interests → Build my plan. Give her time to count.*
+
+**Student**  
+Is that still nine?
 
 **Alexei**  
-When you were ten, you promised your best friend you’d live next door when you grew up. Now you want to move abroad.
+Nine in Psychology and six in Philosophy.
 
 **Student**  
-Did my friend turn down a place at university because they thought I was staying?
+I came in wondering whether I’d get enough Psychology. Now I’m trying to fit in a subject I hadn’t even considered.
 
-**Alexei**  
-I hadn’t thought of that. Would it make a difference?
+## Explore · What if I don’t know yet?
 
-**Student**  
-Of course. If they’ve made plans around me, I owe them more than a postcard.
-
-**Alexei**  
-Where would you start with those two courses?
-
-**Student**  
-With how friendships change. How did we grow up together and end up wanting completely different things? And then there’s the bit about the self. How much say does ten-year-old me get over where I live now?
-
-**Alexei**  
-Suppose I explained exactly how friendships change as you grow up. Would you know what you owe your friend?
-
-**Student**  
-No. Although I’d be very happy to send them your account and see if it helps.
-
-*Pause.*
-
-**Student**  
-I want to know why I’ve changed. And whether “I’ve changed” is a good enough excuse.
-
-## 08:00–11:00 · Explore · What if I have no favourite yet?
+*Let the student stop Alexei before he resets the plan.*
 
 **Student**  
 You know what I’ve just realised? You’ve spent all this time showing me how much freedom I have, but you’ve assumed from the very beginning that I know I like Psychology.
@@ -270,246 +225,117 @@ That’s true.
 What if I don’t even know that?
 
 **Alexei**  
-Let’s see if we can choose just one semester.
+How far ahead would you feel comfortable choosing?
+
+**Student**  
+One semester. Let me try a few things. Then ask me again.
 
 *Reset → Explore different subjects → #1 Data, behaviour and persuasion → Start with this semester. Leave the first semester on screen.*
 
 **Alexei**  
-Here you’d get to try Data Science, Psychology and Communication. Imagine someone posts a photograph, checks the likes ten minutes later and quietly deletes it.
+Here’s one way to try Data Science, Psychology and Communication. What would help you decide?
 
 **Student**  
-Ten minutes is quite patient.
+I think I’d know quite a lot by the end of the first week. I’d know which class I wanted to go back to.
 
-**Alexei**  
-Which posts disappear? You could look for patterns in thousands of them. Or ask why a few reactions change how someone feels about a picture. Or who they hoped would see it.
-
-**Student**  
-I’d quite like to know whether it was one particular person who *didn’t* like it.
-
-**Alexei**  
-There’s a question you might miss if all you had was the number of likes.
-
-*Turn to the audience.*
+*Turn to the room.*
 
 **Student**  
-Which class would you go back to tomorrow? Tell your neighbour what you’d like to find out. You’ve got 45 seconds.
+Have a look. Which class would you want to go back to tomorrow? Tell the person next to you what you’d hope to find out.
 
-*Give them the full 45 seconds. Leave the choices visible.*
+*Give pairs about 30 seconds. Take one brief answer. Ask what drew them to that class. Let their choice stand, even if it takes them in a different direction.*
 
 **Student**  
-Who chose a class for a reason their neighbour hadn’t thought of?
+For me, I’d try Introduction to Brain & Behavior. Suppose I get to the end of the semester and I’m still curious about how people grow up. Now I’m ready to choose Psychology.
 
-*Take one brief reply. If needed, ask “Which question would you take to your next class?” Pick up one detail from the reply. If nobody volunteers, the student gives her own choice.*
-
-**Alexei**  
-Suppose Introduction to Brain & Behavior draws you to Psychology after that first semester.
-
-*Select Psychology → Build the rest of my plan. Let the student count.*
+*Select Psychology → Build the rest of my plan. Let the student compare it with the first plan.*
 
 **Student**  
 Nine again?
 
 **Alexei**  
-Nine courses directly in Psychology. The same number as in the very first plan.
+Nine. The same number of Psychology courses as when you chose Psychology on day one.
 
 **Student**  
-So taking a semester to decide didn’t cost me a single Psychology course?
+I wish I’d known that when you asked me how sure I was.
 
-**Alexei**  
-In this example, no.
-
-*At 11:00, turn away from the screen. Keep the rest of the conversation with the room.*
-
-## 11:00–12:00 · Investigate · Can I start with the world?
+## Investigate · What do I want to understand?
 
 **Student**  
-I keep thinking about the person who took that photo down. I’m more interested in how they felt that evening than in which class I’d go back to. Can I start with a question like that?
+Can we try it my way this time? Don’t ask me to pick a subject.
 
 **Alexei**  
-Go on.
+What should I ask you?
 
 **Student**  
-Why are some young people more vulnerable to mental health problems than others?
+Ask me what I’d still like to understand by the time I graduate.
 
 **Alexei**  
-Where would you start?
-
-*Let the student give her own first thought. Pick it up when the relevant perspective comes up.*
-
-**Alexei**  
-Two schools in the same town report very different rates of anxiety. You have to decide which school needs more support. What’s the first thing you’d want to know?
-
-*Take one answer. If the room is quiet, ask “Do pupils in both schools feel equally free to say they’re struggling?” Keep the example hypothetical.*
-
-## 12:00–15:00 · What happened in that classroom?
-
-*The seven counts are cumulative rehearsal cues. Keep them unspoken. If someone has already mentioned trust, credit their answer in the first line.*
+All right. What would you like to understand?
 
 **Student**  
-Maybe more pupils speak up at one school because they trust their teachers.
-
-**Alexei**  
-What would you want to hear from a pupil?
-
-**Student**  
-Imagine I’m in bed, wide awake. My presentation’s tomorrow. Why’s my heart racing *now*?
-
-*Life Science and Cognitive Science · 4 courses*
-
-**Alexei**  
-Life Science helps explain that racing heart. Cognitive Science asks how imagining tomorrow can set it racing tonight.
-
-**Student**  
-Say I used to volunteer to go first. When did that change?
-
-*Psychology · 9 courses*
-
-**Alexei**  
-Psychology can trace how confidence grows in some pupils and fear in others.
-
-**Student**  
-What if two pupils get the same help and only one feels better?
-
-*Biomedical Science · 11 courses*
-
-**Alexei**  
-Biomedical Science investigates why people respond differently to treatment.
-
-**Student**  
-Wait. You haven’t asked what happened last time.
-
-**Alexei**  
-What happened?
-
-**Student**  
-Half the class laughed.
+Think about a whole class of ten-year-olds. They’re all going to change. But growing up will be much harder for some of them than for others.
 
 *Pause.*
 
+**Student**  
+Why are some young people more vulnerable to mental health problems than others? Could I build my degree around that?
+
 **Alexei**  
-Did they laugh at everybody?
+Yes. Where would you start?
 
 **Student**  
-Just me. And my best friend laughed too. That’s the bit I’d still be thinking about at midnight.
-
-*Sociology · 15 courses*
+Keep the Psychology. I want to understand what happens as we grow up. But I’d also want to know what it’s like to grow up feeling you don’t belong.
 
 **Alexei**  
-In Sociology I’d want to look at who has the power to exclude people in that class. What would it have cost your friend to stand up for you?
+Then I’d bring in Sociology. We could look at who gets included, who gets left out and how that shapes people’s lives.
 
 **Student**  
-Maybe they’d have been next. Later I check my phone. Someone’s posted the best presentation in class. Three hundred likes.
-
-*Media Studies · 18 courses*
+And I’d want to hear from young people themselves. We’ve spent quite a while trying to work out what ten-year-old me thought. We could have asked her.
 
 **Alexei**  
-Media Studies asks how one exceptional performance becomes the standard you judge yourself by.
+You did warn me she might not give us an honest answer.
 
 **Student**  
-Actually, I picked up my phone because someone wrote, “I should’ve said something. Want to practise with me tomorrow?”
+Then I’d better learn to ask better questions.
 
 **Alexei**  
-I was going to ask how long you spent online. I should’ve asked who was there for you.
+There’s a course for that. In Qualitative Research Methodology you could learn to design an interview. What would you want to ask?
 
 **Student**  
-If that’s the only person I tell, my school never hears about it. Which school gets the money now?
+“When you were worried about something, who could you talk to?” And if they said “Nobody”, I’d want to know what made it so hard to tell someone.
 
-*Political Science · 20 courses*
+*If a public, course-only view of the mental health example is ready, show the full plan briefly. Otherwise turn to the room. Keep the private planner off screen.*
 
 **Alexei**  
-I left the pupils out of that decision. Political Science asks whose voices count when the town divides up the money.
+Look how far you’ve taken us. You’ve chosen what to investigate, which subjects you need and how you’d start finding answers.
 
 **Student**  
-I’d tell them I had good reason to be afraid.
-
-*Philosophy · 23 courses*
+I’d keep some Philosophy too.
 
 **Alexei**  
-Can a fear be entirely reasonable and still be something you want help with?
+Why?
 
 **Student**  
-Of course. I’d quite like to sleep tonight.
+Because if someone feels miserable every day in a place where they’re made to feel unwelcome, I’m not sure they’re the one who needs to change.
 
-**Alexei**  
-And there’s Philosophy again.
-
-## 15:00–16:00 · How would we find out?
-
-**Student**  
-That’s one imaginary pupil. How common is this?
-
-**Alexei**  
-In Epidemiology & Public Health in semester one, how would you check that difference between schools?
-
-**Student**  
-Did they ask the same question? Did everyone answer? Were the pupils the same age?
-
-**Alexei**  
-Suppose the comparison is fair. What would you ask the pupils?
-
-**Student**  
-“Think about the last time you were worried about coming to school. Who could you tell?”
-
-**Alexei**  
-And if they say “Nobody”, what would you ask next?
-
-**Student**  
-“What made it hard to tell someone?”
-
-**Alexei**  
-You could design that interview in Qualitative Research Methodology in semester four. Now we can study both the pattern and what lies behind it.
-
-**Student**  
-And there’s room for both?
-
-**Alexei**  
-They’re already among the twenty-three. Personal & Professional Development makes twenty-four.
-
-## 16:00–18:00 · Compare · What would I give up?
-
-**Student**  
-I could see why Philosophy belonged in our discussion about identity. But if I want to help someone who’s struggling, wouldn’t I be better off learning about therapy?
-
-**Alexei**  
-There’s a real case for it. We tried that too.
-
-*For rehearsal only, choose perspectives → deselect Philosophy → Build this degree. Compare in private beforehand. Keep facing the room during the conversation.*
-
-**Alexei**  
-Twenty-one courses stay the same. You gain Psychodiagnostics & Psychotherapies, where you’d study assessment and approaches to therapy. You give up Philosophy of Emotion. Suppose we could help that pupil feel less afraid of speaking in class. What would you still want to know?
-
-**Student**  
-Whether the other kids are going to laugh again tomorrow.
-
-**Alexei**  
-Philosophy of Emotion asks when an emotion makes sense and what it tells us about the circumstances that gave rise to it.
-
-*By 17:00, give the student the floor for her own question. Allow 45 seconds for the exchange. If she has already asked it, invite one audience question. Answer briefly, then return to the pupil.*
-
-**Alexei**  
-Which course would you choose?
-
-**Student**  
-I’d take the therapy course. But if I’m the pupil, I want someone to help me sleep tonight. And tomorrow I want the teacher to have a word with the people who laughed. Why should I be the only one with homework?
-
-## 18:00–19:00 · What actually happened?
-
-**Alexei**  
-When we asked about that ten-year-old, we wondered how they’d change as they grew up. Now we’re asking what should change around them.
-
-*Look back to the audience.*
+*Let that land.*
 
 **Alexei**  
 When should we help young people adapt to the world around them? And when should we change that world?
 
-*Hold the silence. At 18:30, turn to the student.*
+*Pause. Leave the question open.*
+
+## What actually happened?
+
+*Leave room for the student’s own unscripted question if she hasn’t asked it already. Then turn to her experience.*
 
 **Alexei**  
-We’ve imagined five ways to start. What choice did you actually make here?
+We’ve imagined a few different degrees for you. When you actually got here, what did you choose?
 
-*The student tells one true story in 30 seconds. What did she expect to study? What happened in a particular class or conversation? What did she choose next? Staying with her original choice counts. Hand back by 19:00.*
+*The student takes about 30 seconds to describe one real decision. What did she expect to study? What did she discover? What did she choose next? A choice she stuck with works just as well as a change of direction.*
 
-## 19:00–20:00 · Three years from now
+## Three years from now
 
 *Pick up one concrete detail from her story in a sentence. Stay turned towards her.*
 
