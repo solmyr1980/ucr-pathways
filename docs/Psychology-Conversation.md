@@ -230,16 +230,22 @@ It is. And six in Philosophy. Pick one from each that you’d want to bring to o
 I want Lifespan Developmental Psychology back. And I’ll keep Free Will, Time & the Self.
 
 **Alexei**  
-Let’s try them out. Imagine that when you were ten, you promised your best friend you’d live next door to each other when you grew up. You’re choosing a university. Your friend still wants to live next door. You’d quite like to move abroad. What might you want to understand about growing up?
+When you were ten, you promised your best friend you’d live next door when you grew up. Now you want to move abroad.
 
 **Student**  
-Why that friendship meant absolutely everything to me then. And how we could grow up together and end up wanting completely different things.
+Did my friend turn down a place at university because they thought I was staying?
 
 **Alexei**  
-Now give me a question about the self.
+I hadn’t thought of that. Would it make a difference?
 
 **Student**  
-Am I still bound by a promise I made when I was ten?
+Of course. If they’ve made plans around me, I owe them more than a postcard.
+
+**Alexei**  
+Where would you start with those two courses?
+
+**Student**  
+With how friendships change. How did we grow up together and end up wanting completely different things? And then there’s the bit about the self. How much say does ten-year-old me get over where I live now?
 
 **Alexei**  
 Suppose I explained exactly how friendships change as you grow up. Would you know what you owe your friend?
@@ -250,15 +256,21 @@ No. Although I’d be very happy to send them your account and see if it helps.
 *Pause.*
 
 **Student**  
-I think I’d want both conversations. I’d want to understand why I’d changed. And I’d want to work out whether saying “I’ve changed” is a good enough excuse.
+I want to know why I’ve changed. And whether “I’ve changed” is a good enough excuse.
 
 ## 08:00–11:00 · Explore · What if I have no favourite yet?
 
 **Student**  
-That works if I already know I like both. How do I find out what I like in the first place?
+You know what I’ve just realised? You’ve spent all this time showing me how much freedom I have, but you’ve assumed from the very beginning that I know I like Psychology.
 
 **Alexei**  
-Let’s choose just one semester.
+That’s true.
+
+**Student**  
+What if I don’t even know that?
+
+**Alexei**  
+Let’s see if we can choose just one semester.
 
 *Reset → Explore different subjects → #1 Data, behaviour and persuasion → Start with this semester. Leave the first semester on screen.*
 
@@ -280,7 +292,7 @@ There’s a question you might miss if all you had was the number of likes.
 *Turn to the audience.*
 
 **Student**  
-Imagine you’ve tried each class once. Which one would you want to go back to tomorrow? Tell the person next to you which class you chose and what you’d like to find out. You’ve got 45 seconds.
+Which class would you go back to tomorrow? Tell your neighbour what you’d like to find out. You’ve got 45 seconds.
 
 *Give them the full 45 seconds. Leave the choices visible.*
 
@@ -290,7 +302,7 @@ Who chose a class for a reason their neighbour hadn’t thought of?
 *Take one brief reply. If needed, ask “Which question would you take to your next class?” Pick up one detail from the reply. If nobody volunteers, the student gives her own choice.*
 
 **Alexei**  
-Let’s follow one possible student now. The class they want to go back to is Introduction to Brain & Behavior. After that first semester, they choose Psychology.
+Suppose Introduction to Brain & Behavior draws you to Psychology after that first semester.
 
 *Select Psychology → Build the rest of my plan. Let the student count.*
 
@@ -311,7 +323,7 @@ In this example, no.
 ## 11:00–12:00 · Investigate · Can I start with the world?
 
 **Student**  
-Can I start with something I want to understand about the world?
+I keep thinking about the person who took that photo down. I’m more interested in how they felt that evening than in which class I’d go back to. Can I start with a question like that?
 
 **Alexei**  
 Go on.
@@ -320,8 +332,6 @@ Go on.
 Why are some young people more vulnerable to mental health problems than others?
 
 **Alexei**  
-Every young person should have the chance to discover who they are and look forward to the future. Why does that feel so much more distant for some?
-
 Where would you start?
 
 *Let the student give her own first thought. Pick it up when the relevant perspective comes up.*
@@ -331,97 +341,105 @@ Two schools in the same town report very different rates of anxiety. You have to
 
 *Take one answer. If the room is quiet, ask “Do pupils in both schools feel equally free to say they’re struggling?” Keep the example hypothetical.*
 
-## 12:00–15:00 · Seven ways into the same question
+## 12:00–15:00 · What happened in that classroom?
 
-*The counts in italics are cumulative rehearsal cues. Keep them unspoken. Let the student interrupt where she genuinely doubts a connection. The exchange about media is one possible interruption.*
+*The seven counts are cumulative rehearsal cues. Keep them unspoken. If someone has already mentioned trust, credit their answer in the first line.*
 
 **Student**  
-What if more pupils report anxiety because there’s a teacher they trust?
+Maybe more pupils speak up at one school because they trust their teachers.
 
 **Alexei**  
-Exactly. It might feel safer to speak there. Now take two pupils in one class. Both have to give a presentation tomorrow. One can’t wait. The other lies awake all night.
+What would you want to hear from a pupil?
+
+**Student**  
+Imagine I’m in bed, wide awake. My presentation’s tomorrow. Why’s my heart racing *now*?
 
 *Life Science and Cognitive Science · 4 courses*
 
 **Alexei**  
-Life Science and Cognitive Science help us investigate how the body responds to a threat and how the mind comes to anticipate one.
+Life Science helps explain that racing heart. Cognitive Science asks how imagining tomorrow can set it racing tonight.
+
+**Student**  
+Say I used to volunteer to go first. When did that change?
 
 *Psychology · 9 courses*
 
 **Alexei**  
-When they were ten, what happened the first time they spoke in class? Psychology lets us follow how vulnerability and resilience develop over years.
+Psychology can trace how confidence grows in some pupils and fear in others.
 
 **Student**  
-Would you offer them the same help today?
+What if two pupils get the same help and only one feels better?
 
 *Biomedical Science · 11 courses*
 
 **Alexei**  
-Biomedical Science helps us investigate who is most at risk and why people can respond differently to the same treatment.
+Biomedical Science investigates why people respond differently to treatment.
 
 **Student**  
-Suppose the last time one pupil spoke, half the class laughed.
+Wait. You haven’t asked what happened last time.
 
 **Alexei**  
-What would you want to know?
+What happened?
 
 **Student**  
-Whether they laugh at everybody. Or whether it’s always the same kid.
+Half the class laughed.
+
+*Pause.*
+
+**Alexei**  
+Did they laugh at everybody?
+
+**Student**  
+Just me. And my best friend laughed too. That’s the bit I’d still be thinking about at midnight.
 
 *Sociology · 15 courses*
 
 **Alexei**  
-Who would stand up for them? Sociology helps us see how inequality and belonging can shape an experience as ordinary as going to school.
+In Sociology I’d want to look at who has the power to exclude people in that class. What would it have cost your friend to stand up for you?
 
 **Student**  
-And what happens when they go home?
+Maybe they’d have been next. Later I check my phone. Someone’s posted the best presentation in class. Three hundred likes.
 
 *Media Studies · 18 courses*
 
 **Alexei**  
-Imagine what they see that evening. Everyone else seems to have friends, plans, somewhere to be. Media Studies asks whose lives become the standard against which we judge our own.
+Media Studies asks how one exceptional performance becomes the standard you judge yourself by.
 
 **Student**  
-Hang on. How do you know social media makes things worse?
+Actually, I picked up my phone because someone wrote, “I should’ve said something. Want to practise with me tomorrow?”
 
 **Alexei**  
-I don’t. What else might that pupil find online?
+I was going to ask how long you spent online. I should’ve asked who was there for you.
 
 **Student**  
-Friends. Maybe the only people they feel comfortable talking to.
-
-**Alexei**  
-Then imagine asking “How many hours were you online last night?” And then “Who was there for you last night?”
-
-**Student**  
-Those could give you very different impressions of my evening.
+If that’s the only person I tell, my school never hears about it. Which school gets the money now?
 
 *Political Science · 20 courses*
 
 **Alexei**  
-Both schools ask the town for support. Only one gets it. Who decided? Political Science asks how some people’s suffering becomes a public priority while other people’s suffering goes unheard.
+I left the pupils out of that decision. Political Science asks whose voices count when the town divides up the money.
 
 **Student**  
-And the pupil who’s still dreading tomorrow morning?
+I’d tell them I had good reason to be afraid.
 
 *Philosophy · 23 courses*
 
 **Alexei**  
-If you have good reason to expect that people will humiliate you, is it unreasonable to be afraid?
+Can a fear be entirely reasonable and still be something you want help with?
 
 **Student**  
-No. I’d be afraid too.
+Of course. I’d quite like to sleep tonight.
 
 **Alexei**  
-There’s Philosophy again.
+And there’s Philosophy again.
 
 ## 15:00–16:00 · How would we find out?
 
 **Student**  
-How would we test those explanations?
+That’s one imaginary pupil. How common is this?
 
 **Alexei**  
-Take Epidemiology & Public Health in semester one. One school reports twice as much anxiety. What would you check?
+In Epidemiology & Public Health in semester one, how would you check that difference between schools?
 
 **Student**  
 Did they ask the same question? Did everyone answer? Were the pupils the same age?
@@ -439,7 +457,7 @@ And if they say “Nobody”, what would you ask next?
 “What made it hard to tell someone?”
 
 **Alexei**  
-In Qualitative Research Methodology in semester four, you could design that interview. Epidemiology tells us where distress is common. Interviews help us understand what it’s like to ask for help there.
+You could design that interview in Qualitative Research Methodology in semester four. Now we can study both the pattern and what lies behind it.
 
 **Student**  
 And there’s room for both?
@@ -469,21 +487,15 @@ Philosophy of Emotion asks when an emotion makes sense and what it tells us abou
 *By 17:00, give the student the floor for her own question. Allow 45 seconds for the exchange. If she has already asked it, invite one audience question. Answer briefly, then return to the pupil.*
 
 **Alexei**  
-Before we leave that classroom, who have we spent most of our time talking about?
+Which course would you choose?
 
 **Student**  
-The pupil who’s afraid.
-
-**Alexei**  
-And who have we barely spoken about?
-
-**Student**  
-The ones who laughed.
+I’d take the therapy course. But if I’m the pupil, I want someone to help me sleep tonight. And tomorrow I want the teacher to have a word with the people who laughed. Why should I be the only one with homework?
 
 ## 18:00–19:00 · What actually happened?
 
 **Alexei**  
-We began with one pupil’s vulnerability. We ended up asking what everyone else in that classroom could change.
+When we asked about that ten-year-old, we wondered how they’d change as they grew up. Now we’re asking what should change around them.
 
 *Look back to the audience.*
 
@@ -497,30 +509,30 @@ We’ve imagined five ways to start. What choice did you actually make here?
 
 *The student tells one true story in 30 seconds. What did she expect to study? What happened in a particular class or conversation? What did she choose next? Staying with her original choice counts. Hand back by 19:00.*
 
-## 19:00–20:00 · One question, three years
+## 19:00–20:00 · Three years from now
+
+*Pick up one concrete detail from her story in a sentence. Stay turned towards her.*
 
 **Alexei**  
-Thank you.
+At the beginning, I asked whether you were the same person you were when you were ten.
 
-*Pick up one concrete detail from her story in a sentence. Then turn to the room.*
+**Student**  
+Yes.
 
 **Alexei**  
-Remember the person you were at ten? We asked what made you the same person. We ended up asking what kind of world that ten-year-old should grow up in.
+Let me ask you something else. Do you think you’ll be the same person three years from now?
 
-One question took us across disciplines and across three years of university education.
+**Student**  
+I certainly hope not. Otherwise, what’s the point of going to university?
 
-Imagine what you could learn in those three years. Imagine what you could do with that knowledge.
+*Pause. Let the room respond.*
 
-*Pause.*
+**Alexei**  
+Then how much of what that person will want to learn should you have to decide today?
 
-We started with “How sure do I have to be?” Let me leave you with two different questions.
+*Give the audience time to think. Turn to them for the last line.*
 
-What would you like to understand about the world?
-
-And what would you like to change?
-
-*Pause.*
-
-You don’t have to know what you want to become. You can start with what you want to understand. Or with what you want to change.
+**Alexei**  
+If university education is supposed to change you, your education should leave room for the person you become.
 
 *Hold the silence. Show the QR codes.*
