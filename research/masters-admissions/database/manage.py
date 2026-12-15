@@ -212,5 +212,5 @@ def run_tests():
                  ['operations/catalogue.py','--self-test'],['operations/batch.py'],['verification/check_workflow.py']]:
         subprocess.run([sys.executable,'-B',*args],cwd=ROOT,check=True)
 if __name__=='__main__':
-    from comparison import main
+    from production_run import main
     main(sys.modules[__name__])

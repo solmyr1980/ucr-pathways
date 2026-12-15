@@ -214,7 +214,7 @@ def configuration():
     return sha(encode({k:sha((ROOT/k).read_bytes()) for k in
         ['timing.csv','N002/Comparison.md',*(b+'/plan.csv' for b in BATCHES)]}))
 
-def main(m):
+def main(m,archive_test=None):
     if not __debug__:
         raise SystemExit('Run without -O')
     ap=argparse.ArgumentParser()
@@ -225,8 +225,11 @@ def main(m):
     action.add_argument('--begin',choices=ARMS[1:])
     action.add_argument('--seal',choices=STAGES[1:]+('pause',))
     ap.add_argument('--reason',default='')
-    args=ap.parse_args()
-    prior=json.loads(m.H.read_text())
+    frozen=archive_test is not None
+    args=ap.parse_args([] if frozen else None)
+    if frozen:
+        args.test=archive_test
+    prior=json.loads(((n.HERE/'N002-stop.json') if frozen else m.H).read_text())
     config=configuration()
     check(prior['configuration']==config,'changed plans, timing or comparison protocol')
     old=prior.get('resume_from',prior['stage'])
@@ -278,6 +281,9 @@ def main(m):
     result['data_sha256']=sha(encode([result,tables,logic]))
     if not args.seal:
         check(prior==result,'checkpoint mismatch')
+    if frozen:
+        check(result['data_sha256']=='8ae66c8abe38fec281527db9ab38ccfb79db2316e2f119f118a66bc765b2d260','N002 changed')
+        return tables,logic,result
     if args.begin:
         initialise(args.begin)
         return

@@ -1,8 +1,22 @@
 # Collecting a reusable admissions record
 
-Recalibrated collection method · 14 December 2026
+Recalibrated collection method · 15 December 2026
 
 Prioritise a UCR Liberal Arts and Sciences graduate with a Dutch research-university degree seeking September 2027 entry. Check other starts and materially different entry paths. Never infer nationality from the degree. Preserve the exact published predicate where citizenship changes an English exemption.
+
+## Academic consequences
+
+Classify the decision affected by each fact or question. Classify each academic review correction separately. Preserve the university’s precise condition, year, applicant group and decision-maker regardless of level. A level describes what could change. It says nothing about certainty or automatic eligibility.
+
+| Level | Decision | Collection and review |
+| --- | --- | --- |
+| A | What to include during the bachelor’s | Fully check subjects, degree focus or major, levels, credit totals, pooling, methods, research, thesis, relevant minors and whether visiting study must count inside the home degree. Retain indicative preparation as indicative. |
+| B | Whether a pathway exists, how long it takes and how to progress | Fully check credential recognition, route admission, academic evidence, language, selection, standard assignment or exemption, coursework access, sequence, progression conditions and future re-entry bars. Keep identity and calendar facts with this context. |
+| C | Exceptional relief after starting preparation | Preserve material provisions encountered in governing sources, such as a hardship extension or special final attempt. Check their scope and necessary cross-references. Skip a separate search of routine examinations, ordinary resits and internal grading. |
+
+Split distinct decisions. For an inseparable effect choose A before B before C and explain the other effects. A discretionary exception that opens initial entry is B. A prior-course rule that changes what to study is A. A ban on future pathways following failure is B even when a personal waiver of the completion deadline is C. A missing exceptional-relief provision blocks reliance on that relief only. If its interpretation changes ordinary pathway availability, reopen the relevant A or B check. Never downgrade uncertainty to limit workload.
+
+At both stages ask which course decision changes, whether a pathway would open, close or move, and which claim depends solely on exceptional relief. Test a separating example wherever interpretations differ. A timing estimate and a verified intake are distinct. See the [retrospective examples](production/Consequence_Audit.md).
 
 ## Decide what merits collection
 
@@ -38,7 +52,7 @@ Inspect an individual course only when an official source indicates a possible e
 
 ## Required close-out topics
 
-Use [coverage.csv](production/N002/collection/coverage.csv) once per applicable topic. Several scopes can share one coverage row only if the conclusion, identifiers and supporting evidence are identical. Independently enumerate the routes first.
+Use [coverage.csv](production/N003/collection/coverage.csv) once per applicable topic. Several scopes can share one coverage row only if the conclusion, identifiers and supporting evidence are identical. Independently enumerate the routes first.
 
 | Topic | What the record must establish |
 | --- | --- |
@@ -49,14 +63,13 @@ Use [coverage.csv](production/N002/collection/coverage.csv) once per applicable 
 | proof | Academic content, evidence of attainment, accepted substitutes, assessor, required demonstrations and pending awards |
 | language | Waiver grounds, exclusions, tests, versions, scores, components and validity |
 | selection | Grades, ranking, capacity, interviews, invitations, motivation, references and outcomes |
-
 | progression | Recognised credential, broad preparation, total load, completion window, destination, onward outcome, exceptional gates and unresolved limits |
 
 Full routes require all eight. Boundary routes require identity and entry plus any material qualification. Cite evidence for every topic, including scoped silence. Silence is distinct from an explicit absence or an unsuccessful search. Preserve a decisive uncertainty with an affected claim, exact consequence, source position, trigger and follow-up. Unfinished work cannot be labelled as source uncertainty.
 
 ## Rechecking
 
-For each change find affected evidence IDs, rule IDs and scopes through [applications](production/N002/collection/applications.csv). Compare the issuing authority, precise locator, effective cycle and local exceptions. Capture the old and new positions in versioned facts. Do not renew a rule on the basis of an application timetable, file name or unchanged URL. Revisit only affected scopes at publication of a new regulation, a recorded trigger or the next annual check. Reuse unchanged lists or matrices only after checking all relevant axes, footnotes, membership, version and programme-specific outcomes.
+For each change find affected evidence IDs, rule IDs and scopes through [applications](production/N003/collection/applications.csv). Compare the issuing authority, precise locator, effective cycle and local exceptions. Capture the old and new positions in versioned facts. Do not renew a rule on the basis of an application timetable, file name or unchanged URL. Revisit only affected scopes at publication of a new regulation, a recorded trigger or the next annual check. Reuse unchanged lists or matrices only after checking all relevant axes, footnotes, membership, version and programme-specific outcomes.
 
 Keep psychology continuity solely for later UCR interpretation. Preserve the university’s historical wording. No mappings, feasibility judgements or applicant predictions in collection.
 

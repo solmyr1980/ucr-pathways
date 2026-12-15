@@ -1,6 +1,6 @@
 # National admissions register and evidence
 
-14 December 2026 · [N001](N001/plan.csv) is closed. The register covers 831 groups, 1,549 investigation targets and 1,873 source rows. Of 26 completed groups, 25 were independently reviewed with scoped uncertainties and one was excluded. Twenty groups are reserved in [three batches](Batches.md), leaving 785 unassigned. Only [N002](N002/Comparison.md) can launch under [Nash’s instructions](../Nash.md). Reconcile the catalogue during research.
+15 December 2026 · The register covers 831 groups, 1,549 investigation targets and 1,873 source rows. N002 is closed. Of 33 completed groups, 32 have independent reviews with scoped questions and one is excluded. [N003 and N004](Batches.md) reserve 13 groups. Another 785 are unassigned. Launch only on explicit instruction under [Nash](../Nash.md).
 
 ## Reproduce the national view
 
@@ -20,6 +20,7 @@ The immutable historical tables and the current batch supply the facts. The comm
 | holds.csv and issues.csv | Match both scope and rule_id. Follow issue_id for the disputed consequence, affected decisions, recheck trigger and possible readings. One question may affect several decisions. A hold limits that claim. Its absence never guarantees admission. |
 | provenance.csv and evidence.csv | Join rule_id to all originals. Split evidence_ids on the vertical bar and join to evidence_id. Keep each locator and version. Original keys and source_hash recover the complete source row including original wording and qualifications. |
 | logic.json | Select batch before resolving a local relation. Preserve logic scope and unknown outcomes. A wildcard stays inside its cohort. |
+| consequences.csv | Join by batch, kind and local_id. See [the decision levels](Consequence_Audit.md). Historical comparison ratings remain unchanged. |
 | trace.csv | Inspect Maastricht planning dispositions together with the two earlier maps. Tilburg retains its reviewed rules intact. |
 
 National scope, rule, issue and evidence keys start with the batch and a dot. Split only on the first dot. Original rule IDs point to rules.csv in [46](../calibration/), [47-51](../pilot/), [52-56](../academic/), [57-61](../tilburg/) or [N001](N001/). For MA-46 use [the crosswalk](../calibration/crosswalk.csv) to retrieve each revision and [source link](../collection/source_links.csv). Its generated evidence keys identify dated citations, with the original snapshot in prior_ref. The factual content remains in rules, [captures](../collection/captures.csv) and [findings](../collection/findings.csv). MA-46 question numbers count original data rows from one. Historical evidence includes superseded and administrative material. Only the active academic clauses belong in the planning view.
@@ -38,4 +39,4 @@ Within a batch record one shared fact and enumerate every applicable scope with 
 
 For annual review start with the changed URL, cycle or issue trigger. Find all matching evidence versions, then follow provenance to rules and applications, holds and routes. Check inventory_evidence, route basis and the originating coverage tables as well. Review shared changes across every affected programme before regenerating receipts. Unchanged neighbouring decisions retain their own evidence. The national projection checks identifiers and source links. Human review still determines whether the official wording is exhaustive and whether a shared provision really applies.
 
-The [timing migration](Timing.md) preserves the signed December records. N002 snapshots are separate. The national view uses the submission until adjudication, then only final/. The signed High and Ultra evidence remains available for audit. No automatic continuation.
+The [timing migration](Timing.md) preserves the signed December records. N002 snapshots are separate. The national view uses N002/final and preserves both signed independent reviews. [Consequence annotations](Consequence_Audit.md) join to the original records without modifying the comparison. For N003 and N004 use the latest sealed collection or independent review folder. The export adds consequences.csv for the three classified batches. Each key combines batch, kind and local_id. Stop after N004.
