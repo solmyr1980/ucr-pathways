@@ -5,7 +5,7 @@ Alexei and a current UCR student
 
 *Use this conversation in place of the earlier timed running order. Follow the student’s questions at a natural pace. It’s fine to finish early. Italics are cues for the speakers.*
 
-*Open the [public Degree Lab](https://solmyr1980.github.io/ucr-pathways/degree-lab/). Have the closing QR codes ready. Keep the private planner off screen. The student can put the questions in her own words. She speaks as herself, imagining a possible degree until Alexei asks about her own experience.*
+*Open the downloaded Degree-Lab-Psychology.html locally. Use it throughout. Press I to start Investigate, → to advance, ← to go back and Esc to return to the planner. Have the closing QR codes ready. Keep the private planner off screen. The student can put the questions in her own words. She speaks as herself, imagining a possible degree until Alexei asks about her own experience.*
 
 ## How sure do I have to be?
 
@@ -250,16 +250,16 @@ Yes. Imagine a whole class of ten-year-olds. Why is growing up so much harder fo
 What sort of difficulties are you thinking of?
 
 **Student**  
-Things like anxiety or depression. Why are some young people more vulnerable to mental health problems than others? Could I build my degree around that?
+Things like anxiety or depression. Why are some young people more vulnerable to mental health problems than others? Could I build my degree around that? *Press I for the question and empty six-semester plan.*
 
 **Alexei**  
 Yes. Where would you start?
 
 **Student**  
-Keep the Psychology. I want to understand what happens as we grow up. But I’d also want to know what it’s like to grow up feeling you don’t belong.
+Keep the Psychology. *→ Psychology* I want to understand what happens as we grow up. But I’d also want to know what it’s like to grow up feeling you don’t belong.
 
 **Alexei**  
-Then I’d bring in Sociology. We could look at who gets included, who gets left out and how that shapes people’s lives.
+Then I’d bring in Sociology. *→ Sociology* We could look at who gets included, who gets left out and how that shapes people’s lives.
 
 **Student**  
 Could we ask young people themselves?
@@ -268,15 +268,13 @@ Could we ask young people themselves?
 We could. You weren’t so sure ten-year-old you would tell you the truth, though.
 
 **Student**  
-Then I’d better learn to ask better questions.
+Then I’d better learn to ask better questions. *→ Qualitative Research Methodology*
 
 **Alexei**  
 There’s a course for that. In Qualitative Research Methodology you could learn to design an interview. What would you want to ask?
 
 **Student**  
 “When you were worried about something, who could you talk to?” And if they said “Nobody”, I’d want to know what made it so hard to tell someone.
-
-*If a public, course-only view of the mental health example is ready, show the full plan briefly. Keep the private planner off screen.*
 
 **Alexei**  
 What if they told you they felt unwelcome at school every day?
@@ -285,7 +283,7 @@ What if they told you they felt unwelcome at school every day?
 Then I’d want to know what the school was doing about it. Why should the kid be the one who has to change?
 
 **Alexei**  
-And there’s a reason to keep Philosophy in your degree. When should we help young people adapt to the world around them? And when should we change that world?
+And there’s a reason to keep Philosophy in your degree. *→ Philosophy* When should we help young people adapt to the world around them? And when should we change that world? *→ Full degree. Leave all 24 courses visible.*
 
 *Pause. Leave the question open.*
 
