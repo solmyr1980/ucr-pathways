@@ -7,6 +7,8 @@ Pass canonical JSON paths (including private student records), or use
 import argparse
 import json
 import re
+import subprocess
+import tempfile
 from pathlib import Path
 import openpyxl
 
@@ -38,6 +40,10 @@ def load_courses(path):
             raise ValueError(f'Invalid/duplicate course code: {code}')
         courses[code] = item
     return courses, {h for h in headers if isinstance(h, str) and TERM.fullmatch(h)}
+
+
+def course_level(code):
+    return int(code[-3])
 
 
 def check_record(record, courses, terms):
@@ -82,7 +88,7 @@ def check_record(record, courses, terms):
                     total += credit
                 if code == 'ACCPPDE101':
                     ppd.append(index)
-                if isinstance(code, str) and CODE.fullmatch(code) and int(code[-3]) >= 3:
+                if isinstance(code, str) and CODE.fullmatch(code) and course_level(code) >= 3:
                     advanced += 1
                 source = courses.get(code)
                 if source is None:
@@ -129,12 +135,44 @@ def compare_courses(before, after, records):
             'note': 'Changes identify review scope, not automatic invalidity. New or changed content may affect unused courses and prior no-match cases. No academic approval is inferred.'}
 
 
+def validate_student_file(path):
+    try:
+        subprocess.run(['Rscript', ROOT / 'scripts/add-students-private.R',
+                        '--validate-only', path.resolve()], check=True)
+    except FileNotFoundError:
+        raise SystemExit('Rscript is required for student registration checks')
+    except subprocess.CalledProcessError:
+        raise SystemExit('Student registration checks failed')
+
+
+def prepare_student(record, courses, destination):
+    if destination.name != f"{record.get('id')}.json" or record.get('origin') != 'student':
+        raise SystemExit('Expected a student draft and an <id>.json output path')
+    if destination.exists():
+        raise SystemExit('Student output already exists. Choose a new private staging path.')
+    # Only called after workbook validation, so every code has an official entry.
+    for programme in filter(is_ucr_programme, record['programmes']):
+        for semester in programme['schedule']['semesters']:
+            for course in semester['courses']:
+                course['level'] = course_level(courses[course['code']]['osiris'])
+    with tempfile.TemporaryDirectory() as directory:
+        candidate = Path(directory) / destination.name
+        candidate.write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        validate_student_file(candidate)
+        with destination.open('xb') as output:
+            output.write(candidate.read_bytes())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('records', nargs='*', type=Path)
     parser.add_argument('--workbook', type=Path, default=ROOT / 'data/reference/ucr_courses_enriched.xlsx')
     parser.add_argument('--compare-workbook', type=Path)
+    parser.add_argument('--prepare-student', type=Path, metavar='OUTPUT',
+                        help='derive levels and write one validated student record to a new file')
     args = parser.parse_args()
+    if args.prepare_student and (args.compare_workbook or len(args.records) != 1):
+        parser.error('--prepare-student requires exactly one draft and no workbook comparison')
     courses, terms = load_courses(args.workbook)
     if args.compare_workbook:
         before, _ = load_courses(args.compare_workbook)
@@ -145,7 +183,13 @@ def main():
         parser.error('Supply canonical JSON paths; existing unreviewed corpus is not implicitly revalidated')
     failures = []
     for path in args.records:
-        errors = check_record(json.loads(path.read_text()), courses, terms)
+        record = json.loads(path.read_text(encoding='utf-8'))
+        errors = check_record(record, courses, terms)
+        if not errors:
+            if args.prepare_student:
+                prepare_student(record, courses, args.prepare_student)
+            elif record.get('origin') == 'student':
+                validate_student_file(path)
         failures.extend(f'{path.name}: {e}' for e in errors)
     if failures:
         parser.exit(1, '\n'.join(failures) + '\n')

@@ -198,11 +198,6 @@ student_course_credits <- function(course) {
   if (is.na(credits)) 0 else credits
 }
 
-student_is_advanced_course <- function(course) {
-  level <- student_credit_number(course$level)
-  !is.na(level) && (level >= 300 || (level >= 3 && level < 10))
-}
-
 student_normalize_comparison_cell <- function(cell) {
   if (is.null(cell)) return(NULL)
   if (is.character(cell) && length(cell) == 1L && nzchar(trimws(cell))) {
@@ -312,7 +307,21 @@ validate_student_record_mechanically <- function(repo_root, record_path, label =
     if (length(courses) != 24L || length(unique(course_keys[nzchar(course_keys)])) != 24L) {
       fail(paste0("UCR programme ", programme_id, " must contain exactly 24 unique scheduled courses"))
     }
-    advanced_count <- sum(vapply(courses, student_is_advanced_course, logical(1)))
+    levels <- vapply(courses, function(course) {
+      code <- course[["code"]]
+      if (!is.character(code) || length(code) != 1L || !grepl("^[A-Z]{3,}[123][0-9]{2}$", code)) {
+        fail(paste0("UCR programme ", programme_id, ": invalid scheduled course code"))
+        return(0L)
+      }
+      expected <- as.integer(substr(code, nchar(code) - 2L, nchar(code) - 2L))
+      level <- course[["level"]]
+      if (!is.numeric(level) || length(level) != 1L || !isTRUE(level == expected)) {
+        fail(paste0("UCR programme ", programme_id, "/", code, ": expected numeric level ", expected))
+        return(0L)
+      }
+      expected
+    }, integer(1))
+    advanced_count <- sum(levels == 3L)
     if (advanced_count < 6L) {
       fail(paste0(
         "UCR programme ", programme_id, " has ", advanced_count,

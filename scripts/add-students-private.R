@@ -4,7 +4,8 @@
 
 args <- commandArgs(trailingOnly = TRUE)
 quiet <- "--quiet" %in% args
-known <- args == "--quiet"
+validate_only <- length(args) == 2L && identical(args[[1]], "--validate-only")
+known <- validate_only | args == "--quiet"
 if (any(!known)) stop("Unknown argument: ", args[!known][[1]])
 
 script_argument <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
@@ -21,6 +22,15 @@ if (!requireNamespace("openssl", quietly = TRUE)) {
 
 source(file.path(repo_root, "pilot", "shiny", "student-data.R"), local = TRUE)
 source(file.path(repo_root, "scripts", "student-private-workflow.R"), local = TRUE)
+
+# Production checks the finished file without initializing a dataset or issuing codes.
+if (validate_only) {
+  path <- args[[2]]
+  record <- read_student_json(path, "student record")
+  validate_student_record(record, tools::file_path_sans_ext(basename(path)), "private")
+  validate_student_record_mechanically(repo_root, path)
+  quit(status = 0)
+}
 
 result <- register_unindexed_student_records(repo_root)
 if (!length(result$records)) {
