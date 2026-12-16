@@ -67,7 +67,9 @@ In each metrics notes field split inspections by primary purpose using entry, pr
 
 ## Post-N004 release procedure · 16 December 2026
 
-Production is stopped. The [repair](Repair.md) runs only on the real production_stop handover after signature verification. The current view hash covers the expanded tables separately from the original handover, which also authenticates the unchanged logic. Run manage.py --test --export twice to fresh locations and compare the results. A changed pin requires investigation.
+Production is stopped. Run the [reconciliation checks](audit/reconciliation-01/README.md) after the export. They reproduce the earlier review on its original population and then assess the new applications. The [remaining checks](audit/reconciliation-01/remaining.csv) measure documented decisions on the currently materialised paths. The candidate inventory is broader. Reconcile it before any release. The final coverage command still fails. No new batch is authorised.
+
+The [repair](Repair.md) runs only on the real production_stop handover after signature verification. The current view hash covers the expanded tables separately from the original handover, which also authenticates the unchanged logic. Run manage.py --test --export twice to fresh locations and compare the results. A changed pin requires investigation.
 
 For a future authorised repair, use separate collection and review directories under the work directory. Each must contain the local routes, rules, applications, issues and evidence tables in the N003 working format plus the [two coverage files](Dictionary.md). Keep signed production files untouched. Run the following in addition to the ordinary validation and checkpoint process.
 

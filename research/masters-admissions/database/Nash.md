@@ -1,6 +1,6 @@
 # Nash · Stop after N004
 
-16 December 2026 · No active dispatch. Do not rerun N003, N004 or the blind reconstruction. Do not launch N005. The [current view](Repair.md) contains the adjudicated additions. The [handover](handover.json) remains at production_stop.
+16 December 2026 · No active dispatch. Do not rerun N003, N004 or the blind reconstruction. Do not launch N005. The [current reconciliation](audit/reconciliation-01/README.md) records the revised view and failed coverage check. The one-off review is complete. No automatic follow-up is authorised. The [handover](handover.json) remains at production_stop.
 
 Only a separate instruction from Alexei naming the repair scope and checkpoint permits a new repair session. Require a GitHub assignment containing the named roster, output directory and validation commands. Verify main, handover digest and current view before launch. Never infer authorisation from the old session table below.
 

@@ -1,6 +1,6 @@
 # National admissions register and evidence
 
-16 December 2026 · Of 831 groups covering 1,549 targets and 1,873 source rows, 45 have independent reviews with open questions, one is excluded and 785 remain unassigned. Production stopped after N004. The [residual repair](../Repair.md) is included in the export. No new dispatch.
+16 December 2026 · Of 831 groups covering 1,549 targets and 1,873 source rows, 45 have independent reviews with open questions, one is excluded and 785 remain unassigned. Production stopped after N004. The export includes the [residual repair](../Repair.md) and the [subsequent reconciliation](../audit/reconciliation-01/README.md). Coverage remains incomplete. No new dispatch.
 
 ## Reproduce the national view
 
@@ -21,7 +21,10 @@ The immutable historical tables and the current batch supply the facts. The comm
 | provenance.csv and evidence.csv | Join rule_id to all originals. Split evidence_ids on the vertical bar and join to evidence_id. Keep each locator and version. Original keys and source_hash recover the complete source row including original wording and qualifications. |
 | logic.json | Select batch before resolving a local relation. Preserve logic scope and unknown outcomes. A wildcard stays inside its cohort. |
 | consequences.csv | Join by batch, kind and local_id. See [the decision levels](Consequence_Audit.md). Historical comparison ratings remain unchanged. |
-| trace.csv | Inspect Maastricht planning dispositions together with the two earlier maps. Tilburg retains its reviewed rules intact. |
+| trace.csv | Inspect Maastricht planning dispositions together with the two earlier maps. Signed history remains intact. |
+| amendments.csv and superseded.csv | Read each RA2 clause with its explicit scopes, cycle, qualification, example and limit. Superseded rows supply earlier wording only. |
+| reconciliation.csv, reconciliation_reports.csv and reconciliation_sources.csv | Join decisions to both roles by key. Follow the evidence IDs using the [dictionary](../Dictionary.md). |
+| reconciliation_context.csv | Additional historical or downstream material. Exclude from operative admission tests. |
 | audit_links.csv, audit_context.csv, audit_sources.csv and audit_limits.csv | Follow every RA1 reference and provisional limit using the [dictionary](../Dictionary.md). |
 | screening.csv, shared_sources.csv and course_checks.csv | Inspect review leads and scoped course-access cautions before advice. |
 

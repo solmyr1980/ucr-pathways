@@ -1,8 +1,12 @@
 # Admissions repair and readiness · 16 December 2026
 
-**Keep production paused after N004.** The current export incorporates the twelve adjudicated omissions. A targeted check of shared requirements and host institutions must precede any expansion. No new university research formed part of this repair.
+**Keep production paused after N004.** The [current reconciliation](audit/reconciliation-01/README.md) applies 45 findings after the [targeted review](audit/targeted-01/README.md). It preserves the original records described below. The independent coverage check still stops at MA-46. The [remaining work](audit/reconciliation-01/remaining.csv) covers all 45 groups. N005 has no dispatch.
 
-## What changed
+## Historical RA1 assessment
+
+The first repair incorporated twelve adjudicated omissions without new university research. The following findings and proposed checks describe that earlier baseline. For current admission advice use the [RA2 clauses and limits](audit/reconciliation-01/amendments.csv) with the national export.
+
+### What changed in RA1
 
 The [independent comparison](audit/residual-01/comparison/report.md) establishes the following changes. The national view now joins them from the [adjudicated ledger](audit/residual-01/comparison/discrepancies.csv). Original rules, prior reviews, all four signed snapshots and handover remain intact.
 

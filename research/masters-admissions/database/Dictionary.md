@@ -89,6 +89,19 @@ The [repair](Repair.md) is a derived national view. RA1 prefixes identify additi
 
 screening joins by programme_id and test. Its rule_ids and evidence_ids refer to the original view. A candidate is a text match. no_text_match means the search returned nothing. Neither signal establishes applicability. shared_sources records an exact URL match for another programme and the original rules using it. course_checks joins by scope and rule_id and blocks an unsupported inference from Seminar to other CIS courses.
 
+## Post-N004 reconciliation
+
+Use the [RA2 report](audit/reconciliation-01/README.md) for the current state. The following export tables augment the RA1 view. All vertical bars in identifier lists separate individual keys.
+
+- In reconciliation.csv, key identifies the roster item. Item preserves its original name. Investigator and reviewer give the initial classifications. Classification, level, reason and action give the adjudication. Reference identifies a nonduplicate decision. Rules lists related RA2 rule IDs. Multiple observations can support a single decision.
+- In reconciliation_reports.csv, join key to both role records and read the original level, baseline, conclusion and action. Role suffix C identifies the investigator and R the independent reviewer. Follow new evidence IDs into reconciliation_sources.csv by id. Other citations point into [the targeted evidence](audit/targeted-01/records/) or to the VT finding in the [residual comparison](audit/residual-01/comparison/discrepancies.csv).
+- In amendments.csv, prefix id with RA2. to join the operative rule. Finding groups related clauses. Keys lists affected checks. Scopes lists exact applications. Read provider, direction, applies_if and cycle before using clause. Limit and trigger restrict specific inferences. Example illustrates the distinction. Prefix each refs item with RA2. to join evidence.csv.
+- In superseded.csv, rule_id identifies an earlier wording and replaced_by lists the amendment IDs. Only the current entry in rules.csv is operative. The original and additional provenance rows may share rule_id. Keep all of them.
+- In reconciliation_context.csv, the same fields preserve comparisons beyond a restricted gate, internal study details and dated alternatives for reference only. No entry in this table grants access or creates an extra test. Its raw citations follow the same convention as the role reports.
+- The earlier screening and course_checks tables retain their original scope. Use the RA2 term-specific course amendments and holds when assessing actual preparation. The registration, source versions and verified cohort control.
+
+## Coverage working tables
+
 For a separately authorised check keep these two additional CSV files in each role’s repair directory, outside the signed production snapshots.
 
 - providers.csv uses `scope,provider,direction,cohort,inventory_evidence`. Use a stable institution or course identifier. Distinguish options even at the same host. Direction is local, incoming, outgoing, feeder, joint or visiting. Give one dated inventory evidence ID. Retain separate scopes for different applicant categories and starts.
