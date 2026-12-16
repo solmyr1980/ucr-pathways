@@ -1,6 +1,6 @@
 # National admissions register and evidence
 
-15 December 2026 · The register covers 831 groups, 1,549 investigation targets and 1,873 source rows. N002 is closed. Of 33 completed groups, 32 have independent reviews with scoped questions and one is excluded. [N003 and N004](Batches.md) reserve 13 groups. Another 785 are unassigned. Launch only on explicit instruction under [Nash](../Nash.md).
+16 December 2026 · Of 831 groups covering 1,549 targets and 1,873 source rows, 45 have independent reviews with open questions, one is excluded and 785 remain unassigned. Production stopped after N004. The [residual repair](../Repair.md) is included in the export. No new dispatch.
 
 ## Reproduce the national view
 
@@ -22,6 +22,8 @@ The immutable historical tables and the current batch supply the facts. The comm
 | logic.json | Select batch before resolving a local relation. Preserve logic scope and unknown outcomes. A wildcard stays inside its cohort. |
 | consequences.csv | Join by batch, kind and local_id. See [the decision levels](Consequence_Audit.md). Historical comparison ratings remain unchanged. |
 | trace.csv | Inspect Maastricht planning dispositions together with the two earlier maps. Tilburg retains its reviewed rules intact. |
+| audit_links.csv, audit_context.csv, audit_sources.csv and audit_limits.csv | Follow every RA1 reference and provisional limit using the [dictionary](../Dictionary.md). |
+| screening.csv, shared_sources.csv and course_checks.csv | Inspect review leads and scoped course-access cautions before advice. |
 
 National scope, rule, issue and evidence keys start with the batch and a dot. Split only on the first dot. Original rule IDs point to rules.csv in [46](../calibration/), [47-51](../pilot/), [52-56](../academic/), [57-61](../tilburg/) or [N001](N001/). For MA-46 use [the crosswalk](../calibration/crosswalk.csv) to retrieve each revision and [source link](../collection/source_links.csv). Its generated evidence keys identify dated citations, with the original snapshot in prior_ref. The factual content remains in rules, [captures](../collection/captures.csv) and [findings](../collection/findings.csv). MA-46 question numbers count original data rows from one. Historical evidence includes superseded and administrative material. Only the active academic clauses belong in the planning view.
 

@@ -250,6 +250,10 @@ def main(m):
     if args.begin:
         begin(ROOT/STEPS[i][0]/'review')
         return
+    if stage=="production_stop" and m.H == Path(__file__).resolve().with_name("handover.json"):
+        import repair
+        print("Current view SHA256",repair.apply(tables))
+        if args.test: repair.tests(tables)
     if args.export:
         args.export.mkdir(parents=True,exist_ok=False)
         for key,rows in tables.items():

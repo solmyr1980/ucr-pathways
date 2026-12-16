@@ -1,4 +1,14 @@
-# Nash · N003 followed by N004
+# Nash · Stop after N004
+
+16 December 2026 · No active dispatch. Do not rerun N003, N004 or the blind reconstruction. Do not launch N005. The [current view](Repair.md) contains the adjudicated additions. The [handover](handover.json) remains at production_stop.
+
+Only a separate instruction from Alexei naming the repair scope and checkpoint permits a new repair session. Require a GitHub assignment containing the named roster, output directory and validation commands. Verify main, handover digest and current view before launch. Never infer authorisation from the old session table below.
+
+For an authorised repair confirm Astra 6.3 Ultra in the launcher for both collection and fresh independent review. Use complementary parallel leads under the [protocol](Protocol.md). Keep agent settings unverified where unavailable. Freeze inventories independently before reconciliation. Publish only structured academic evidence. Keep exact clock times and allowance readings outside all public archives. Check the publication manifest before freezing.
+
+Follow the [coverage procedure](Operations.md). At each session boundary require a verified GitHub commit, matching remote blobs, matching evidence digest, tests and a clear next authorised step. Stop on model mismatch, an unverified checkpoint, missing provider checks, incomplete A/B work, unresolved reviewer disagreement or insufficient allowance to finish the next check safely. Report workload and private allowance readings separately. Stop after the named repair and return readiness findings to Alexei.
+
+## Historical N003 and N004 instructions · completed
 
 Start only on Alexei’s explicit instruction for this sequence. All inputs are in [GitHub](https://github.com/solmyr1980/ucr-pathways). No project files or private data. Use current verified main, [assignment](Phase_2_Assignment.md), [handover](handover.json) and the two [plans](production/Batches.md).
 

@@ -4,7 +4,7 @@
 
 Build an admissions database for Dutch research-university master's programmes. Start with programme identity from DUO/RIO and verify the programme, specialisation, applicant category and intake against the university's own admissions information. Record published academic admissions rules and their sources. Keep admissions research and its outputs in `research/masters-admissions/database/`.
 
-Only [N003 and N004](Phase_2_Assignment.md) may run on explicit launch under [Nash](Nash.md). The four sequential sessions require Astra 6.3 Ultra and separate collection and review teams. In a dispatch change only handover.json and the active collection/ or review/ folder under the assigned batch. Preserve all prior evidence, plans, classifications, validators and signed snapshots. Read the [national guide](production/README.md), [consequence audit](production/Consequence_Audit.md) and [operating procedure](Operations.md).
+N003 and N004 are closed. No active dispatch. Follow [Nash](Nash.md), [the repair assessment](Repair.md) and [operating procedure](Operations.md). Preserve signed evidence, audit sources and the production_stop handover. Use the national export for the current admissions view.
 
 Use the [protocol](Protocol.md) and [operating procedure](Operations.md). Store each dated fact once in plain CSV, assign it to named scopes and preserve the original logic. The 35 fields below describe the expanded view. A single flat worksheet can be generated from the joins. Never maintain independently edited copies. Use the existing pilot identities when applicable. Run `python -B manage.py --test` before work and again after sealing any checkpoint.
 

@@ -1,6 +1,6 @@
-# Production queue after N002
+# Closed production queue through N004
 
-15 December 2026 · N002 has stopped. Its estimate of 102 compares with 189 reviewed full scopes. On explicit launch execute N003 and N004 in order under [Nash](../Nash.md). Use Ultra for both sessions in each batch.
+16 December 2026 · N002, N003 and N004 are closed. Estimates below are historical. See [the repair](../Repair.md) before any new plan.
 
 | Batch | Scope | Groups | Listings | DUO/RIO rows | Estimated full routes |
 | --- | --- | ---: | ---: | ---: | ---: |

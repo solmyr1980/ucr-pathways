@@ -1,4 +1,6 @@
-# Phase 2 · Two consecutive production batches
+# Phase 2 · N003 and N004 completed
+
+16 December 2026 · The instructions below document the completed sequence. No session is authorised. [Nash](Nash.md) and the [repair assessment](Repair.md) govern the current stop.
 
 15 December 2026 · Run only the session dispatched under [Nash](Nash.md). N003 covers [six Tilburg groups](production/N003/plan.csv), including the existing MA-14 identity. N004 covers [seven Maastricht groups](production/N004/plan.csv), including MA-26. Follow their actual register keys. Complete every relevant route regardless of estimate. Stop after this session. No expansion, UCR classification, personal data, institutional contact, applicant assessment or deployment.
 
