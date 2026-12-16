@@ -66,12 +66,38 @@ with tempfile.TemporaryDirectory() as tmp:
             for course in semester['courses']:
                 assert course['level'] == int(course['code'][-3])
     assert first['level'] == 1
-    for bad in (2, '1', None):
+    del first['level']
+    path.write_text(json.dumps(record))
+    run(check, 'expected numeric level 1')
+    run(register, 'expected numeric level 1')
+    for bad in (0, 2, 200, 311, 112, '1', None):
         first['level'] = bad
         path.write_text(json.dumps(record))
         run(check, 'expected numeric level 1')
+        run(register, 'expected numeric level 1')
+    assert json.loads(index.read_text())['entries'] == []
     path.write_bytes(corrected)
     run(register)
     assert path.read_bytes() == corrected
-    assert [e['recordId'] for e in json.loads(index.read_text())['entries']] == [record['id']]
-    print('Synthetic student level checks and batch registration passed.')
+    registered = {path: corrected}
+
+    # Earlier deliveries stored the level band or the exact course number.
+    for encoding in ('hundreds', 'suffix'):
+        variant = json.loads(corrected)
+        variant['id'] += '-' + encoding
+        for programme in variant['programmes'][1:]:
+            for semester in programme['schedule']['semesters']:
+                for course in semester['courses']:
+                    course['level'] = (course['level'] * 100 if encoding == 'hundreds'
+                                       else int(course['code'][-3:]))
+        target = path.with_name(variant['id'] + '.json')
+        registered[target] = json.dumps(variant).encode()
+        target.write_bytes(registered[target])
+        run([sys.executable, CHECK, target])
+        run(register)
+
+    assert {e['recordId'] for e in json.loads(index.read_text())['entries']} == {
+        file.stem for file in registered}
+    for file, original in registered.items():
+        assert file.read_bytes() == original
+    print('All three numeric encodings passed read-only validation and batch registration unchanged.')

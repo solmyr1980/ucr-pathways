@@ -313,10 +313,14 @@ validate_student_record_mechanically <- function(repo_root, record_path, label =
         fail(paste0("UCR programme ", programme_id, ": invalid scheduled course code"))
         return(0L)
       }
-      expected <- as.integer(substr(code, nchar(code) - 2L, nchar(code) - 2L))
+      suffix <- as.integer(substring(code, nchar(code) - 2L))
+      expected <- suffix %/% 100L
+      # Earlier files may store the hundreds band or the exact course suffix.
+      accepted <- c(expected, expected * 100L, suffix)
       level <- course[["level"]]
-      if (!is.numeric(level) || length(level) != 1L || !isTRUE(level == expected)) {
-        fail(paste0("UCR programme ", programme_id, "/", code, ": expected numeric level ", expected))
+      if (!is.numeric(level) || length(level) != 1L || !(level %in% accepted)) {
+        fail(paste0("UCR programme ", programme_id, "/", code, ": expected numeric level ",
+                    paste(unique(accepted), collapse = " or ")))
         return(0L)
       }
       expected
