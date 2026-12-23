@@ -14,6 +14,8 @@ This agenda records decisions and open questions. It does not start implementati
 | [UCR website](#4-ucr-website) | Assess the FAQ proposal and WordPress constraints | Directly accessible pages that staff can publish and maintain easily |
 | [AI visibility](#5-ai-visibility) | Coordinate the next tests with the Strategic Plan project | Evidence on whether AI systems find and use UCR material |
 | [YouTube](#6-youtube) | Investigate visibility settings and channel effects | A decision on whether and how to publish videos |
+| [Course disciplinary classification](#7-course-disciplinary-classification) | Review the flagged course classifications | Consistent disciplinary labels and evidence of academic depth |
+| [Maintenance and release process](#8-maintenance-and-release-process) | Agree how to maintain and rebuild shared outputs | Consistent, verified releases from authoritative data |
 
 ## 1. Integrated Degree Lab
 
@@ -64,6 +66,14 @@ This agenda records decisions and open questions. It does not start implementati
 - [ ] Investigate which AI systems and search engines can access or index video pages, descriptions, captions, transcripts and audiovisual content. Distinguish documented access from observed use in answers.
 - [ ] Examine evidence on whether poorly performing videos affect other videos on the channel. Assess AI-generated content separately, including disclosure requirements and potential effects on distribution.
 - [ ] Decide whether to use UCR’s existing channel, a dedicated channel or a limited pilot before considering publication at scale.
+
+## 7. Course disciplinary classification
+
+- [ ] **Finalize the disciplinary classification of courses.** Review the 27 flagged decisions in the existing proposed classification of all 151 active courses, starting with the seven that affect conclusions about disciplinary depth. Use the agreed classifications consistently across the apps, comparisons and website.
+
+## 8. Maintenance and release process
+
+- [ ] **Establish one maintenance and release process.** Build on the [incremental maintenance concept](UCR_Pathways_Maintenance_Concept.md). Use the same authoritative course data wherever appropriate for the integrated Degree Lab, counselor HTML, individual website pages and private student app. Agree how changes are assessed, affected outputs rebuilt and validated, and releases versioned, rather than maintaining independent copies. Preserve the existing public/private boundaries.
 
 ## Suggested sequence
 
