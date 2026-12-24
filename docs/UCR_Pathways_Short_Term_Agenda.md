@@ -16,6 +16,7 @@ This agenda records decisions and open questions. It does not start implementati
 | [YouTube](#6-youtube) | Investigate visibility settings and channel effects | A decision on whether and how to publish videos |
 | [Course disciplinary classification](#7-course-disciplinary-classification) | Review the flagged course classifications | Consistent disciplinary labels and evidence of academic depth |
 | [Maintenance and release process](#8-maintenance-and-release-process) | Agree how to maintain and rebuild shared outputs | Consistent, verified releases from authoritative data |
+| [Reddit and other communities](#9-reddit-and-other-communities) | Continue the Reddit pilot and assess other relevant platforms | Identify prospective students' questions where UCR Pathways can offer useful guidance |
 
 ## 1. Integrated Degree Lab
 
@@ -74,6 +75,11 @@ This agenda records decisions and open questions. It does not start implementati
 ## 8. Maintenance and release process
 
 - [ ] **Establish one maintenance and release process.** Build on the [incremental maintenance concept](UCR_Pathways_Maintenance_Concept.md). Use the same authoritative course data wherever appropriate for the integrated Degree Lab, counselor HTML, individual website pages and private student app. Agree how changes are assessed, affected outputs rebuilt and validated, and releases versioned, rather than maintaining independent copies. Preserve the existing public/private boundaries.
+
+## 9. Reddit and other communities
+
+- [ ] Continue the existing work on Reddit: monitor relevant student questions and develop accurate, evidence-based responses where UCR Pathways can add value.
+- [ ] Assess whether to extend monitoring to other relevant online communities, based on the quality and volume of questions, platform rules and effort required.
 
 ## Suggested sequence
 
